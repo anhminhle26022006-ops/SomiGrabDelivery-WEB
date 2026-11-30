@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/OrderQuoteService.php';
 require_once __DIR__ . '/OrderLifecycleService.php';
+require_once __DIR__ . '/VoucherService.php';
 
 final class CustomerOrderService
 {
@@ -59,6 +60,9 @@ final class CustomerOrderService
         $q = $this->db->prepare('INSERT INTO orders (' . implode(', ', $keys) . ') VALUES (' . implode(', ', $values) . ') RETURNING *');
         $q->execute($data);
         $order = $q->fetch();
+        if (!empty($s['voucher'])) {
+            VoucherService::redeem($this->db, $customerId, (int) $order['order_id'], $s['voucher']);
+        }
         OrderLifecycleService::history($this->db, (int) $order['order_id'], null, 'PENDING_PAYMENT', $customerId, 'CUSTOMER');
         OrderLifecycleService::event($this->db, $order, 'OrderCreated', 'created:' . $order['order_id']);
         return ['created' => true, 'order' => $this->detail($customerId, (int) $order['order_id'])];

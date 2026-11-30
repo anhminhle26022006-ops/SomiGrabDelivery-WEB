@@ -74,6 +74,11 @@
           <label class="c-tile"><input type="radio" name="schedule" value="later"><strong>Hẹn giờ lấy hàng</strong><small>Chọn thời điểm trong 7 ngày tới</small></label>
         </div>
         <div class="c-field" data-later hidden style="margin-top:16px"><label class="form-label" for="schedule-at">Thời điểm lấy hàng (giờ Việt Nam, UTC+7)</label><input class="form-control" id="schedule-at" name="schedule-at" type="datetime-local" aria-describedby="schedule-help"><small class="c-hint" id="schedule-help">Hẹn trước ít nhất 30 phút, tối đa 7 ngày. Sau khi thanh toán được xác nhận, SOMI bắt đầu tìm shipper trước giờ hẹn 15 phút và ưu tiên đơn đến hẹn. Thời gian thực tế phụ thuộc shipper nhận đơn.</small></div>
+        <div class="c-field" style="margin-top:16px">
+          <label class="form-label" for="voucher-code">Mã voucher (không bắt buộc)</label>
+          <input class="form-control" id="voucher-code" name="voucher-code" type="text" maxlength="40" autocomplete="off" placeholder="Ví dụ: SOMI10">
+          <small class="c-hint">Mã được kiểm tra theo giá trị đơn và điều kiện sử dụng.</small>
+        </div>
       </section>
 
       <!-- Step 4: review -->

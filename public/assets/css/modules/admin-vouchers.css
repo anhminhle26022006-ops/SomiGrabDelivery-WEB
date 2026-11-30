@@ -1,0 +1,19 @@
+.promo-hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border-radius:18px;background:linear-gradient(120deg,#122f29,#1e5b48);color:#fff;margin:8px 0 22px}
+.promo-eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#b8d7c0}
+.promo-hero h2{font-size:25px;margin:8px 0}.promo-hero p{margin:0;color:#d5e5db;font-size:13px}
+.promo-primary{border:0;border-radius:9px;background:#d7f08b;color:#203c2b;padding:11px 16px;font-weight:750;cursor:pointer}
+.promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.promo-card{background:#fff;border:1px solid #e2e8e3;border-radius:15px;padding:19px;box-shadow:0 5px 20px #193d3210}
+.promo-card-top,.promo-meta,.promo-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.promo-code{font-size:11px;font-weight:800;letter-spacing:1px;background:#eef5e9;color:#286148;padding:7px 9px;border-radius:7px}
+.promo-state{font-size:10px;font-weight:700;border-radius:20px;padding:6px 9px}.promo-state.is-on{background:#e6f5ec;color:#23794f}.promo-state.is-off{background:#f1f3f5;color:#758090}
+.promo-card h3{font-size:17px;margin:18px 0 5px;color:#1f3444}.promo-value{font-size:20px;font-weight:800;color:#23674e;margin:0 0 16px}
+.promo-meta,.promo-dates{font-size:11px;color:#718096}.promo-dates{margin-top:9px}
+.promo-actions{justify-content:flex-start;margin-top:18px}.promo-actions button,.promo-close{border:1px solid #dce4e0;background:#fff;border-radius:8px;padding:8px 12px;color:#234438;cursor:pointer}
+.promo-status{min-height:22px;color:#3b7356;font-size:13px}.promo-error{padding:16px;background:#fff0f1;color:#a52e3d;border-radius:10px}
+.promo-dialog{border:0;border-radius:16px;padding:24px;width:min(720px,calc(100% - 28px));max-height:90vh;overflow:auto;box-shadow:0 24px 80px #142e2440}.promo-dialog::backdrop{background:#14251d88}
+.promo-dialog-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.promo-dialog-heading h2{margin:6px 0}
+.promo-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.promo-form-grid label{display:grid;gap:6px;font-size:12px;font-weight:700;color:#43584f}
+.promo-form-grid input,.promo-form-grid select{width:100%;min-height:40px;border:1px solid #d8e1dc;border-radius:8px;padding:9px;font:inherit}
+.promo-check{display:flex;align-items:center;gap:9px;margin:17px 0;font-size:13px}.promo-error{color:#ad3341;font-size:13px}
+@media(max-width:600px){.promo-hero{align-items:flex-start;flex-direction:column}.promo-form-grid{grid-template-columns:1fr}}

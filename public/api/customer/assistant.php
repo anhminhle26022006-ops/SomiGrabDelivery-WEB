@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/_kernel.php';
-require_once __DIR__ . '/../../app/Services/DeliveryInput.php';
-require_once __DIR__ . '/../../app/Services/GeminiSupportService.php';
+require_once __DIR__ . '/../_kernel.php';
+require_once __DIR__ . '/../../../app/Services/DeliveryInput.php';
+require_once __DIR__ . '/../../../app/Services/GeminiSupportService.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? null;

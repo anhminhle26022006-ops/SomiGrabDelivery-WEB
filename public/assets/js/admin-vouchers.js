@@ -9,7 +9,13 @@
   })[char]);
 
   const money = (value, currency) =>
-    new Intl.NumberFormat("vi-VN", { style: "currency", currency }).format(Number(value || 0));
+    new Intl.NumberFormat("vi-VN", { style: "currency", currency }).format(Number(value || 0) / (currency === "USD" ? 100 : 1));
+
+  function localDateTime(value) {
+    const date = new Date(value);
+    const pad = (number, size = 2) => String(number).padStart(size, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}.${pad(date.getMilliseconds(), 3)}`;
+  }
 
   async function api(method = "GET", body = null) {
     const response = await fetch("public/api/admin/vouchers.php", {
@@ -85,8 +91,8 @@
             <label>Giảm tối đa (để trống nếu không giới hạn)<input name="max_discount_minor" type="number" min="1"></label>
             <label>Tổng lượt dùng (để trống nếu không giới hạn)<input name="usage_limit" type="number" min="1"></label>
             <label>Lượt tối đa mỗi khách<input name="per_customer_limit" type="number" min="1" value="1" required></label>
-            <label>Bắt đầu<input name="starts_at" type="datetime-local" required></label>
-            <label>Kết thúc<input name="ends_at" type="datetime-local" required></label>
+            <label>Bắt đầu<input name="starts_at" type="datetime-local" step="0.001" required></label>
+            <label>Kết thúc<input name="ends_at" type="datetime-local" step="0.001" required></label>
           </div>
           <label class="promo-check"><input type="checkbox" name="active"> Bật ngay sau khi lưu</label>
           <p class="promo-error" data-error role="alert"></p>
@@ -110,8 +116,8 @@
           "min_order_minor", "max_discount_minor", "usage_limit",
           "per_customer_limit"
         ]) form.elements[field].value = item[field] ?? "";
-        form.elements.starts_at.value = item.starts_at.slice(0, 16);
-        form.elements.ends_at.value = item.ends_at.slice(0, 16);
+        form.elements.starts_at.value = localDateTime(item.starts_at);
+        form.elements.ends_at.value = localDateTime(item.ends_at);
         form.elements.active.checked = item.active === true || item.active === "t";
       }
       dialog.showModal();

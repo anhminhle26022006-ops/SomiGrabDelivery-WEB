@@ -85,7 +85,7 @@ final class CustomerReviewService
                 ? [
                     'user_id' => (string) $row['shipper_id'],
                     'name' => $row['shipper_name'],
-                    'rating_average' => $row['customer_rating_average'] === null
+                    'rating_average' => (int) ($row['customer_rating_count'] ?? 0) === 0 || $row['customer_rating_average'] === null
                         ? null
                         : (float) $row['customer_rating_average'],
                     'rating_count' => (int) ($row['customer_rating_count'] ?? 0),

@@ -1,7 +1,7 @@
 BEGIN;
 SET LOCAL search_path TO somi, public;
 
-CREATE TABLE vouchers (
+CREATE TABLE IF NOT EXISTS vouchers (
     voucher_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     code VARCHAR(40) NOT NULL UNIQUE
         CHECK (code = upper(code) AND code ~ '^[A-Z0-9_-]+$'),
@@ -24,10 +24,10 @@ CREATE TABLE vouchers (
     CHECK (discount_type <> 'PERCENT' OR discount_value <= 10000)
 );
 
-CREATE INDEX ix_vouchers_active_period
+CREATE INDEX IF NOT EXISTS ix_vouchers_active_period
     ON vouchers(active, starts_at, ends_at);
 
-CREATE TABLE voucher_redemptions (
+CREATE TABLE IF NOT EXISTS voucher_redemptions (
     redemption_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     voucher_id BIGINT NOT NULL REFERENCES vouchers(voucher_id) ON DELETE RESTRICT,
     customer_id BIGINT NOT NULL REFERENCES customer_profiles(user_id) ON DELETE RESTRICT,
@@ -37,7 +37,7 @@ CREATE TABLE voucher_redemptions (
     UNIQUE (voucher_id, customer_id, order_id)
 );
 
-CREATE INDEX ix_voucher_redemptions_customer
+CREATE INDEX IF NOT EXISTS ix_voucher_redemptions_customer
     ON voucher_redemptions(voucher_id, customer_id);
 
 ALTER TABLE order_reviews

@@ -148,7 +148,7 @@
         <section class="card card-body">
           <h2>${escapeHtml(shipper?.name || t("Shipper", "Shipper"))}</h2>
           <p>
-            ${shipper?.rating_average == null
+            ${Number(shipper?.rating_count ?? 0) <= 0 || shipper?.rating_average == null
               ? escapeHtml(t("Chưa có điểm đánh giá", "No rating yet"))
               : escapeHtml(`${Number(shipper.rating_average).toFixed(2)} / 5 · ${shipper.rating_count} ${t("đánh giá", "reviews")}`)}
           </p>

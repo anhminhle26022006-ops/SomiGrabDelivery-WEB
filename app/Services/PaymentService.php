@@ -24,6 +24,19 @@ final class PaymentService
         $q=$this->db->prepare('SELECT * FROM payments WHERE order_id=? FOR UPDATE');$q->execute([$orderId]);$existing=$q->fetch();
         if($existing){if($existing['request_key']!==$key||$existing['method']!==$method)throw new DeliveryApiError(409,'PAYMENT_ALREADY_EXISTS','Use the original payment and idempotency key.');return $this->publicPayment($existing);}
         if($order['status']!=='PENDING_PAYMENT')throw new DeliveryApiError(409,'ORDER_NOT_PAYABLE','Order cannot be paid in its current state.');
+        if (bccomp((string)$order['total_charge_minor'], '0', 0) === 0) {
+            $q = $this->db->prepare("INSERT INTO payments(order_id,amount_minor,currency_code,method,provider,request_key) VALUES(?,0,?,?,'NO_CHARGE',?) RETURNING *");
+            $q->execute([$orderId,$order['currency_code'],$method,$key]);
+            $payment = $q->fetch();
+            $this->applyVerified([
+                'kind'=>'PAYMENT','payment_id'=>$payment['payment_id'],
+                'event_id'=>'no-charge-payment:'.$payment['payment_id'],
+                'provider_payment_ref'=>'NO-CHARGE-'.$payment['payment_id'],
+                'amount_minor'=>'0','currency_code'=>$order['currency_code'],'status'=>'PAID',
+            ], 'NO_CHARGE');
+            AuditService::record($this->db,$customerId,'CUSTOMER','NO_CHARGE_PAYMENT_CONFIRMED','PAYMENT',(int)$payment['payment_id'],[],['amount_minor'=>'0','real_money'=>false]);
+            return $this->read($customerId,$orderId);
+        }
         if(DemoMode::user($this->db,$customerId)){
             $q=$this->db->prepare("INSERT INTO payments(order_id,amount_minor,currency_code,method,provider,request_key) VALUES(?,?,?,?,'DEMO',?) RETURNING *");$q->execute([$orderId,$order['total_charge_minor'],$order['currency_code'],$method,$key]);$payment=$q->fetch();
             $this->applyVerified(['kind'=>'PAYMENT','payment_id'=>$payment['payment_id'],'event_id'=>'demo-payment:'.$payment['payment_id'],'provider_payment_ref'=>'DEMO-NO-MONEY-'.$payment['payment_id'],'amount_minor'=>(string)$payment['amount_minor'],'currency_code'=>$payment['currency_code'],'status'=>'PAID'],'DEMO');
@@ -131,13 +144,31 @@ final class PaymentService
             $q=$this->db->prepare("SELECT 1 FROM order_status_history WHERE order_id=? AND old_status='NO_SHIPPER_FOUND' AND new_status='CANCELLED' AND actor_kind='SYSTEM' LIMIT 1");$q->execute([$orderId]);
             if(!$q->fetchColumn())throw new DeliveryApiError(409,'REFUND_NOT_ELIGIBLE','A system cancellation after exhausted matching is required.');
         }
+        if ($p['provider'] === 'NO_CHARGE') {
+            $q=$this->db->prepare('SELECT 1 FROM refunds WHERE payment_id=? LIMIT 1');$q->execute([$p['payment_id']]);
+            if ($q->fetchColumn()) throw new DeliveryApiError(409,'REFUND_ALREADY_RESERVED','A refund is already reserved. Retry the existing refund.');
+        }
         $q=$this->db->prepare('SELECT COALESCE(sum(gross_amount_minor),0) FROM refunds WHERE payment_id=?');$q->execute([$p['payment_id']]);$reserved=(string)$q->fetchColumn();
         if(bccomp($reserved,'0')>0)throw new DeliveryApiError(409,'REFUND_ALREADY_RESERVED','A refund is already reserved. Retry the existing refund.');
         $fee=$reason==='RETURN_FEE_DEDUCTION'?(string)$order['return_fee_minor']:($reason==='NO_SHIPPER_FOUND'?'0':(string)$order['cancellation_fee_minor']);
+        if ($p['provider'] === 'NO_CHARGE') $fee = '0';
         if(bccomp($fee,(string)$p['amount_minor'])>0)throw new DeliveryApiError(409,'REFUND_POLICY_INVALID','Deduction exceeds captured amount.');
         $amount=bcsub((string)$p['amount_minor'],$fee,0);
         $q=$this->db->prepare('INSERT INTO refunds(payment_id,order_id,reason,gross_amount_minor,deducted_fee_minor,refund_amount_minor,currency_code,provider,request_key) VALUES (?,?,?,?,?,?,?,?,?) RETURNING *');$q->execute([$p['payment_id'],$orderId,$reason,$p['amount_minor'],$fee,$amount,$p['currency_code'],$p['provider'],$key]);$refund=$q->fetch();
-        JobQueue::enqueue($this->db,'REFUND','refund:'.$refund['refund_id'],['refund_id'=>(string)$refund['refund_id']]);
+        if ($p['provider'] === 'NO_CHARGE') {
+            $this->applyVerified([
+                'kind'=>'REFUND','payment_id'=>$p['payment_id'],
+                'event_id'=>'no-charge-refund:'.$refund['refund_id'],
+                'provider_payment_ref'=>$p['provider_payment_ref'],
+                'refund_id'=>$refund['refund_id'],
+                'provider_refund_id'=>'NO-CHARGE-REFUND-'.$refund['refund_id'],
+                'amount_minor'=>'0','currency_code'=>$p['currency_code'],'status'=>'SUCCEEDED',
+            ], 'NO_CHARGE');
+            $q=$this->db->prepare('SELECT * FROM refunds WHERE refund_id=?');
+            $q->execute([$refund['refund_id']]);$refund=$q->fetch();
+        } else {
+            JobQueue::enqueue($this->db,'REFUND','refund:'.$refund['refund_id'],['refund_id'=>(string)$refund['refund_id']]);
+        }
         AuditService::record($this->db,$adminId,$adminId?'ADMIN':'SYSTEM','REFUND_REQUESTED','REFUND',(int)$refund['refund_id'],[],['reason'=>$reason,'amount_minor'=>$amount]);
         return $refund;
     }

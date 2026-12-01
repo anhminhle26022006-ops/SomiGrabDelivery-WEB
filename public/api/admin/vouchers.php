@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../_kernel.php';
-require_once __DIR__ . '/../../Services/DeliveryInput.php';
-require_once __DIR__ . '/../../Services/AccessControl.php';
-require_once __DIR__ . '/../../Services/AuditService.php';
+require_once __DIR__ . '/../../../app/Services/DeliveryInput.php';
+require_once __DIR__ . '/../../../app/Services/AccessControl.php';
+require_once __DIR__ . '/../../../app/Services/AuditService.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
 
@@ -93,7 +93,7 @@ somi_run_api(
             DeliveryInput::invalid('discount_value');
         }
 
-        $minimum = DeliveryInput::id($input['min_order_minor'] ?? 0, 'min_order_minor');
+        $minimum = DeliveryInput::amount($input['min_order_minor'] ?? 0, 'min_order_minor');
         $perCustomer = DeliveryInput::id($input['per_customer_limit'] ?? 1, 'per_customer_limit');
         $maxDiscount = isset($input['max_discount_minor'])
             ? DeliveryInput::id($input['max_discount_minor'], 'max_discount_minor')
@@ -130,7 +130,7 @@ somi_run_api(
             'per_customer_limit' => $perCustomer,
             'starts_at' => $startsAt->format(DATE_ATOM),
             'ends_at' => $endsAt->format(DATE_ATOM),
-            'active' => $active,
+            'active' => $active ? 'true' : 'false',
         ];
 
         if ($action === 'CREATE') {
@@ -151,7 +151,6 @@ somi_run_api(
             $event = 'VOUCHER_CREATED';
         } else {
             $id = DeliveryInput::id($input['voucher_id'] ?? null, 'voucher_id');
-            unset($data['active']);
 
             $q = $db->prepare(
                 'UPDATE vouchers SET
@@ -166,6 +165,7 @@ somi_run_api(
                     per_customer_limit = :per_customer_limit,
                     starts_at = :starts_at,
                     ends_at = :ends_at,
+                    active = :active,
                     updated_at = now()
                  WHERE voucher_id = :voucher_id
                  RETURNING *'

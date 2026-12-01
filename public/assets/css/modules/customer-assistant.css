@@ -1,0 +1,25 @@
+.ca-shell{max-width:900px;min-height:70vh;margin:0 auto;padding:24px;display:flex;flex-direction:column;background:#fff;border:1px solid #e5ebe7;border-radius:22px;box-shadow:0 14px 45px #193d3210}
+.ca-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #edf1ee}
+.ca-back{justify-self:start;color:#426b59;text-decoration:none;font-size:13px;font-weight:700}
+.ca-mark,.ca-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:#1c6249;color:#fff;font-weight:800}
+.ca-eyebrow{margin:0 0 3px;color:#72917e;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.ca-header h1{margin:0;color:#183b2e;font-size:22px}
+.ca-subtitle{margin:4px 0 0;color:#718078;font-size:12px}
+.ca-privacy{display:flex;gap:10px;align-items:center;margin:18px 0;padding:12px 14px;border-radius:12px;background:#f3f8ed;color:#55734c;font-size:12px}
+.ca-privacy p{margin:0}
+.ca-messages{display:flex;flex:1;min-height:260px;max-height:52vh;flex-direction:column;gap:14px;overflow:auto;padding:8px 2px 18px}
+.ca-message{display:flex;align-items:flex-end;gap:9px;max-width:84%}
+.ca-message .ca-avatar{width:29px;height:29px;flex:0 0 29px;border-radius:10px;font-size:11px}
+.ca-bubble{padding:12px 15px;border-radius:16px;background:#f3f6f4;color:#253b32;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.ca-user{align-self:flex-end}
+.ca-user .ca-bubble{background:#1d634a;color:#fff;border-bottom-right-radius:5px}
+.ca-bot .ca-bubble{border-bottom-left-radius:5px}
+.ca-prompts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.ca-prompts button{border:1px solid #dbe7df;border-radius:22px;background:#fff;color:#3c6651;padding:8px 12px;font-size:11px;cursor:pointer}
+.ca-prompts button:hover{background:#eff7f1}
+.ca-composer{display:flex;align-items:flex-end;gap:10px;padding:9px;border:1px solid #dbe4de;border-radius:16px;background:#fbfdfb}
+.ca-composer textarea{flex:1;max-height:120px;resize:none;border:0;outline:0;background:transparent;padding:8px;color:#20382d;font:inherit;font-size:14px}
+.ca-composer button{border:0;border-radius:11px;background:#1d634a;color:#fff;padding:10px 17px;font-weight:700;cursor:pointer}
+.ca-composer button:disabled{opacity:.5;cursor:wait}
+.ca-status{min-height:18px;margin:6px 4px 0;color:#78877e;font-size:11px}
+@media(max-width:600px){.ca-shell{min-height:75vh;padding:16px;border-radius:16px}.ca-header{grid-template-columns:auto 42px 1fr;gap:9px}.ca-header h1{font-size:18px}.ca-back{font-size:11px}.ca-message{max-width:94%}}

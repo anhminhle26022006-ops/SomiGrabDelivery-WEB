@@ -41,6 +41,15 @@ final class PrivateStorageService
             if((int)$file['owner_id']!==$user&&!$file['message_id'])throw new DeliveryApiError(404,'FILE_NOT_FOUND','File not found.');
             InteractionService::requireConversation($this->db,$user,$role,(int)$file['order_id']);return;
         }
+        if($file['purpose']==='EVIDENCE'&&$role==='CUSTOMER'){
+            $q=$this->db->prepare("SELECT 1 FROM orders o JOIN deliveries d ON d.order_id=o.order_id
+                JOIN order_assignments a ON a.assignment_id=d.assignment_id
+                JOIN delivery_evidence e ON e.delivery_id=d.delivery_id AND e.uploaded_by=a.shipper_id
+                WHERE o.order_id=? AND o.customer_id=? AND e.object_key=? AND e.uploaded_by=? AND e.deleted_at IS NULL AND e.delete_after>now()");
+            $q->execute([$file['order_id'],$user,$file['object_key'],$file['owner_id']]);
+            if(!$q->fetchColumn())throw new DeliveryApiError(404,'FILE_NOT_FOUND','File not found.');
+            return;
+        }
         if((int)$file['owner_id']!==$user)throw new DeliveryApiError(404,'FILE_NOT_FOUND','File not found.');
         if(($file['purpose']==='EVIDENCE'&&$role!=='SHIPPER')||($file['purpose']==='KYC'&&!in_array($role,['CUSTOMER','SHIPPER'],true)))throw new DeliveryApiError(404,'FILE_NOT_FOUND','File not found.');
         if($file['purpose']==='TICKET'){
@@ -50,6 +59,13 @@ final class PrivateStorageService
     }
     public function listing(int $user,array $in,string $role='CUSTOMER'):array {
         if(isset($in['ticket_id'])){
+            if($role!=='ADMIN'){
+                $ticket=DeliveryInput::id($in['ticket_id']);
+                $q=$this->db->prepare('SELECT 1 FROM support_tickets WHERE ticket_id=? AND opened_by=? AND opened_role=?');$q->execute([$ticket,$user,$role]);
+                if(!$q->fetchColumn())throw new DeliveryApiError(404,'TICKET_NOT_FOUND','Ticket not found.');
+                $q=$this->db->prepare("SELECT file_id,purpose,original_name,mime_type,byte_size FROM private_files WHERE ticket_id=? AND owner_id=? AND purpose='TICKET' AND deleted_at IS NULL AND delete_after>now() ORDER BY file_id DESC LIMIT 50");$q->execute([$ticket,$user]);
+                return ['items'=>$q->fetchAll()];
+            }
             AccessControl::requirePermission($this->db,$user,'ADMIN','storage.read_support');AccessControl::requirePermission($this->db,$user,'ADMIN','support.manage_all');
             $ticket=DeliveryInput::id($in['ticket_id']);$q=$this->db->prepare('SELECT order_id FROM support_tickets WHERE ticket_id=?');$q->execute([$ticket]);$row=$q->fetch();if(!$row)throw new DeliveryApiError(404,'TICKET_NOT_FOUND','Ticket not found.');
             $q=$this->db->prepare("SELECT file_id,purpose,original_name,mime_type,byte_size FROM private_files WHERE (ticket_id=? OR (order_id=? AND (purpose='EVIDENCE' OR (purpose='CHAT' AND message_id IS NOT NULL)))) AND deleted_at IS NULL AND delete_after>now() ORDER BY file_id DESC LIMIT 50");$q->execute([$ticket,$row['order_id']]);

@@ -3,6 +3,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/CustomerAddressService.php';
 require_once __DIR__ . '/PricingContextProvider.php';
 require_once __DIR__ . '/DistanceWeightPrice.php';
+require_once __DIR__ . '/PickupSchedule.php';
+require_once __DIR__ . '/OrderSchedule.php';
+require_once __DIR__ . '/VoucherService.php';
 
 final class OrderQuoteService
 {
@@ -16,7 +19,8 @@ final class OrderQuoteService
 
     public function create(int $customerId, array $input): array
     {
-        DeliveryInput::only($input, ['pickup', 'delivery', 'parcel', 'customer_note', 'currency_code']);
+        DeliveryInput::only($input, ['pickup', 'delivery', 'parcel', 'customer_note', 'currency_code', 'schedule', 'voucher_code']);
+        $schedule = OrderSchedule::normalize($input['schedule'] ?? null);
         if (array_key_exists('currency_code', $input) && !in_array($input['currency_code'], ['VND', 'USD'], true)) DeliveryInput::invalid('currency_code');
         $pickup = $this->point($customerId, $input['pickup'] ?? null);
         $delivery = $this->point($customerId, $input['delivery'] ?? null);
@@ -79,11 +83,20 @@ final class OrderQuoteService
         $weather = $q->fetch();
         if (!$weather) $this->unconfigured();
         $total = self::total($subtotal, (string) $time['multiplier'], (string) $weather['multiplier']);
+        $baseTotal = $total;
+        $voucher = null;
+        $voucherCode = DeliveryInput::text($input['voucher_code'] ?? null, 'voucher_code', 40, false);
+        if ($voucherCode !== null) {
+            $voucher = VoucherService::preview($this->db, $customerId, $voucherCode, $baseTotal, $currency);
+            $total = bcsub($baseTotal, $voucher['discount_minor'], 0);
+        }
         $feeQuery=$this->db->prepare('SELECT after_status,fee_minor FROM cancellation_fee_rules WHERE pricing_policy_id=?');
         $feeQuery->execute([$policy['pricing_policy_id']]);$cancellationFees=[];
-        foreach($feeQuery->fetchAll() as $fee){if(bccomp((string)$fee['fee_minor'],$total)>0) $this->unconfigured();$cancellationFees[$fee['after_status']]=(string)$fee['fee_minor'];}
+        foreach($feeQuery->fetchAll() as $fee){if(bccomp((string)$fee['fee_minor'],$baseTotal)>0) $this->unconfigured();$cancellationFees[$fee['after_status']]=(string)$fee['fee_minor'];}
         $snapshot = [
+            'schedule' => $schedule,
             'cancellation_fees' => $cancellationFees,
+            'voucher' => $voucher,
             'pickup' => $pickup, 'delivery' => $delivery, 'parcel' => $parcel, 'customer_note' => $note,
             'currency_code' => $currency, 'app_language' => $language,
             'pricing_policy_id' => $policy['pricing_policy_id'], 'pricing_policy_version' => $policy['config_version'],
@@ -94,7 +107,7 @@ final class OrderQuoteService
             'components' => $priceComponents + [
                 'time_band_id' => $time['time_band_id'], 'time_multiplier' => (string) $time['multiplier'],
                 'weather_band_id' => $weather['weather_band_id'], 'weather_multiplier' => (string) $weather['multiplier'],
-                'total_charge_minor' => $total, 'return_fee_minor' => (string) $policy['return_fee_minor'], 'cancellation_fee_before_assignment_minor' => '0'],
+                'total_charge_minor' => $total, 'subtotal_before_voucher_minor' => $baseTotal, 'voucher_discount_minor' => $voucher['discount_minor'] ?? '0', 'return_fee_minor' => (string) $policy['return_fee_minor'], 'cancellation_fee_before_assignment_minor' => '0'],
         ];
         $quoteId = bin2hex(random_bytes(16));
         $q = $this->db->prepare("INSERT INTO order_quotes (quote_id, customer_id, snapshot, expires_at) VALUES (:id, :owner, CAST(:snapshot AS jsonb), clock_timestamp() + interval '5 minutes') RETURNING expires_at");

@@ -5,6 +5,11 @@
  * you add new Vietnamese text to the customer pages.
  */
 window.SomiLangEN = {
+  "Chat với Shipper": "Chat with Shipper",
+  "Hỗ trợ": "Support",
+  "Hỗ trợ từ SOMI": "SOMI support",
+  "Thời điểm lấy hàng (giờ Việt Nam, UTC+7)": "Pickup time (Vietnam time, UTC+7)",
+  "Hẹn trước ít nhất 30 phút, tối đa 7 ngày. Sau khi thanh toán được xác nhận, SOMI bắt đầu tìm shipper trước giờ hẹn 15 phút và ưu tiên đơn đến hẹn. Thời gian thực tế phụ thuộc shipper nhận đơn.": "Schedule 30 minutes to 7 days ahead. After verified payment, SOMI starts matching 15 minutes before pickup and prioritizes due appointments. Actual timing depends on shipper availability.",
   "Chọn điểm lấy và điểm giao. Xem báo giá trước khi xác nhận đơn hàng.": "Choose pickup and delivery locations. Review the quote before confirming your order.",
   "Địa chỉ lấy hàng": "Pickup address",
   "Địa chỉ giao hàng": "Delivery address",
@@ -858,5 +863,13 @@ window.SomiLangEN = {
   "Đã thêm địa chỉ.": "Address added.",
   "Địa chỉ mặc định được điền sẵn làm điểm lấy hàng khi bạn tạo đơn.": "Your default address is filled in as the pickup when you create an order.",
   "45 Phan Đăng Lưu, Phường 3": "45 Phan Dang Luu, Ward 3",
-  "12 Nguyễn Văn Trỗi, Phường 11": "12 Nguyen Van Troi, Ward 11"
+  "12 Nguyễn Văn Trỗi, Phường 11": "12 Nguyen Van Troi, Ward 11",
+  "ĐIỂM ĐẾN QUEN THUỘC": "YOUR GO-TO PLACES",
+  "Lưu một lần, gửi hàng nhanh hơn mỗi ngày.": "Save once. Send faster, every day.",
+  "Địa chỉ của bạn": "Your places",
+  "Sẵn sàng cho lần gửi tiếp theo": "Ready for your next delivery",
+  "Dễ tìm, dễ giao": "Easy to find, easy to deliver",
+  "Thêm số nhà, tên đường và hướng dẫn đến điểm lấy hàng.": "Add the house number, street and directions to your pickup spot.",
+  "Tạo đơn gửi hàng": "Create a delivery",
+  "MỖI CHUYẾN GỬI, MỘT NIỀM TIN": "A LITTLE CARE. EVERY DELIVERY."
 };

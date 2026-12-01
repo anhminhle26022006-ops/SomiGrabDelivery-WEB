@@ -26,6 +26,14 @@ final class DeliveryInput
         return (int) $value;
     }
 
+    public static function amount($value, string $field): string
+    {
+        if ((!is_int($value) && !is_string($value))
+            || !preg_match('/^(0|[1-9][0-9]{0,18})$/D', (string) $value)
+            || bccomp((string) $value, '9223372036854775807', 0) > 0) self::invalid($field);
+        return (string) $value;
+    }
+
     public static function decimal($value, string $field, int $scale, string $min, string $max): string
     {
         if ((!is_string($value) && !is_int($value) && !is_float($value)) || !preg_match('/^-?[0-9]{1,9}(?:\.[0-9]{1,' . $scale . '})?$/D', (string) $value)) self::invalid($field);

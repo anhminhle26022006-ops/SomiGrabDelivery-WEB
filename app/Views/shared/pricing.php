@@ -9,7 +9,7 @@ $pc = static function (string $en, string $vi): void {
     <p class="eyebrow dark-eyebrow"><?php $pc('SIMPLE, UPFRONT PRICING', 'BẢNG GIÁ RÕ RÀNG'); ?></p>
     <h1><?php $pc('Know the cost before you send.', 'Biết trước chi phí trước khi gửi.'); ?></h1>
     <p><?php $pc('Pay for the distance and weight of your parcel. Clear adjustments for peak hours and weather, shown before payment.', 'Cước tính theo quãng đường và trọng lượng hàng. Hệ số giờ cao điểm và thời tiết rõ ràng, hiển thị trước khi thanh toán.'); ?></p>
-    <a class="button button-dark" href="<?= linkTo('auth', ['next' => 'customer']) ?>"><?php $pc('Send a Package', 'Gửi hàng'); ?> <span aria-hidden="true">↗</span></a>
+    <a class="button button-dark" href="<?= linkTo('auth', ['next' => 'customer']) ?>"><?php $pc('Send a Package', 'Gửi hàng'); ?> <span aria-hidden="true"><svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
   </section>
 
   <section class="pricing-layout" aria-labelledby="pricing-table-title">

@@ -77,7 +77,9 @@
     }
 
     if (!response.ok) {
-      throw new Error(data.error || t("Không thể xử lý yêu cầu.", "The request could not be completed."));
+      const error = new Error(data.error || t("Không thể xử lý yêu cầu.", "The request could not be completed."));
+      error.code = data.code;
+      throw error;
     }
 
     return data;
@@ -136,6 +138,7 @@
     }
 
     let selectedRating = 0;
+    let submitting = false;
     const selectedTags = new Set();
 
     root.innerHTML = `
@@ -160,6 +163,7 @@
                 role="radio"
                 aria-checked="false"
                 aria-label="${escapeHtml(`${number} ${t("sao", "stars")}: ${ratingLabels[number]}`)}"
+                tabindex="${number === 1 ? 0 : -1}"
                 data-star="${number}"
               >★</button>
             `).join("")}
@@ -200,6 +204,7 @@
 
     const paintStars = (rating) => {
       starButtons.forEach((button) => {
+        button.tabIndex = Number(button.dataset.star) === (selectedRating || 1) ? 0 : -1;
         const active = Number(button.dataset.star) <= rating;
         button.classList.toggle("on", active);
         button.setAttribute(
@@ -249,7 +254,19 @@
       button.addEventListener("focus", () => {
         paintStars(Number(button.dataset.star));
       });
+      button.addEventListener("keydown", (event) => {
+        const index = starButtons.indexOf(button);
+        const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1
+          : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
+        const target = event.key === "Home" ? 0 : event.key === "End" ? 4
+          : direction ? (index + direction + 5) % 5 : null;
+        if (target === null || submitting) return;
+        event.preventDefault();
+        starButtons[target].click();
+        starButtons[target].focus();
+      });
       button.addEventListener("click", () => {
+        if (submitting) return;
         selectedRating = Number(button.dataset.star);
         paintStars(selectedRating);
         root.querySelector("[data-rating-label]").textContent = ratingLabels[selectedRating];
@@ -268,7 +285,9 @@
     submit.addEventListener("click", async () => {
       if (!selectedRating || submit.disabled) return;
 
+      submitting = true;
       submit.disabled = true;
+      root.querySelectorAll("[data-star], [data-tag], #review-comment").forEach(control => { control.disabled = true; });
       status.textContent = t("Đang gửi đánh giá…", "Submitting review…");
 
       try {
@@ -285,7 +304,18 @@
         };
         renderExistingReview(saved);
       } catch (error) {
+        if (error.code === "REVIEW_ALREADY_EXISTS") {
+          try {
+            const latest = await api("GET");
+            if (latest.review) {
+              renderExistingReview(latest);
+              return;
+            }
+          } catch { /* Keep the form and its values if refreshing fails. */ }
+        }
         status.textContent = error.message;
+        submitting = false;
+        root.querySelectorAll("[data-star], [data-tag], #review-comment").forEach(control => { control.disabled = false; });
         submit.disabled = false;
       }
     });

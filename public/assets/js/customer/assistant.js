@@ -9,6 +9,7 @@
   const messages = root.querySelector("[data-messages]");
   const send = root.querySelector("[data-send]");
   const status = root.querySelector("[data-status]");
+  const t = (vi, en) => (window.SomiI18n?.lang || document.documentElement.lang || "vi").startsWith("en") ? en : vi;
 
   function addMessage(text, kind) {
     const article = document.createElement("article");
@@ -38,9 +39,9 @@
     input.value = "";
     input.style.height = "auto";
     send.disabled = true;
-    status.textContent = "SOMI đang soạn câu trả lời…";
+    status.textContent = t("SOMI đang soạn câu trả lời…", "SOMI is composing a reply…");
 
-    const pending = addMessage("Đang tìm câu trả lời…", "bot");
+    const pending = addMessage(t("Đang tìm câu trả lời…", "Finding an answer…"), "bot");
     try {
       const response = await fetch("public/api/customer/assistant.php", {
         method: "POST",
@@ -51,15 +52,18 @@
 
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.error || "Chatbot hiện chưa trả lời được. Vui lòng thử lại.");
+        throw new Error(data.error || t("Chatbot hiện chưa trả lời được. Vui lòng thử lại.", "Chatbot is unavailable. Please try again."));
       }
 
+      if (typeof data.answer !== "string" || !data.answer.trim()) {
+        throw new Error(t("Máy chủ trả về câu trả lời không hợp lệ.", "The server returned an invalid answer."));
+      }
       pending.querySelector(".ca-bubble").textContent = data.answer;
       status.textContent = "";
     } catch (error) {
       pending.remove();
-      addMessage(error.message || "Có lỗi kết nối. Vui lòng thử lại.", "bot");
-      status.textContent = "Chưa gửi được câu trả lời.";
+      addMessage(error.message || t("Có lỗi kết nối. Vui lòng thử lại.", "Connection failed. Please try again."), "bot");
+      status.textContent = t("Chưa gửi được câu trả lời.", "Could not retrieve an answer.");
     } finally {
       send.disabled = false;
       input.focus();
@@ -77,6 +81,6 @@
   });
 
   root.querySelectorAll("[data-prompt]").forEach(button => {
-    button.addEventListener("click", () => ask(button.dataset.prompt || ""));
+    button.addEventListener("click", () => ask(window.SomiI18n?.t(button.dataset.prompt || "") || button.dataset.prompt || ""));
   });
 })();

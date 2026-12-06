@@ -11,8 +11,10 @@ final class VoucherService
         int $customerId,
         string $code,
         string $subtotalMinor,
-        string $currency
+        string $currency,
+        ?int $now = null
     ): array {
+        $now ??= time();
         $code = strtoupper(trim($code));
         if (!preg_match('/^[A-Z0-9_-]{3,40}$/D', $code)) {
             throw new DeliveryApiError(422, 'INVALID_VOUCHER', 'Voucher code is invalid.');
@@ -40,7 +42,7 @@ final class VoucherService
         if ($voucher['currency_code'] !== $currency) {
             throw new DeliveryApiError(422, 'VOUCHER_CURRENCY_MISMATCH', 'Voucher currency does not match.');
         }
-        if (strtotime($voucher['starts_at']) > time() || strtotime($voucher['ends_at']) <= time()) {
+        if (strtotime($voucher['starts_at']) > $now || strtotime($voucher['ends_at']) <= $now) {
             throw new DeliveryApiError(422, 'VOUCHER_EXPIRED', 'This voucher is not currently valid.');
         }
         if (bccomp($subtotalMinor, (string)$voucher['min_order_minor'], 0) < 0) {

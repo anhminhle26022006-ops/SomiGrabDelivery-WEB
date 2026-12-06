@@ -26,6 +26,30 @@ final class DeliveryInput
         return (int) $value;
     }
 
+    /** Positive PostgreSQL INTEGER, distinct from BIGINT identity values. */
+    public static function integerLimit($value, string $field): int
+    {
+        $number = self::id($value, $field);
+        if ($number > 2147483647) self::invalid($field);
+        return $number;
+    }
+
+    /** Explicit ISO 8601 time; reject relative dates and silent calendar rollover. */
+    public static function timestamp($value, string $field): DateTimeImmutable
+    {
+        $text = self::text($value, $field, 40);
+        if (str_starts_with($text, '0000-')) self::invalid($field);
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/D', $text)) self::invalid($field);
+        try {
+            $date = new DateTimeImmutable($text);
+            $errors = DateTimeImmutable::getLastErrors();
+        } catch (Exception $error) {
+            self::invalid($field);
+        }
+        if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) self::invalid($field);
+        return $date;
+    }
+
     public static function amount($value, string $field): string
     {
         if ((!is_int($value) && !is_string($value))
@@ -65,7 +89,7 @@ final class DeliveryInput
         return $out;
     }
 
-    public static function invalid(string $field): void
+    public static function invalid(string $field): never
     {
         throw new DeliveryApiError(422, 'VALIDATION_ERROR', 'Invalid or missing field: ' . $field . '.');
     }

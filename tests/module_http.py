@@ -42,6 +42,8 @@ try:
  admin_case('UPDATE missing voucher',{'action':'UPDATE','voucher_id':99999999},404,'VOUCHER_NOT_FOUND')
  admin_case('Duplicate voucher code',{'code':'TC_HTTP_001'},409,'CONCURRENT_CHANGE')
  admin_case('Tạo PERCENT hợp lệ',{'discount_type':'PERCENT','discount_value':1500},201)
+ big=admin_case('Large FIXED exact JSON',{'discount_value':'9007199254740993'},201)
+ record('Large FIXED returned as exact string',big.get('voucher',{}).get('discount_value')=='9007199254740993')
  for title,override in [('Code quá ngắn',{'code':'AB'}),('Code dài 41 ký tự',{'code':'A'*41}),('Code chứa ký tự cấm',{'code':'ABC!'}),('Discount value không hợp lệ 0',{'discount_value':0}),('Discount value không hợp lệ -1',{'discount_value':-1}),('Discount value không hợp lệ 1.5',{'discount_value':1.5}),('Discount value không hợp lệ true',{'discount_value':True}),('PERCENT lớn hơn 100%',{'discount_type':'PERCENT','discount_value':10001}),('Tiền tệ ngoài danh mục',{'currency_code':'EUR'}),('Active sai kiểu JSON',{'active':'false'}),('Usage limit bằng 0',{'usage_limit':0})]:admin_case(title,override,422,'VALIDATION_ERROR')
  admin_case('Chấp nhận minimum bằng 0',{'min_order_minor':'0'},201)
  admin_case('Ngày không parse được',{'starts_at':'not-a-date'},422,'VALIDATION_ERROR')

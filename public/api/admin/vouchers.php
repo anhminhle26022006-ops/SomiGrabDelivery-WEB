@@ -26,6 +26,9 @@ somi_run_api(
                  LIMIT 200"
             )->fetchAll();
 
+            // BIGINT discounts must not cross JSON as lossy JavaScript numbers.
+            foreach ($rows as &$row) $row['discount_value'] = (string) $row['discount_value'];
+            unset($row);
             return [200, ['items' => $rows]];
         }
 
@@ -186,6 +189,7 @@ somi_run_api(
             ['code' => $code, 'active' => $voucher['active']]
         );
 
+        $voucher['discount_value'] = (string) $voucher['discount_value'];
         return [$action === 'CREATE' ? 201 : 200, ['voucher' => $voucher]];
     }
 );

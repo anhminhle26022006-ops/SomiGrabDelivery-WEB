@@ -1,0 +1,17 @@
+parameters:
+    level: 1
+    phpVersion: 80300
+    tmpDir: .phpstan-cache
+    paths:
+        - app/Services/CustomerReviewService.php
+        - app/Services/DeliveryInput.php
+        - app/Services/VoucherService.php
+        - app/Services/GeminiSupportService.php
+        - public/api/admin/vouchers.php
+    scanDirectories:
+        - app/Services
+        - app/Domain
+        - app/Config
+    scanFiles:
+        - public/api/_kernel.php
+        - public/api/_bootstrap.php

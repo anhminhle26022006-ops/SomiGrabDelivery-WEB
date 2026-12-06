@@ -193,6 +193,17 @@ final class CustomerReviewService
             );
         }
 
+        // Lock the shared aggregate BEFORE inserting. Different orders for the
+        // same shipper must serialize so the following AVG/COUNT sees the prior
+        // committed review at the API's READ COMMITTED isolation level.
+        $shipperLock = $this->db->prepare(
+            'SELECT user_id FROM shipper_profiles WHERE user_id = :shipper_id FOR UPDATE'
+        );
+        $shipperLock->execute(['shipper_id' => $shipperId]);
+        if (!$shipperLock->fetchColumn()) {
+            throw new DeliveryApiError(409, 'SHIPPER_NOT_FOUND', 'Shipper profile is unavailable.');
+        }
+
         $insert = $this->db->prepare(
             'INSERT INTO order_reviews
                 (order_id, customer_id, shipper_id, rating, tags, comment)

@@ -33,6 +33,7 @@ if($mode==='init'){
  INSERT INTO role_permissions SELECT 2,permission_id FROM permissions;
  INSERT INTO user_roles VALUES(1,1),(2,2),(3,2),(4,3),(5,2);
  INSERT INTO orders(order_id,customer_id,order_code,status) VALUES(1,2,'HTTP-DONE','DELIVERED'),(2,2,'HTTP-PENDING','PENDING_PAYMENT'),(3,3,'HTTP-OTHER','DELIVERED'),(4,2,'HTTP-MISSING','DELIVERED'),(5,2,'HTTP-BLANK','DELIVERED');
+ INSERT INTO orders(order_id,customer_id,order_code,status) SELECT 100+row_number() OVER(),2,'HTTP-STATE-'||state,state FROM unnest(ARRAY['PENDING_PAYMENT','SEARCHING_SHIPPER','NO_SHIPPER_FOUND','SHIPPER_ASSIGNED','PICKED_UP','IN_DELIVERY','RETURNING','RETURNED','CANCELLED']) AS state;
  INSERT INTO order_assignments VALUES(1,1,4,'COMPLETED'),(3,3,4,'COMPLETED'),(5,5,4,'COMPLETED');");
  $sql=file_get_contents(__DIR__.'/../database/migrations/20261130_sqa_qc_features.sql');
  $sql=preg_replace('/^BEGIN;\s*|^COMMIT;\s*|^SET LOCAL search_path[^;]+;\s*/m','',$sql);$db->exec($sql);
@@ -46,6 +47,7 @@ if(!$valid($schema))throw new RuntimeException('Isolated test schema required.')
 $db->exec('SET search_path TO "'.$schema.'", pg_catalog');
 if(PHP_SAPI==='cli'){
  if($mode==='cleanup'){$db->exec('SET search_path TO pg_catalog');$db->exec('DROP SCHEMA "'.$schema.'" CASCADE');echo "CLEANED\n";exit;}
+ if($mode==='seed-voucher-list'){$db->exec("INSERT INTO vouchers(code,title,currency_code,discount_type,discount_value,starts_at,ends_at,active,created_at) SELECT 'BULK_'||n,'Fixture bulk','VND','FIXED',1000,now()-interval '1 day',now()+interval '1 day',true,now()+n*interval '1 second' FROM generate_series(1,205) n; INSERT INTO voucher_redemptions(voucher_id,customer_id,order_id,discount_minor) SELECT voucher_id,2,2,1000 FROM vouchers WHERE code='BULK_205'");echo "SEEDED";exit;}
  if($mode==='deny-order-read'){$db->exec("DELETE FROM role_permissions WHERE role_id=2 AND permission_id=(SELECT permission_id FROM permissions WHERE permission_code='order.read_own')");echo "DENIED";exit;}
  if($mode==='restore-order-read'){$db->exec("INSERT INTO role_permissions SELECT 2,permission_id FROM permissions WHERE permission_code='order.read_own' ON CONFLICT DO NOTHING");echo "RESTORED";exit;}
  if($mode==='stats'){echo json_encode(['vouchers'=>$db->query('SELECT code,active FROM vouchers ORDER BY voucher_id')->fetchAll(),'audits'=>$db->query('SELECT action FROM audit_logs')->fetchAll(),'reviews'=>$db->query('SELECT order_id,rating FROM order_reviews')->fetchAll(),'score'=>$db->query('SELECT customer_rating_average,customer_rating_count FROM shipper_profiles WHERE user_id=4')->fetch()]);exit;}

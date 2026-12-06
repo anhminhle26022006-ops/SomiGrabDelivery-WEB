@@ -38,7 +38,7 @@ try:
   try:urllib.request.urlopen(base+'/health',timeout=.5).close();break
   except (OSError,urllib.error.URLError):time.sleep(.1)
  for msg,role,must,must_not in [
-  ('Đơn hàng của tôi','a',['HTTP-DONE','HTTP-PENDING','50000','VND'],['HTTP-OTHER','0900000002','a@example.invalid']),
+  ('Đơn hàng của tôi','a',['HTTP-STATE-','50000','VND'],['HTTP-OTHER','0900000002','a@example.invalid']),
   ('Tra cứu đơn HTTP-OTHER','a',['Không tìm thấy'],['DELIVERED','50000']),
   ('Tra cứu đơn HTTP-NOTFOUND','a',['Không tìm thấy'],['DELIVERED','50000']),
   ('my orders','b',['HTTP-OTHER'],['HTTP-DONE','HTTP-PENDING']),
@@ -56,6 +56,10 @@ try:
   record('Assistant order authentication: '+str(role),status==expected,actual_status=status)
  fixed=admin_case('Tạo FIXED hợp lệ',{},201)
  admin_case('UPDATE valid voucher',{'action':'UPDATE','voucher_id':fixed['voucher']['voucher_id'],'code':'TC_HTTP_001','title':'Edited fixture'},200)
+ admin_case('Code được trim và uppercase',{'code':'  tc_normalized  '},201)
+ admin_case('Trùng code sau chuẩn hóa',{'code':'tc_normalized'},409,'CONCURRENT_CHANGE')
+ admin_case('Ngày kết thúc không sau bắt đầu',{'ends_at':(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=2)).isoformat()},422,'VALIDATION_ERROR')
+ admin_case('Giới hạn tùy chọn null',{'usage_limit':None,'max_discount_minor':None},201)
  admin_case('UPDATE missing voucher',{'action':'UPDATE','voucher_id':99999999},404,'VOUCHER_NOT_FOUND')
  admin_case('Duplicate voucher code',{'code':'TC_HTTP_001'},409,'CONCURRENT_CHANGE')
  admin_case('Tạo PERCENT hợp lệ',{'discount_type':'PERCENT','discount_value':1500},201)
@@ -105,6 +109,16 @@ try:
   status,p=request('customer/assistant.php','POST',body,role='a');record(title,status==expected,actual_status=status,provider_called=False)
  for endpoint,role in [('customer/assistant.php','a'),('customer/reviews.php','a'),('admin/vouchers.php','admin')]:
   status,p=request(endpoint,'POST',{'message':'x'*70000},role=role);record('Oversized body '+endpoint,status==413,actual_status=status)
+ for state in ['PENDING_PAYMENT','SEARCHING_SHIPPER','NO_SHIPPER_FOUND','SHIPPER_ASSIGNED','PICKED_UP','IN_DELIVERY','RETURNING','RETURNED','CANCELLED']:
+  code='HTTP-STATE-'+state;before=json.loads(php('stats'))['reviews']
+  status,p=request('customer/reviews.php?code='+code,role='a')
+  record('Read ineligible state '+state,status==200 and p.get('eligible') is False,actual_status=status)
+  status,p=request('customer/reviews.php','POST',{'code':code,'rating':5},role='a')
+  after=json.loads(php('stats'))['reviews']
+  record('Chặn trạng thái '+state,status==409 and p.get('code')=='REVIEW_NOT_ALLOWED' and before==after,actual_status=status,mutation_checked=True)
+ php('seed-voucher-list')
+ status,p=request('admin/vouchers.php');items=p.get('items',[])
+ record('Danh sách giới hạn 200 và tổng lượt đúng',status==200 and len(items)==200 and any(v['code']=='BULK_205' and int(v['total_used'])==1 for v in items),actual_status=status)
  result={'runtime':'PHP8.3','checks':checks,'count':len(checks),'passed':sum(c['pass_'] for c in checks),'failed':sum(not c['pass_'] for c in checks),'application_table_writes':0,'provider_requests':0,'fixture_schema_cleaned':False,'scope':'real HTTP/session guard/SQL; synthetic sessions only, not password login'}
 finally:
  if server:server.terminate();server.wait(timeout=8)

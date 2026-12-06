@@ -32,7 +32,7 @@ foreach([0,6,-1] as $rating)reject(fn()=>$service->create(1,'DONE',$rating,[],nu
 foreach([array_fill(0,9,'tag'),[''],[str_repeat('a',51)],[42]] as $tags)reject(fn()=>$service->create(1,'DONE',5,$tags,null),'INVALID_TAGS');
 reject(fn()=>$service->create(1,'DONE',5,[],str_repeat('a',501)),'INVALID_COMMENT');
 // Each valid boundary gets an independent order and is rolled back to the same baseline.
-foreach ([['TC-R-015',1,[],null],['TC-R-016',5,[],null],['TC-R-025',3,[],null],['TC-R-026',3,['a','b','c','d','e','f','g','h'],null],['TC-R-032',3,[],str_repeat('đ',500)],['TC-R-034',3,[' tag ','tag'],'   ']] as [$caseId,$rating,$tags,$comment]) {
+foreach ([['TC-R-015',1,[],null],['TC-R-016',5,[],null],['TC-R-025',3,[],null],['TC-R-026',3,['a','b','c','d','e','f','g','h'],null],['TC-R-032',3,[],str_repeat('đ',500)]] as [$caseId,$rating,$tags,$comment]) {
     $db->exec('SAVEPOINT case_boundary');
     $result=$service->create(1,'DONE',$rating,$tags,$comment);
     verify($result['review']['rating']===$rating,$caseId.' rating persisted');

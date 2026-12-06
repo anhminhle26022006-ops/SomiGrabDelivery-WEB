@@ -32,8 +32,8 @@ if($mode==='init'){
  INSERT INTO permissions(permission_code) VALUES('order.create'),('order.read_own'),('review.create_own'),('support.read_own');
  INSERT INTO role_permissions SELECT 2,permission_id FROM permissions;
  INSERT INTO user_roles VALUES(1,1),(2,2),(3,2),(4,3),(5,2);
- INSERT INTO orders(order_id,customer_id,order_code,status) VALUES(1,2,'HTTP-DONE','DELIVERED'),(2,2,'HTTP-PENDING','PENDING_PAYMENT'),(3,3,'HTTP-OTHER','DELIVERED'),(4,2,'HTTP-MISSING','DELIVERED');
- INSERT INTO order_assignments VALUES(1,1,4,'COMPLETED'),(3,3,4,'COMPLETED');");
+ INSERT INTO orders(order_id,customer_id,order_code,status) VALUES(1,2,'HTTP-DONE','DELIVERED'),(2,2,'HTTP-PENDING','PENDING_PAYMENT'),(3,3,'HTTP-OTHER','DELIVERED'),(4,2,'HTTP-MISSING','DELIVERED'),(5,2,'HTTP-BLANK','DELIVERED');
+ INSERT INTO order_assignments VALUES(1,1,4,'COMPLETED'),(3,3,4,'COMPLETED'),(5,5,4,'COMPLETED');");
  $sql=file_get_contents(__DIR__.'/../database/migrations/20261130_sqa_qc_features.sql');
  $sql=preg_replace('/^BEGIN;\s*|^COMMIT;\s*|^SET LOCAL search_path[^;]+;\s*/m','',$sql);$db->exec($sql);
  $db->commit();
@@ -46,6 +46,8 @@ if(!$valid($schema))throw new RuntimeException('Isolated test schema required.')
 $db->exec('SET search_path TO "'.$schema.'", pg_catalog');
 if(PHP_SAPI==='cli'){
  if($mode==='cleanup'){$db->exec('SET search_path TO pg_catalog');$db->exec('DROP SCHEMA "'.$schema.'" CASCADE');echo "CLEANED\n";exit;}
+ if($mode==='deny-order-read'){$db->exec("DELETE FROM role_permissions WHERE role_id=2 AND permission_id=(SELECT permission_id FROM permissions WHERE permission_code='order.read_own')");echo "DENIED";exit;}
+ if($mode==='restore-order-read'){$db->exec("INSERT INTO role_permissions SELECT 2,permission_id FROM permissions WHERE permission_code='order.read_own' ON CONFLICT DO NOTHING");echo "RESTORED";exit;}
  if($mode==='stats'){echo json_encode(['vouchers'=>$db->query('SELECT code,active FROM vouchers ORDER BY voucher_id')->fetchAll(),'audits'=>$db->query('SELECT action FROM audit_logs')->fetchAll(),'reviews'=>$db->query('SELECT order_id,rating FROM order_reviews')->fetchAll(),'score'=>$db->query('SELECT customer_rating_average,customer_rating_count FROM shipper_profiles WHERE user_id=4')->fetch()]);exit;}
  throw new RuntimeException('Unsupported test command.');
 }

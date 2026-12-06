@@ -6,6 +6,7 @@ parameters:
         - app/Services/CustomerReviewService.php
         - app/Services/DeliveryInput.php
         - app/Services/VoucherService.php
+        - app/Services/OrderQuoteService.php
         - app/Services/GeminiSupportService.php
         - public/api/admin/vouchers.php
     scanDirectories:

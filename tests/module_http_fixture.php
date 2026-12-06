@@ -22,7 +22,7 @@ if($mode==='init'){
  CREATE TABLE permissions(permission_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,permission_code text UNIQUE,description text);
  CREATE TABLE role_permissions(role_id bigint,permission_id bigint,UNIQUE(role_id,permission_id));
  CREATE TABLE user_roles(user_id bigint,role_id bigint);
- CREATE TABLE orders(order_id bigint PRIMARY KEY,customer_id bigint,order_code text,status text,currency_code text DEFAULT 'VND',total_charge_minor bigint DEFAULT 50000);
+ CREATE TABLE orders(order_id bigint PRIMARY KEY,customer_id bigint,order_code text,status text,currency_code text DEFAULT 'VND',total_charge_minor bigint DEFAULT 50000,created_at timestamptz DEFAULT now());
  CREATE TABLE order_assignments(assignment_id bigint PRIMARY KEY,order_id bigint,shipper_id bigint,assignment_status text);
  CREATE TABLE order_reviews(review_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,order_id bigint UNIQUE,customer_id bigint,shipper_id bigint,rating smallint CHECK(rating BETWEEN 1 AND 5),comment text,created_at timestamptz DEFAULT now());
  CREATE TABLE audit_logs(actor_id bigint,actor_kind text,action text,entity_type text,entity_id bigint,old_value jsonb,new_value jsonb);

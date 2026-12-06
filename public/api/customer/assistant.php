@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../_kernel.php';
 require_once __DIR__ . '/../../../app/Services/DeliveryInput.php';
 require_once __DIR__ . '/../../../app/Services/GeminiSupportService.php';
+require_once __DIR__ . '/../../../app/Services/AssistantOrderLookup.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? null;
@@ -33,7 +34,8 @@ somi_run_api(
             $language = 'en';
         }
 
-        $answer = (new GeminiSupportService())->reply($message, $language);
+        $answer = AssistantOrderLookup::reply($db, $customerId, $message, $language);
+        if ($answer === null) $answer = (new GeminiSupportService())->reply($message, $language);
         return [200, ['answer' => $answer]];
     }
 );

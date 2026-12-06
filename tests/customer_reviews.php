@@ -31,6 +31,23 @@ $db->exec("UPDATE orders SET status='DELIVERED' WHERE order_id=1");
 foreach([0,6,-1] as $rating)reject(fn()=>$service->create(1,'DONE',$rating,[],null),'INVALID_RATING');
 foreach([array_fill(0,9,'tag'),[''],[str_repeat('a',51)],[42]] as $tags)reject(fn()=>$service->create(1,'DONE',5,$tags,null),'INVALID_TAGS');
 reject(fn()=>$service->create(1,'DONE',5,[],str_repeat('a',501)),'INVALID_COMMENT');
+// Each valid boundary gets an independent order and is rolled back to the same baseline.
+foreach ([['TC-R-015',1,[],null],['TC-R-016',5,[],null],['TC-R-025',3,[],null],['TC-R-026',3,['a','b','c','d','e','f','g','h'],null],['TC-R-032',3,[],str_repeat('đ',500)],['TC-R-034',3,[' tag ','tag'],'   ']] as [$caseId,$rating,$tags,$comment]) {
+    $db->exec('SAVEPOINT case_boundary');
+    $result=$service->create(1,'DONE',$rating,$tags,$comment);
+    verify($result['review']['rating']===$rating,$caseId.' rating persisted');
+    verify($result['review']['tags']===($caseId==='TC-R-034'?['tag']:$tags),$caseId.' tags persisted');
+    if ($caseId==='TC-R-032') verify(mb_strlen($result['review']['comment'])===500,$caseId.' Unicode length preserved');
+    if ($caseId==='TC-R-034') verify($result['review']['comment']===null,$caseId.' blank becomes null');
+    $db->exec('ROLLBACK TO SAVEPOINT case_boundary');
+    verify((int)$db->query('SELECT count(*) FROM order_reviews')->fetchColumn()===0,$caseId.' baseline restored');
+}
+$db->exec('SAVEPOINT latest_assignment');
+$db->exec("INSERT INTO users VALUES(4,'Latest Shipper'); INSERT INTO shipper_profiles VALUES(4,0,0); INSERT INTO order_assignments VALUES(9,1,4,'COMPLETED')");
+verify($service->detail(1,'DONE')['shipper']['user_id']==='4','TC-R-013 latest completed assignment chosen');
+$latest=$service->create(1,'DONE',5,[],null);
+verify((int)$db->query('SELECT shipper_id FROM order_reviews LIMIT 1')->fetchColumn()===4,'TC-R-013 latest shipper stored');
+$db->exec('ROLLBACK TO SAVEPOINT latest_assignment');
 $first=$service->create(1,'DONE',5,[' tag ','tag'],str_repeat('a',500));
 verify($first['review']['tags']===['tag'],'tags trimmed and deduplicated');
 verify(!$service->detail(1,'DONE')['eligible'],'saved order ineligible');

@@ -8,8 +8,14 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 
-  const money = (value, currency) =>
-    new Intl.NumberFormat("vi-VN", { style: "currency", currency }).format(Number(value || 0) / (currency === "USD" ? 100 : 1));
+  const money = (value, currency) => {
+    const minor = BigInt(String(value || 0));
+    const formatter = new Intl.NumberFormat("vi-VN", { style: "currency", currency });
+    if (currency !== "USD") return formatter.format(minor);
+    const cents = String(minor % 100n).padStart(2, "0");
+    return formatter.formatToParts(minor / 100n)
+      .map(part => part.type === "fraction" ? cents : part.value).join("");
+  };
 
   function localDateTime(value) {
     const date = new Date(value);

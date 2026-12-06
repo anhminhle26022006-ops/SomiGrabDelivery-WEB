@@ -16,6 +16,11 @@ const { chromium } = require('playwright');
       starts_at: '2026-11-30T08:00:00+00:00', ends_at: '2026-12-01T08:00:00+00:00',
     };
     let submitted;
+    async function capture(name) {
+      if(!process.env.SOMI_AUDIT_OUTPUT)return;
+      const folder=require('path').join(process.env.SOMI_AUDIT_OUTPUT,'screenshots');fs.mkdirSync(folder,{recursive:true});
+      for(const width of [1440,390]){await page.setViewportSize({width,height:width===390?844:1000});await page.screenshot({path:require('path').join(folder,`${name}-${width}.png`),fullPage:true});}
+    }
     await page.route('http://voucher-audit.test/**', route => {
       if (new URL(route.request().url()).pathname === '/') {
         return route.fulfill({ contentType: 'text/html', body:
@@ -26,6 +31,8 @@ const { chromium } = require('playwright');
         if (route.request().method() === 'POST') submitted = route.request().postDataJSON();
         return route.fulfill({ json: route.request().method() === 'POST' ? { voucher: item } : { items: [item] } });
       }
+      const asset = new URL(route.request().url()).pathname.slice(1);
+      if(asset.startsWith('public/assets/') && fs.existsSync(asset))return route.fulfill({path:asset});
       return route.fulfill({ body: '', contentType: 'text/css' });
     });
     await page.goto('http://voucher-audit.test/');
@@ -51,9 +58,11 @@ const { chromium } = require('playwright');
     submitted=null;
     await page.reload();
     await page.locator('[data-edit]').waitFor();
+    await capture('voucher-percent');
     const percent=await page.locator('.promo-value').innerText();
     results.push({name:'fractional percent is displayed without rounding',pass:percent.includes('12,5%'),actual:percent});
     await page.locator('[data-edit]').click();
+    await capture('voucher-edit');
     const editable=await page.locator('[name=discount_value]').inputValue();
     results.push({name:'percent editor uses human percent units',pass:Number(editable)===12.5,actual:editable});
     await page.locator('[name=discount_value]').fill('12.75');
@@ -62,7 +71,10 @@ const { chromium } = require('playwright');
     results.push({name:'percent save converts to basis points',pass:submitted?.discount_value===1275,actual:submitted?.discount_value??null});
     item={...item,discount_type:'FIXED',discount_value:'9007199254740993',min_order_minor:'9007199254740993',max_discount_minor:'9007199254740993'};
     submitted=null;
-    await page.reload();await page.locator('[data-edit]').waitFor();await page.locator('[data-edit]').click();await page.locator('[data-form] button[type=submit]').click();
+    await page.reload();await page.locator('[data-edit]').waitFor();
+    const largeLabel=await page.locator('.promo-value').innerText();
+    results.push({name:'large money label is exact',pass:largeLabel.includes(new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND'}).format(9007199254740993n))});
+    await page.locator('[data-edit]').click();await page.locator('[data-form] button[type=submit]').click();
     for(let i=0;i<30&&!submitted;i++)await page.waitForTimeout(50);
     results.push({name:'large money values are sent without Number precision loss',pass:submitted?.discount_value==='9007199254740993'&&submitted?.min_order_minor==='9007199254740993'&&submitted?.max_discount_minor==='9007199254740993'});
     const result={checks:results,live_database_writes:0,provider_requests:0};

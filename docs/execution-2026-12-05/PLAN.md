@@ -113,4 +113,3 @@ Thực hiện theo ID; mỗi mục có kế hoạch/điểm xác minh/đầu ra 
 - Cách thực hiện: Tổng hợp docs, code diff, test/log/ảnh, version/hash manifest, demo script và tồn đọng.
 - Xác minh trước triển khai: Artifact không secret/PII/runtime; không đánh dấu nghiệm thu khi người dùng chưa duyệt.
 - Đầu ra và điều kiện: Bộ bàn giao ZIP + báo cáo tổng hợp, checklist và bảng W01–W18 đúng trạng thái.
-

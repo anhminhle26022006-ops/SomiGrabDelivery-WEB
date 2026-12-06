@@ -20,11 +20,12 @@ def request(endpoint,method='GET',body=None,role='admin',origin=True,content='ap
   try:payload=json.loads(text)
   except ValueError:payload={'not_json':True}
   return r.status,payload
-counter=0
+counter=0;expected_created=[]
 def admin_case(title,override,expected,code=None):
  global counter
  counter+=1;now=datetime.datetime.now(datetime.timezone.utc)
  data={'action':'CREATE','code':f'TC_HTTP_{counter:03}','title':'Fixture voucher','currency_code':'VND','discount_type':'FIXED','discount_value':10000,'min_order_minor':'0','max_discount_minor':None,'usage_limit':None,'per_customer_limit':1,'starts_at':(now-datetime.timedelta(hours=1)).isoformat(),'ends_at':(now+datetime.timedelta(days=1)).isoformat(),'active':True};data.update(override)
+ if expected==201:expected_created.append(data['code'].strip().upper())
  status,p=request('admin/vouchers.php','POST',data)
  record(title,status==expected and (code is None or p.get('code')==code),expected_status=expected,actual_status=status,expected_code=code,actual_code=p.get('code'))
  return p
@@ -37,6 +38,9 @@ try:
   try:urllib.request.urlopen(base+'/health',timeout=.5).close();break
   except (OSError,urllib.error.URLError):time.sleep(.1)
  fixed=admin_case('Tạo FIXED hợp lệ',{},201)
+ admin_case('UPDATE valid voucher',{'action':'UPDATE','voucher_id':fixed['voucher']['voucher_id'],'code':'TC_HTTP_001','title':'Edited fixture'},200)
+ admin_case('UPDATE missing voucher',{'action':'UPDATE','voucher_id':99999999},404,'VOUCHER_NOT_FOUND')
+ admin_case('Duplicate voucher code',{'code':'TC_HTTP_001'},409,'CONCURRENT_CHANGE')
  admin_case('Tạo PERCENT hợp lệ',{'discount_type':'PERCENT','discount_value':1500},201)
  for title,override in [('Code quá ngắn',{'code':'AB'}),('Code dài 41 ký tự',{'code':'A'*41}),('Code chứa ký tự cấm',{'code':'ABC!'}),('Discount value không hợp lệ 0',{'discount_value':0}),('Discount value không hợp lệ -1',{'discount_value':-1}),('Discount value không hợp lệ 1.5',{'discount_value':1.5}),('Discount value không hợp lệ true',{'discount_value':True}),('PERCENT lớn hơn 100%',{'discount_type':'PERCENT','discount_value':10001}),('Tiền tệ ngoài danh mục',{'currency_code':'EUR'}),('Active sai kiểu JSON',{'active':'false'}),('Usage limit bằng 0',{'usage_limit':0})]:admin_case(title,override,422,'VALIDATION_ERROR')
  admin_case('Chấp nhận minimum bằng 0',{'min_order_minor':'0'},201)
@@ -45,6 +49,7 @@ try:
  admin_case('Usage limit vượt INTEGER',{'usage_limit':2147483648},422,'VALIDATION_ERROR')
  admin_case('Per-customer limit vượt INTEGER',{'per_customer_limit':2147483648},422,'VALIDATION_ERROR')
  vid=fixed.get('voucher',{}).get('voucher_id')
+ s,p=request('admin/vouchers.php');record('Admin list includes persisted edit',s==200 and any(v['code']=='TC_HTTP_001' and v['title']=='Edited fixture' for v in p.get('items',[])),actual_status=s)
  if vid:
   s,p=request('admin/vouchers.php','POST',{'action':'TOGGLE','voucher_id':vid});record('TOGGLE false',s==200 and p.get('voucher',{}).get('active') is False,actual_status=s)
   s,p=request('admin/vouchers.php','POST',{'action':'TOGGLE','voucher_id':vid});record('TOGGLE true',s==200 and p.get('voucher',{}).get('active') is True,actual_status=s)
@@ -61,7 +66,7 @@ try:
  s,p=request('customer/reviews.php','POST',{'code':'HTTP-DONE','rating':5,'tags':[' tag ','tag'],'comment':'Fixture'},'a');record('Review HTTP create',s==201 and p.get('review',{}).get('tags')==['tag'],actual_status=s)
  s,p=request('customer/reviews.php','POST',{'code':'HTTP-DONE','rating':1},'a');record('Review HTTP duplicate',s==409 and p.get('code')=='REVIEW_ALREADY_EXISTS',actual_status=s)
  s,p=request('customer/reviews.php?code=HTTP-DONE',role='a');record('Review HTTP persisted once',s==200 and p.get('eligible') is False and p.get('review',{}).get('rating')==5,actual_status=s)
- stats=json.loads(php('stats'));record('Fixture aggregate exact',stats['score']['customer_rating_count']==1 and float(stats['score']['customer_rating_average'])==5,scope='fixture only')
+ stats=json.loads(php('stats'));record('Rejected admin inputs create no voucher rows',sorted(v['code'] for v in stats['vouchers'])==sorted(expected_created));record('Audit count matches committed admin changes',len(stats['audits'])==len(expected_created)+3);record('Fixture aggregate exact',stats['score']['customer_rating_count']==1 and float(stats['score']['customer_rating_average'])==5,scope='fixture only')
  result={'runtime':'PHP8.3','checks':checks,'count':len(checks),'passed':sum(c['pass_'] for c in checks),'failed':sum(not c['pass_'] for c in checks),'application_table_writes':0,'provider_requests':0,'fixture_schema_cleaned':False,'scope':'real HTTP/session guard/SQL; synthetic sessions only, not password login'}
 finally:
  if server:server.terminate();server.wait(timeout=8)

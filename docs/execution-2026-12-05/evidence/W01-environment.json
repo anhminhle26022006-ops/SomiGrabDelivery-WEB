@@ -1,0 +1,39 @@
+{
+    "runtime": "8.3.37",
+    "extensions": {
+        "pdo_pgsql": true,
+        "mbstring": true,
+        "bcmath": true,
+        "curl": true,
+        "fileinfo": true,
+        "openssl": true
+    },
+    "configuration": {
+        "SOMI_DB_HOST": true,
+        "SOMI_DB_PORT": true,
+        "SOMI_DB_NAME": true,
+        "SOMI_DB_USER": true,
+        "SOMI_DB_PASSWORD": true,
+        "SOMI_DB_SSLMODE": true,
+        "GEMINI_API_KEY": false,
+        "SEPAY_IPN_SECRET": true,
+        "SEPAY_MERCHANT_ID": true,
+        "RESEND_API_KEY": true
+    },
+    "database": {
+        "status": "CONNECTED_READ_ONLY",
+        "server_version": "17.11",
+        "required_tables": {
+            "users": true,
+            "orders": true,
+            "order_assignments": true,
+            "deliveries": true,
+            "payments": true,
+            "order_reviews": true,
+            "shipper_profiles": true,
+            "vouchers": true,
+            "voucher_redemptions": true
+        },
+        "review_tags": true
+    }
+}

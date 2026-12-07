@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "blank message does not request provider",
+      "pass": true
+    },
+    {
+      "name": "message payload is trimmed and sent once",
+      "pass": true
+    },
+    {
+      "name": "provider HTML rendered as text",
+      "pass": true
+    },
+    {
+      "name": "pending blocks duplicate and prompt submits",
+      "pass": true
+    },
+    {
+      "name": "provider error shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "invalid JSON shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "empty answer shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "non-string answer shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "English static UI and placeholder",
+      "pass": true
+    },
+    {
+      "name": "English suggested prompt is translated",
+      "pass": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "count": 11,
+  "passed": 11,
+  "provider_requests": 0,
+  "application_table_writes": 0,
+  "scope": "actual PHP templates and JS, mocked API/model; not live semantic validation"
+}

@@ -1,0 +1,111 @@
+{
+  "run_utc": "2026-12-06T09:30:40.853448+00:00",
+  "suite": "database",
+  "checks": [
+    {
+      "name": "runtime",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "-r",
+        "echo PHP_MAJOR_VERSION,\".\",PHP_MINOR_VERSION;"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:23:25.193700+00:00"
+    },
+    {
+      "name": "db-vouchers",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/vouchers.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:23:25.282247+00:00"
+    },
+    {
+      "name": "db-sqa_qc_migration",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/sqa_qc_migration.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:23:43.824139+00:00"
+    },
+    {
+      "name": "db-zero_amount_payment",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/zero_amount_payment.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:23:49.992303+00:00"
+    },
+    {
+      "name": "db-customer_reviews",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/customer_reviews.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:20.286700+00:00"
+    },
+    {
+      "name": "db-customer_reviews_concurrency",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/customer_reviews_concurrency.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:35.085705+00:00"
+    },
+    {
+      "name": "db-vouchers_concurrency",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/vouchers_concurrency.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:53.487221+00:00"
+    },
+    {
+      "name": "db-customer_orders",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/customer_orders.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:25:15.597423+00:00"
+    },
+    {
+      "name": "db-person1_backend",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/person1_backend.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:26:49.563305+00:00"
+    },
+    {
+      "name": "http-modules",
+      "command": [
+        "C:\\Users\\My PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "tests/module_http.py"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:28:50.550070+00:00"
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "live_provider_calls": 0,
+  "note": "Browser API/model mocks; database tests use TEMP or dedicated schemas. Not live Render acceptance."
+}

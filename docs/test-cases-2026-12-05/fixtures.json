@@ -1,0 +1,121 @@
+{
+  "RUNID": "Chuỗi 8 ký tự chữ/số duy nhất, ví dụ D051234A. Mã voucher TC_FIXED_<RUNID> <40 ký tự. Mỗi ca dùng batch riêng hoặc reset về fixture trước ca.",
+  "T0": "Clock tham chiếu khi bắt đầu ca, UTC; UI kiểm thêm Asia/Ho_Chi_Minh. Thời gian live tách xa biên 60s; exact-boundary dùng harness clock, không sửa đồng hồ server dùng chung.",
+  "accounts": {
+    "ADMIN-A": "Tài khoản ADMIN có promotion.manage và quyền tra cứu cần thiết.",
+    "A": "CUSTOMER có profile ACTIVE và order.create/order.read_own/review.create_own/support.read_own; app_language=vi.",
+    "B": "CUSTOMER khác A, cùng bộ quyền; không sở hữu đơn A.",
+    "S": "SHIPPER đã duyệt và đủ điều kiện nhận đơn; quyền offer.respond_own,delivery.update_assigned,delivery.upload_evidence. Mặc định mỗi fixture baseline: chưa có review nào, customer_rating_count=0, average=0; ca nêu aggregate khác phải tạo/recompute riêng.",
+    "T": "SHIPPER khác S, cùng điều kiện; không sở hữu assignment của S."
+  },
+  "AV": {
+    "action": "CREATE",
+    "code": "TC_FIXED_<RUNID>",
+    "title": "Voucher test <RUNID>",
+    "currency_code": "VND",
+    "discount_type": "FIXED",
+    "discount_value": 10000,
+    "min_order_minor": "0",
+    "max_discount_minor": null,
+    "usage_limit": null,
+    "per_customer_limit": 1,
+    "starts_at": "T0-1hour ISO8601 có offset",
+    "ends_at": "T0+1day ISO8601 có offset",
+    "active": true
+  },
+  "PV": {
+    "code": "TC_FIXED_<RUNID>",
+    "subtotal_minor": "50000",
+    "currency_code": "VND"
+  },
+  "RP": {
+    "code": "<order_code thật của O_DONE_A>",
+    "rating": 5,
+    "tags": [
+      "Giao đúng giờ"
+    ],
+    "comment": "Giao cẩn thận"
+  },
+  "vouchers": {
+    "V_FIXED": "Dòng AV, active=true, value10000,min0,per_customer_limit1,usage_limit null; chưa redemption.",
+    "V_PCT15": "AV đổi code TC_PCT_<RUNID>, type PERCENT, discount_value1500; max null trừ override.",
+    "V_FREE": "AV đổi code TC_FREE_<RUNID>,PERCENT10000; min0; đang hiệu lực."
+  },
+  "orders": {
+    "O_DONE_A": "Đơn của A, DELIVERED, assignment COMPLETED mới nhất bởi S, chưa review.",
+    "O_DONE_B": "Đơn B, DELIVERED,COMPLETED bởi S, chưa review.",
+    "O_STATE": "Đơn A với status ghi trong ca; có COMPLETED fixture khi cần cô lập status (DB test thôi, không tự tạo dữ liệu vô lý trên Render).",
+    "O_MISSING": "Đơn A DELIVERED nhưng không assignment COMPLETED; dùng fixture âm trong DB test.",
+    "O_REVIEWED_A": "Đơn A đã review4sao; count/average S phải được recompute trước test.",
+    "O_OLD": "Đơn A DELIVERED cách30ngày,COMPLETED bởi S,chưa review.",
+    "O_SEARCH": "Đơn A SEARCHING_SHIPPER, đã thanh toán; offers hợp lệ S/T; chưa ACTIVE.",
+    "O_ASSIGNED": "Đơn A SHIPPER_ASSIGNED, một ACTIVE assignment của S.",
+    "O_IN_DELIVERY": "Đơn A IN_DELIVERY, S đang phân công, delivery tồn tại, chưa arrival/ảnh nếu ca không nêu khác."
+  },
+  "QP": {
+    "pickup": {
+      "address": {
+        "country_code": "VN",
+        "province": "TP.HCM",
+        "address_detail": "Fixture pickup",
+        "latitude": "10.7769000",
+        "longitude": "106.7009000"
+      },
+      "contact_name": "Sender Test",
+      "contact_phone": "0900000001"
+    },
+    "delivery": {
+      "address": {
+        "country_code": "VN",
+        "province": "TP.HCM",
+        "address_detail": "Fixture drop-off",
+        "latitude": "10.7820000",
+        "longitude": "106.7100000"
+      },
+      "contact_name": "Receiver Test",
+      "contact_phone": "0900000002"
+    },
+    "parcel": {
+      "category_id": "<ID category ALLOWED đang active từ fixture>",
+      "description": "Test parcel",
+      "weight_kg": "1.000"
+    },
+    "currency_code": "VND",
+    "schedule": {
+      "mode": "now",
+      "at": null
+    },
+    "voucher_code": "TC_FIXED_<RUNID>"
+  },
+  "pricing_setup": "Trong test tích hợp, PricingContextProvider stub tuyến/thời tiết hợp lệ và cấu hình test để snapshot trước voucher bằng50000 minor units. Không ép kỳ vọng giá50000 trên policy production thật. QP category/address phải được kiểm tra qua validation hiện có.",
+  "provider_setup": "Map/weather stub cho test logic; payment/email sandbox hoặc stub có counter. Chatbot mock cho validation/parse/UI; live test model chỉ cho semantic FAQ/safety với quota được phép. Không gửi PII thật. Stub/fault injection chưa có thì ghi BLOCKED, không sửa provider URL production.",
+  "fixture_mapping": "Trước mỗi run, ghi RUNID, actual user/order/voucher IDs, order_code, quote_id/offer_id/file_id vào run-fixtures.json local. Không đưa passwords/cookies/keys vào artifact. Alias trong bộ ca không phải literal gửi lên API.",
+  "evidence": "Mỗi ca lưu request đã che token, HTTP status/body, trước/sau DB scoped batch, ảnh khi có UI; case/concurrency cần barrier timestamps và kết quả truy vấn count. Một file evidence được liên kết nhiều ca chỉ khi có locator của từng assertion.",
+  "gps_request": {
+    "latitude": 10.782,
+    "longitude": 106.71,
+    "accuracy_meters": 10
+  },
+  "return_request": {
+    "order_id": "<actual order_id>",
+    "action": "FAIL",
+    "reason_code": "RECIPIENT_ABSENT"
+  },
+  "callback_request": {
+    "notification_type": "ORDER_PAID",
+    "order": {
+      "order_invoice_number": "<invoice của payment fixture>",
+      "order_status": "CAPTURED",
+      "order_currency": "VND",
+      "order_amount": "40000"
+    },
+    "transaction": {
+      "id": "TC_TX_<RUNID>",
+      "transaction_type": "PAYMENT",
+      "transaction_status": "APPROVED",
+      "transaction_currency": "VND",
+      "transaction_amount": "40000"
+    }
+  },
+  "callback_headers": "x-secret-key lấy từ SEPAY_IPN_SECRET của test riêng; không đưa giá trị vào report. Lượt chữ ký sai dùng canary giả, config còn lại hợp lệ."
+}

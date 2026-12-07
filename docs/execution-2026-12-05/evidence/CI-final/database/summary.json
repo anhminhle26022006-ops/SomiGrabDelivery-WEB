@@ -1,0 +1,121 @@
+{
+  "run_utc": "2026-12-06T09:38:35.036997+00:00",
+  "suite": "database",
+  "checks": [
+    {
+      "name": "runtime",
+      "command": [
+        "php",
+        "-r",
+        "echo PHP_MAJOR_VERSION,\".\",PHP_MINOR_VERSION;"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:31.321537+00:00"
+    },
+    {
+      "name": "db-vouchers",
+      "command": [
+        "php",
+        "tests/vouchers.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:31.372921+00:00"
+    },
+    {
+      "name": "db-sqa_qc_migration",
+      "command": [
+        "php",
+        "tests/sqa_qc_migration.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:31.476982+00:00"
+    },
+    {
+      "name": "db-zero_amount_payment",
+      "command": [
+        "php",
+        "tests/zero_amount_payment.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:31.555735+00:00"
+    },
+    {
+      "name": "db-customer_reviews",
+      "command": [
+        "php",
+        "tests/customer_reviews.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:31.806645+00:00"
+    },
+    {
+      "name": "db-customer_reviews_concurrency",
+      "command": [
+        "php",
+        "tests/customer_reviews_concurrency.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:31.895903+00:00"
+    },
+    {
+      "name": "db-vouchers_concurrency",
+      "command": [
+        "php",
+        "tests/vouchers_concurrency.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:32.297150+00:00"
+    },
+    {
+      "name": "db-customer_orders",
+      "command": [
+        "php",
+        "tests/customer_orders.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:32.787264+00:00"
+    },
+    {
+      "name": "db-person1_backend",
+      "command": [
+        "php",
+        "tests/person1_backend.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:33.109010+00:00"
+    },
+    {
+      "name": "db-three_module_integration",
+      "command": [
+        "php",
+        "tests/three_module_integration.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:33.757151+00:00"
+    },
+    {
+      "name": "http-modules",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "tests/module_http.py"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:33.997121+00:00"
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "live_provider_calls": 0,
+  "note": "Browser API/model mocks; database tests use TEMP or dedicated schemas. Not live Render acceptance."
+}

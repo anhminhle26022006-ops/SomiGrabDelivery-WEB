@@ -1,0 +1,209 @@
+[
+  {
+    "id": "W01",
+    "title": "Khảo sát repository và môi trường",
+    "status": "ARTIFACT_READY",
+    "evidence": [
+      "W01-SURVEY.md"
+    ],
+    "limits": [],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W02",
+    "title": "Hiện trạng Rating và đơn hàng",
+    "status": "ARTIFACT_READY",
+    "evidence": [
+      "W02-CURRENT-STATE.md"
+    ],
+    "limits": [],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W03",
+    "title": "Yêu cầu, backlog, chất lượng và test plan",
+    "status": "ARTIFACT_READY",
+    "evidence": [
+      "W03-BASELINE.md"
+    ],
+    "limits": [],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W04",
+    "title": "Thiết kế Voucher",
+    "status": "ARTIFACT_READY",
+    "evidence": [
+      "W04-VOUCHER-DESIGN.md"
+    ],
+    "limits": [],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W05",
+    "title": "Quản trị Voucher",
+    "status": "IMPLEMENTED_VERIFIED_LOCAL_AND_CI",
+    "evidence": [
+      "W05-ADMIN-VOUCHER.md"
+    ],
+    "limits": [
+      "Chưa deploy/PR/review người thật; Render chỉ đọc."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W06",
+    "title": "Áp dụng Voucher",
+    "status": "IMPLEMENTED_VERIFIED_LOCAL_AND_CI",
+    "evidence": [
+      "W06-APPLY-VOUCHER.md"
+    ],
+    "limits": [
+      "Chưa deploy/PR/review người thật; Render chỉ đọc."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W07",
+    "title": "Nâng cấp Rating hiện có",
+    "status": "IMPLEMENTED_VERIFIED_LOCAL_AND_CI",
+    "evidence": [
+      "W07-W08-RATING.md"
+    ],
+    "limits": [
+      "Ảnh browser mock; chưa E2E Render/review người thật."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W08",
+    "title": "Kiểm thử Rating",
+    "status": "IMPLEMENTED_VERIFIED_LOCAL_AND_CI",
+    "evidence": [
+      "W07-W08-RATING.md"
+    ],
+    "limits": [
+      "Ảnh browser mock; chưa E2E Render/review người thật."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W09",
+    "title": "Thiết kế Chatbot",
+    "status": "ARTIFACT_READY",
+    "evidence": [
+      "W09-CHATBOT-DESIGN.md"
+    ],
+    "limits": [],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W10",
+    "title": "Tích hợp LLM và UI",
+    "status": "IMPLEMENTED_VERIFIED_MOCK_PARTIAL",
+    "evidence": [
+      "W10-W11-CHATBOT.md"
+    ],
+    "limits": [
+      "Live model/provider semantic evaluation thiếu test key/quota; chưa Render E2E."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W11",
+    "title": "Kiểm thử Chatbot",
+    "status": "IMPLEMENTED_VERIFIED_MOCK_PARTIAL",
+    "evidence": [
+      "W10-W11-CHATBOT.md"
+    ],
+    "limits": [
+      "Live model/provider semantic evaluation thiếu test key/quota; chưa Render E2E."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W12",
+    "title": "Git workflow và review",
+    "status": "BRANCH_PUSHED_PR_PERMISSION_BLOCKED",
+    "evidence": [
+      "W12-W14-CI-QUALITY.md"
+    ],
+    "limits": [
+      "PR integration 403; chưa human review/merge."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W13",
+    "title": "GitHub Actions CI",
+    "status": "CI_VERIFIED",
+    "evidence": [
+      "W12-W14-CI-QUALITY.md"
+    ],
+    "limits": [
+      "Không thay thế nghiệm thu production."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W14",
+    "title": "Unit/API tests và static analysis",
+    "status": "CI_VERIFIED",
+    "evidence": [
+      "W12-W14-CI-QUALITY.md"
+    ],
+    "limits": [
+      "Không thay thế nghiệm thu production."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W15",
+    "title": "Tích hợp 3 module",
+    "status": "SERVICE_INTEGRATION_VERIFIED_PARTIAL",
+    "evidence": [
+      "W15-INTEGRATION.md"
+    ],
+    "limits": [
+      "Chưa staging E2E; model và trạng thái hoàn thành dùng fixture."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W16",
+    "title": "Regression/bug/retest",
+    "status": "AUTOMATED_RETEST_COMPLETE_FULL_CASE_RUN_PENDING",
+    "evidence": [
+      "W16-REGRESSION.md",
+      "bug-log.json"
+    ],
+    "limits": [
+      "Chưa chạy đủ 150 ca thiết kế."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W17",
+    "title": "CD hoặc staging khi đủ điều kiện",
+    "status": "NOT_DEPLOYED_CONDITION_UNMET",
+    "evidence": [
+      "W17-STAGING-DECISION.md"
+    ],
+    "limits": [
+      "Thiếu staging/DB/provider test tách biệt."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  },
+  {
+    "id": "W18",
+    "title": "Đóng gói bàn giao",
+    "status": "PACKAGE_READY_ACCEPTANCE_PENDING",
+    "evidence": [
+      "HANDOVER-REPORT.md"
+    ],
+    "limits": [
+      "Người dùng chưa nghiệm thu."
+    ],
+    "human_review": "NOT_CONFIRMED"
+  }
+]

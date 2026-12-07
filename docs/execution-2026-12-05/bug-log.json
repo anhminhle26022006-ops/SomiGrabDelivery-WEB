@@ -1,0 +1,58 @@
+[
+  {
+    "id": "B01",
+    "issue": "Ngày voucher không hợp lệ trả 503",
+    "resolution": "422; kiểm tra timestamp",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  },
+  {
+    "id": "B02",
+    "issue": "Ngày rollover được chấp nhận",
+    "resolution": "Từ chối ngày không tồn tại và năm 0000",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  },
+  {
+    "id": "B03",
+    "issue": "Giới hạn lượt vượt INTEGER gây 503",
+    "resolution": "Validate 1..2147483647",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  },
+  {
+    "id": "B04",
+    "issue": "Editor phần trăm dùng sai đơn vị/làm tròn",
+    "resolution": "12.5% hiển thị đúng; 12.75 gửi 1275 basis points",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  },
+  {
+    "id": "B05",
+    "issue": "Số tiền lớn mất chính xác qua Number/JSON",
+    "resolution": "Chuỗi số ở API và BigInt formatter/wire",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  },
+  {
+    "id": "B06",
+    "issue": "Chatbot JSON thành công nhưng answer lỗi",
+    "resolution": "UI từ chối rỗng/object; cho retry",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  },
+  {
+    "id": "B07",
+    "issue": "Rủi ro log raw lỗi provider qua đọc source",
+    "resolution": "Log tổng quát; canary kiểm tra không lộ nội dung",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  },
+  {
+    "id": "B08",
+    "issue": "CI: policy vừa hiệu lực bị coi chưa tồn tại",
+    "resolution": "Giữ microsecond khi query; CI rerun xanh",
+    "status": "FIXED_AUTOMATED_RETEST",
+    "human_acceptance": "PENDING"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "R01",
+    "status": "RESOLVED",
+    "description": "PHP local8.0 thay bằng runtime kiểm thử8.3; không đổi PHP hệ thống"
+  },
+  {
+    "id": "R02",
+    "status": "RESOLVED",
+    "description": "Workflow đã chạy thật trong .github/workflows"
+  },
+  {
+    "id": "R03",
+    "status": "OPEN",
+    "description": "Render dữ liệu thật; chỉ GET/HEAD"
+  },
+  {
+    "id": "R04",
+    "status": "OPEN",
+    "description": "Thiếu Gemini test key/quota: semantic tests chưa chạy"
+  },
+  {
+    "id": "R05",
+    "status": "OPEN",
+    "description": "PR integration403 và human review chưa có"
+  },
+  {
+    "id": "R06",
+    "status": "OPEN",
+    "description": "Ngưỡng hiệu năng chưa duyệt/chưa đo tải"
+  },
+  {
+    "id": "R07",
+    "status": "OPEN",
+    "description": "150 ca chưa chạy đầy đủ; staging E2E còn thiếu"
+  },
+  {
+    "id": "R08",
+    "status": "OPEN",
+    "description": "Word lịch sử chưa xác minh phân trang bằng Word/LibreOffice"
+  }
+]

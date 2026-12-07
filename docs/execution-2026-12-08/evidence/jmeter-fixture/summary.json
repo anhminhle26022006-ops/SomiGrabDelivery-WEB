@@ -1,0 +1,20 @@
+{
+  "jmeter_exit_code": 0,
+  "target": "http://127.0.0.1:<ephemeral-port>/health",
+  "scope": "disposable loopback fixture only; not SOMI app/staging/production performance",
+  "threads": 1,
+  "loops": 10,
+  "samples": 10,
+  "fixture_requests_received": 10,
+  "failures": 0,
+  "elapsed_ms": {
+    "min": 1,
+    "p50": 1,
+    "p95": 26,
+    "max": 26
+  },
+  "active_span_ms": 42,
+  "throughput_samples_per_second": 238.095,
+  "wall_seconds": 5.224,
+  "passed": true
+}

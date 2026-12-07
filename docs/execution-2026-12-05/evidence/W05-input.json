@@ -1,0 +1,91 @@
+{
+    "checks": [
+        {
+            "name": "valid ISO timestamp 2026-12-05T10:00:00+07:00",
+            "pass": true
+        },
+        {
+            "name": "valid ISO timestamp 2026-12-05T03:00:00Z",
+            "pass": true
+        },
+        {
+            "name": "valid ISO timestamp 2026-12-05T03:00:00.123Z",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp \"not-a-date\"",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp \"tomorrow\"",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp \"2026-02-30T10:00:00Z\"",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp \"2026-13-01T10:00:00Z\"",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp \"2026-12-05T10:00:00\"",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp \"\"",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp true",
+            "pass": true
+        },
+        {
+            "name": "invalid timestamp 42",
+            "pass": true
+        },
+        {
+            "name": "valid INTEGER 1",
+            "pass": true
+        },
+        {
+            "name": "valid INTEGER \"1\"",
+            "pass": true
+        },
+        {
+            "name": "valid INTEGER 2147483647",
+            "pass": true
+        },
+        {
+            "name": "valid INTEGER \"2147483647\"",
+            "pass": true
+        },
+        {
+            "name": "invalid INTEGER 0",
+            "pass": true
+        },
+        {
+            "name": "invalid INTEGER -1",
+            "pass": true
+        },
+        {
+            "name": "invalid INTEGER 2147483648",
+            "pass": true
+        },
+        {
+            "name": "invalid INTEGER \"2147483648\"",
+            "pass": true
+        },
+        {
+            "name": "invalid INTEGER 1.5",
+            "pass": true
+        },
+        {
+            "name": "invalid INTEGER true",
+            "pass": true
+        }
+    ],
+    "count": 21,
+    "passed": 21,
+    "external_requests": 0
+}

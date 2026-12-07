@@ -60,5 +60,6 @@ $db->exec("INSERT INTO orders VALUES(4,1,'ROLLBACK','DELIVERED'); INSERT INTO or
 $service->create(1,'ROLLBACK',1,[],null);$db->exec('ROLLBACK TO SAVEPOINT rollback_review');
 verify((int)$db->query('SELECT count(*) FROM order_reviews')->fetchColumn()===2,'rollback removes review');
 verify((int)$db->query('SELECT customer_rating_count FROM shipper_profiles WHERE user_id=3')->fetchColumn()===2,'rollback restores aggregate');
+verify((float)$db->query('SELECT customer_rating_average FROM shipper_profiles WHERE user_id=3')->fetchColumn()===4.0,'TC-R-038 rollback restores average');
 echo json_encode(['checks'=>$checks,'details'=>$details,'result'=>'PASS','business_writes'=>'TEMP tables only, rollback','provider_requests'=>0],JSON_PRETTY_PRINT).PHP_EOL;
 } finally {if($db->inTransaction())$db->rollBack();}

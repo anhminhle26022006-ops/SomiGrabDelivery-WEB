@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
       currency_code: 'USD', discount_type: 'FIXED', discount_value: '100',
       min_order_minor: '1000', max_discount_minor: null, usage_limit: null,
       per_customer_limit: 1, active: true, total_used: 0,
-      starts_at: '2026-11-30T08:00:00+00:00', ends_at: '2026-12-01T08:00:00+00:00',
+      starts_at: '2026-12-05T10:00:00+07:00', ends_at: '2026-12-06T10:00:00+07:00',
     };
     let submitted;
     async function capture(name) {
@@ -24,11 +24,11 @@ const { chromium } = require('playwright');
     await page.route('http://voucher-audit.test/**', route => {
       if (new URL(route.request().url()).pathname === '/') {
         return route.fulfill({ contentType: 'text/html', body:
-          '<!doctype html><html><meta charset="utf-8"><body><main data-promotions-root></main><script>' +
+          '<!doctype html><html><meta charset="utf-8"><link rel="stylesheet" href="public/assets/css/app.css"><body><main data-promotions-root></main><script>' +
           fs.readFileSync('public/assets/js/admin-vouchers.js', 'utf8') + '</script></body></html>' });
       }
       if (route.request().url().endsWith('/admin/vouchers.php')) {
-        if (route.request().method() === 'POST') submitted = route.request().postDataJSON();
+        if (route.request().method() === 'POST') { submitted = route.request().postDataJSON(); item={...item,...submitted}; }
         return route.fulfill({ json: route.request().method() === 'POST' ? { voucher: item } : { items: [item] } });
       }
       const asset = new URL(route.request().url()).pathname.slice(1);
@@ -42,18 +42,25 @@ const { chromium } = require('playwright');
     results.push({ name: 'USD minor units display as dollars divided by 100',
       actual: displayedAmount, expected: expectedAmount,
       pass: displayedAmount.includes(expectedAmount) });
+    const originalStart=item.starts_at;
     await page.locator('[data-edit]').click();
     const displayedStart = await page.locator('[name=starts_at]').inputValue();
     results.push({ name: 'editing preserves local start time',
-      actual: displayedStart, expected: '2026-11-30T15:00', pass: displayedStart === '2026-11-30T15:00' });
+      actual: displayedStart, expected: '2026-12-05T10:00', pass: displayedStart === '2026-12-05T10:00' });
+    await page.locator('[name=title]').fill('Updated audit title');
     await page.locator('[data-form] button[type=submit]').click();
     await assert.doesNotReject(async () => {
       for (let i = 0; i < 30 && !submitted; i++) await page.waitForTimeout(50);
       assert.ok(submitted, 'Edit form must submit');
     });
     results.push({ name: 'saving unchanged voucher preserves absolute start time',
-      actual: submitted.starts_at, expected: new Date(item.starts_at).toISOString(),
-      pass: submitted.starts_at === new Date(item.starts_at).toISOString() });
+      actual: submitted.starts_at, expected: new Date(originalStart).toISOString(),
+      pass: submitted.starts_at === new Date(originalStart).toISOString() });
+    results.push({name:'TC-V-025 USD save retains exactly 100 cents',pass:submitted.discount_value==='100'});
+    await page.reload();await page.locator('[data-edit]').waitFor();
+    results.push({name:'TC-V-025 reload still displays one USD',pass:(await page.locator('.promo-value').innerText()).includes(expectedAmount)});
+    await page.locator('[data-edit]').click();
+    results.push({name:'TC-V-024 reload preserves local time and new title',pass:await page.locator('[name=starts_at]').inputValue()==='2026-12-05T10:00' && await page.locator('[name=title]').inputValue()==='Updated audit title'});
     item={...item,currency_code:'VND',discount_type:'PERCENT',discount_value:'1250'};
     submitted=null;
     await page.reload();

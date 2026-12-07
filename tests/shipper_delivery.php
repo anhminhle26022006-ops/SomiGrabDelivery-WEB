@@ -25,6 +25,8 @@ function photo(string $name): array { global $db; $order=(int)value($db,"SELECT 
 
 try {
     $db = shipper_test_db();
+    require_once __DIR__.'/../app/Services/CustomerReviewService.php';
+    $qaMigration=file_get_contents(__DIR__.'/../database/migrations/20261130_sqa_qc_features.sql');$qaMigration=preg_replace('/^BEGIN;\s*|^COMMIT;\s*|^SET LOCAL search_path[^;]+;\s*/m','',$qaMigration);$db->exec(str_replace('CREATE TABLE ','CREATE TEMP TABLE ',$qaMigration));
     foreach(['20261113_manual_escrow','20261113_admin_finance'] as $migration){$sql=file_get_contents(__DIR__.'/../database/migrations/'.$migration.'.sql');$db->exec(str_replace(['SET LOCAL search_path TO somi, public;','CREATE TABLE '],['','CREATE TEMP TABLE '],$sql));}
     $delivery = new DeliveryService($db); $completion = new DeliveryCompletionService($db);
     $returns = new DeliveryReturnService($db); $gps = new ShipperLocationService($db);
@@ -53,6 +55,10 @@ try {
     $db->exec('DELETE FROM shipper_locations');
     $inaccurate=tx($db,fn()=>$gps->record(SHIPPER_A,'10.7760000','106.6880000',500));
     check($inaccurate['arrived_at']===null,'inaccurate GPS cannot auto-arrive');
+    $db->exec('DELETE FROM shipper_locations');
+    $db->exec("UPDATE shipper_locations SET accuracy_meters=8,recorded_at=now()-interval '3 minutes'");
+    rejects(fn()=>tx($db,fn()=>$delivery->arrive(SHIPPER_A,$order)),'ARRIVAL_LOCATION_REQUIRED');
+    check(value($db,'SELECT arrived_at IS NULL FROM deliveries WHERE order_id=?',[$order])===true,'TC-I-016 stale GPS never marks arrival');
     $db->exec('DELETE FROM shipper_locations');
     $arrival=tx($db,fn()=>$gps->record(SHIPPER_A,'10.7760000','106.6880000',8));
     check($arrival['arrived_at']!==null,'accurate GPS at destination automatically records arrival');
@@ -99,7 +105,7 @@ try {
     tx($db, fn() => $delivery->pickup(SHIPPER_A, $failed));
     tx($db, fn() => $delivery->startDelivery(SHIPPER_A, $failed));
     rejects(fn() => tx($db, fn() => $returns->fail(SHIPPER_A, $failed, 'OTHER', null)), 'VALIDATION_ERROR');
-    $state = tx($db, fn() => $returns->fail(SHIPPER_A, $failed, 'NO_ANSWER', 'Gọi 3 lần không nghe máy'));
+    $state = tx($db, fn() => $returns->fail(SHIPPER_A, $failed, 'RECIPIENT_ABSENT', 'Khách không có mặt'));
     check($state['delivery']['status'] === 'RETURNING' && $state['delivery']['next_actions'] === ['ADD_RETURN_PHOTO'], 'failed delivery starts the return');
     check((int) value($db, "SELECT count(*) FROM order_events WHERE order_id = ? AND event_type = 'OrderReturning'", [$failed]) === 1, 'OrderReturning published');
     rejects(fn() => tx($db, fn() => $completion->delivered(SHIPPER_A, $failed)), 'INVALID_ORDER_STATE');
@@ -115,6 +121,9 @@ try {
     check(value($db, 'SELECT assignment_status FROM order_assignments WHERE order_id = ?', [$failed]) === 'RETURNED', 'assignment closed as RETURNED');
     check(value($db, "SELECT string_agg(new_status, '>' ORDER BY status_history_id) FROM order_status_history WHERE order_id = ?", [$failed]) === 'SEARCHING_SHIPPER>SHIPPER_ASSIGNED>PICKED_UP>IN_DELIVERY>RETURNING>RETURNED', 'full status history is recorded');
 
+    $returnedCode=value($db,'SELECT order_code FROM orders WHERE order_id=?',[$failed]);$reviews=new CustomerReviewService($db);
+    check($reviews->detail(CUSTOMER,$returnedCode)['eligible']===false,'TC-I-017 returned order cannot be rated');
+    rejects(fn()=>tx($db,fn()=>$reviews->create(CUSTOMER,$returnedCode,5,[],null)),'REVIEW_NOT_ALLOWED');
     // --- Dọn GPS hết hạn lưu ---
     $db->exec("UPDATE shipper_locations SET recorded_at = now() - interval '9 days', delete_after = now() - interval '2 days'");
     check(tx($db, fn() => $gps->purgeExpired()) === 1 && (int) value($db, 'SELECT count(*) FROM shipper_locations') === 0, 'expired gps points are deleted');

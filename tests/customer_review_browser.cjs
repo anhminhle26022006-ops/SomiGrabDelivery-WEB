@@ -30,7 +30,7 @@ const path = require('node:path');
       receiver_name: 'Receiver', receiver_phone: '0900000002', distance_km: '3.2',
       estimated_weight_kg: '1.5', created_at: '2026-11-30T01:00:00Z',
       pricing_snapshot: { components: {} }, status_history: [] };
-    let submitted;
+    let submitted;let reviewPosts=0;
     let failure = null;
     let savedReview = null;
     await page.route('**/*', async route => {
@@ -48,6 +48,7 @@ const path = require('node:path');
       if (url.pathname.endsWith('/delivery-proof.php')) data = { deliveries: [], evidence: [] };
       if (url.pathname.endsWith('/reviews.php')) {
         if (route.request().method() === 'POST') {
+          reviewPosts++;
           if (failure) {
             if (failure === 'duplicate') savedReview = {rating:4,tags:[],comment:'Saved in another tab'};
             return route.fulfill({status: failure === 'duplicate' ? 409 : 503,json:{code:failure === 'duplicate' ? 'REVIEW_ALREADY_EXISTS' : 'SERVICE_UNAVAILABLE',error:'Test failure'}});
@@ -71,11 +72,21 @@ const path = require('node:path');
     checks.push({ name: 'unrated shipper is shown as unrated instead of 0 out of 5',
       pass: !(await page.locator('[data-review]').innerText()).includes('0.00 / 5') });
     checks.push({name:'no demo simulator or demo store on review',pass:await page.locator('[data-demo]').count()===0 && await page.locator('script[src*="store.js"], script[src*="ui.js"]').count()===0});
+    checks.push({name:'TC-R-039 no star means disabled submit and no POST',pass:await page.locator('[data-submit]').isDisabled() && reviewPosts===0});
+    checks.push({name:'TC-R-040 only one star is a tab stop',pass:await page.locator('[data-star][tabindex="0"]').count()===1});
     await page.locator('[data-star="1"]').focus();
     await page.keyboard.press('ArrowRight');
     checks.push({name:'keyboard selects next star',pass:await page.locator('[data-star="2"]').getAttribute('aria-checked')==='true'});
+    await page.keyboard.press('ArrowLeft');
+    checks.push({name:'TC-R-040 ArrowLeft selects previous star',pass:await page.locator('[data-star="1"]').getAttribute('aria-checked')==='true'});
+    await page.keyboard.press('Home');
+    checks.push({name:'TC-R-040 Home selects first star',pass:await page.locator('[data-star="1"]').getAttribute('aria-checked')==='true'});
     await page.keyboard.press('End');
     checks.push({name:'End selects fifth star',pass:await page.locator('[data-star="5"]').getAttribute('aria-checked')==='true'});
+    const beforeKeyboard=reviewPosts;
+    await page.locator('[data-submit]').focus();await page.keyboard.press('Enter');
+    await page.getByRole('heading', { name: /Bạn đã đánh giá|You reviewed/ }).waitFor();
+    checks.push({name:'TC-R-040 keyboard submits exactly once',pass:reviewPosts===beforeKeyboard+1&&submitted.rating===5});
     await page.reload();
     await page.locator('[data-star="5"]').waitFor();
     await capture('rating-unrated');
@@ -108,6 +119,10 @@ const path = require('node:path');
     await page.locator('[data-submit]').click();
     await page.getByText('Test failure',{exact:true}).waitFor();
     checks.push({name:'failed submit preserves draft and enables retry',pass:await page.locator('#review-comment').inputValue()==='Keep this draft' && await page.locator('[data-submit]').isEnabled() && await page.locator('[data-star="4"]').isEnabled()});
+    failure=null;await page.locator('[data-submit]').click();
+    await page.getByRole('heading', { name: /Bạn đã đánh giá|You reviewed/ }).waitFor();
+    checks.push({name:'TC-R-041 retry succeeds with original draft',pass:submitted.comment==='Keep this draft'&&submitted.rating===4});
+    await page.reload();await page.locator('[data-star="4"]').click();
     failure='duplicate';
     await page.locator('[data-submit]').click();
     await page.getByText('Saved in another tab',{exact:true}).waitFor();

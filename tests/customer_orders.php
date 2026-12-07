@@ -11,8 +11,10 @@ require_once __DIR__ . '/../app/Services/DistanceWeightPricingRelease.php';
 // pg_temp-only search_path prevents fallback to application tables. Roll back
 // everything; never apply migrations or seed prices in the real somi schema.
 $checks = 0;
+$qaDetails=[];
+register_shutdown_function(static function(){global $qaDetails; $file=getenv('SOMI_QA_CHECK_LOG');if($file)file_put_contents($file,json_encode(['assertions'=>$qaDetails],JSON_PRETTY_PRINT));});
 function check(bool $ok, string $label): void {
-    global $checks; $checks++;
+    global $checks,$qaDetails; $checks++;$qaDetails[]=['name'=>$label,'pass'=>$ok];
     if (!$ok) throw new RuntimeException('FAILED: ' . $label);
 }
 function rejects(callable $fn, string $code): void {

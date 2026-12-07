@@ -74,6 +74,7 @@ def admin_case(n):
   after=snap();check(len(after['vouchers'])==1 and len(after['audit_logs'])==len(before['audit_logs'])+2,'Two toggle audits, no duplicate voucher');return
  payload.update(overrides.get(n,{}))
  if n in [4,5,6,8,9,10,11,12,14,15,16,17,21]:expected=422
+ if n==19:expected=200
  if n==7:expected=409
  if n==20:expected=404
  before=snap();status,p=post_admin(payload);check(status==expected,'HTTP expected',expected=expected,actual=status)
@@ -89,10 +90,37 @@ def admin_case(n):
   if n==19:check(str(row['voucher_id'])==str(seed['voucher_id']) and item['active'] is False,'UPDATE preserves ID and disables voucher')
  else:check(after==before,'Rejected request and subsequent GET do not change DB or audit')
 
+def preview_case(n):
+ seed=av();payload={'code':'TC_FIXED','subtotal_minor':'50000','currency_code':'VND'};expected=200;discount='10000';error=None
+ if n in [27,28,29]:seed.update(discount_type='PERCENT',discount_value=1500);discount='7500'
+ if n==28:payload['subtotal_minor']='10001';discount='1500'
+ if n==29:seed['max_discount_minor']=6000;discount='6000'
+ if n==30:payload['subtotal_minor']='5000';discount='5000'
+ if n==31:payload['subtotal_minor']='0';discount='0'
+ if n==32:payload['code']='  tc_fixed  '
+ if n==33:payload['code']='UNKNOWN';expected=422;error='VOUCHER_UNAVAILABLE'
+ if n==34:seed['active']=False;expected=422;error='VOUCHER_UNAVAILABLE'
+ if n==35:payload['currency_code']='USD';expected=422;error='VOUCHER_CURRENCY_MISMATCH'
+ now=datetime.datetime.now(datetime.timezone.utc)
+ if n==36:seed.update(starts_at=(now+datetime.timedelta(hours=1)).isoformat(),ends_at=(now+datetime.timedelta(hours=2)).isoformat());expected=422;error='VOUCHER_EXPIRED'
+ if n==37:seed.update(starts_at=(now-datetime.timedelta(hours=2)).isoformat(),ends_at=(now-datetime.timedelta(hours=1)).isoformat());expected=422;error='VOUCHER_EXPIRED'
+ if n in [38,39]:seed['min_order_minor']='50000';payload['subtotal_minor']='49999' if n==38 else '50000'
+ if n==38:expected=422;error='VOUCHER_MINIMUM_NOT_MET'
+ if n==40:seed['usage_limit']=1;expected=422;error='VOUCHER_LIMIT_REACHED'
+ if n==41:expected=422;error='VOUCHER_ALREADY_USED'
+ if n in [42,43,44,45]:payload['subtotal_minor']=[-1,'1.5',True,'1000000000000000'][n-42];expected=422;error='VALIDATION_ERROR'
+ seed_admin(seed)
+ if n in [40,41]:config(redeem_for='other' if n==40 else 'own')
+ before=snap();status,p=request(PREVIEW,body=payload);check(status==expected,'Preview HTTP expected',expected=expected,actual=status)
+ if expected==200:check(p['voucher']['discount_minor']==discount,'Exact discount in minor units',expected=discount,actual=p['voucher']['discount_minor'])
+ else:check(p.get('code')==error,'Specific rejection code',expected=error,actual=p.get('code'))
+ check(before==snap(),'Preview does not write orders, redemption, voucher or audit')
+
 def rating_case(n):
  payload=rp();expected=201
  if 3<=n<=11:
   state=['PENDING_PAYMENT','SEARCHING_SHIPPER','NO_SHIPPER_FOUND','SHIPPER_ASSIGNED','PICKED_UP','IN_DELIVERY','RETURNING','RETURNED','CANCELLED'][n-3];config(state=state);expected=409
+ if n==44:config(old_order=True)
  if n==12:config(missing_assignment=True);expected=409
  if n==13:config(latest_assignment=True)
  if n==14:expected=404
@@ -127,6 +155,11 @@ def rating_case(n):
   score=next(v for v in after['shipper_profiles'] if int(v['user_id'])==4);check(int(score['customer_rating_count'])==1 and float(score['customer_rating_average'])==int(payload['rating']),'Profile count and average exact')
   if n==13:
    other=next(v for v in after['shipper_profiles'] if int(v['user_id'])==6);check(int(other['customer_rating_count'])==0,'Cancelled shipper untouched')
+  if n==44:
+   baseline=snap()
+   for method in ['PUT','DELETE']:
+    status,p=request(REVIEW,method,rp());check(status==405 and p.get('code')=='METHOD_NOT_ALLOWED','Review does not add edit/delete operation')
+   check(baseline==snap(),'Edit/delete rejection preserves review and score')
  else:
   check(after==before,'Rejected POST leaves review, score and audit unchanged')
   if n==35:
@@ -198,7 +231,8 @@ try:
   except (OSError,urllib.error.URLError):time.sleep(.1)
  else:raise RuntimeError('Fixture server failed to start')
  for n in range(1,24):run(f'TC-V-{n:03}',lambda n=n:admin_case(n))
- for n in range(1,36):run(f'TC-R-{n:03}',lambda n=n:rating_case(n))
+ for n in range(26,46):run(f'TC-V-{n:03}',lambda n=n:preview_case(n))
+ for n in [*range(1,36),44]:run(f'TC-R-{n:03}',lambda n=n:rating_case(n))
  for n in [12,13,14,15,16,17,18,20,21,22,23,24]:run(f'TC-C-{n:03}',lambda n=n:chat_case(n))
  for n in range(1,9):run(f'TC-Q-{n:03}',lambda n=n:quality_case(n))
 finally:

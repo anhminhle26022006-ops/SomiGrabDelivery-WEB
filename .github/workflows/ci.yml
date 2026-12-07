@@ -30,7 +30,9 @@ jobs:
       - name: Source syntax
         run: python scripts/verify-quality.py --suite lint --php php --output artifacts/lint
       - name: Pure unit checks
-        run: python scripts/verify-quality.py --suite pure --php php --output artifacts/pure
+        run: |
+          python scripts/verify-quality.py --suite pure --php php --output artifacts/pure
+          php -n tests/qa_no_curl.php > artifacts/pure/qa-no-curl.json
       - name: PHPStan 2.4.0 (verified release digest)
         shell: bash
         run: |
@@ -93,12 +95,24 @@ jobs:
         run: python tests/qa_case_execution.py
         env:
           SOMI_CASE_OUTPUT: artifacts/qa-cases
+      - name: Extended isolated service and concurrency cases
+        if: ${{ !cancelled() }}
+        run: python tests/qa_extended_execution.py
+        env:
+          SOMI_QA_EXTENDED_OUTPUT: artifacts/qa-extended
       - name: Browser dependencies
+        if: ${{ !cancelled() }}
         run: |
           npm ci --prefix tests/browser
           npx --prefix tests/browser playwright install --with-deps chromium
       - name: Template and UI regression (mock API)
+        if: ${{ !cancelled() }}
         run: python scripts/verify-quality.py --suite browser --php php --output artifacts/browser
+      - name: UI viewport language state matrix
+        if: ${{ !cancelled() }}
+        run: node tests/qa_ui_matrix.cjs
+        env:
+          SOMI_QA_UI_OUTPUT: artifacts/qa-ui
       - uses: actions/upload-artifact@v4
         if: always()
         with:

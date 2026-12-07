@@ -18,12 +18,14 @@ if(PHP_SAPI==='cli'){
  if($mode==='qa-config'){
   $v=json_decode($argv[2]??'{}',true,32,JSON_THROW_ON_ERROR);
   $db->beginTransaction();try{
+   if(!empty($v['old_order']))$db->exec("UPDATE orders SET created_at=now()-interval '30 days' WHERE order_id=1");
    if(isset($v['state'])){$db->prepare('UPDATE orders SET status=? WHERE order_id=1')->execute([$v['state']]);}
    if(!empty($v['missing_assignment']))$db->exec('DELETE FROM order_assignments WHERE order_id=1');
    if(!empty($v['latest_assignment']))$db->exec("UPDATE order_assignments SET assignment_status='CANCELLED',shipper_id=6 WHERE order_id=1; INSERT INTO order_assignments VALUES(10,1,4,'COMPLETED')");
    if(isset($v['model_mode']))$db->prepare('UPDATE qa_settings SET mode=?')->execute([$v['model_mode']]);
    if(isset($v['language']))$db->prepare('UPDATE users SET app_language=? WHERE user_id=2')->execute([$v['language']]);
    if(isset($v['deny_permission']))$db->prepare('DELETE FROM role_permissions WHERE role_id=? AND permission_id=(SELECT permission_id FROM permissions WHERE permission_code=?)')->execute([$v['role_id']??2,$v['deny_permission']]);
+   if(isset($v['redeem_for'])){$customer=$v['redeem_for']==='other'?3:2;$order=$customer===3?2:3;$db->prepare('INSERT INTO voucher_redemptions(voucher_id,customer_id,order_id,discount_minor) SELECT voucher_id,?,?,10000 FROM vouchers ORDER BY voucher_id LIMIT 1')->execute([$customer,$order]);}
    if(!empty($v['list_201']))$db->exec("INSERT INTO vouchers(code,title,currency_code,discount_type,discount_value,starts_at,ends_at,active,created_at) SELECT CASE WHEN n=201 THEN 'V_FIXED' ELSE 'BULK_'||n END,'List fixture','VND','FIXED',10000,now()-interval '1 day',now()+interval '1 day',true,now()+n*interval '1 second' FROM generate_series(1,201)n; INSERT INTO voucher_redemptions(voucher_id,customer_id,order_id,discount_minor) SELECT voucher_id,2,1,10000 FROM vouchers WHERE code='V_FIXED'; INSERT INTO voucher_redemptions(voucher_id,customer_id,order_id,discount_minor) SELECT voucher_id,2,3,10000 FROM vouchers WHERE code='V_FIXED'");
    $db->commit();echo '{"configured":true}';
   }catch(Throwable $e){$db->rollBack();throw $e;}exit;

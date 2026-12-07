@@ -52,9 +52,11 @@ try {
     check($delivery->current(SHIPPER_A)['delivery']['next_actions']===['ARRIVED','FAIL'],'arrival precedes delivery evidence');
     $far=tx($db,fn()=>$gps->record(SHIPPER_A,NEAR[0],NEAR[1],8));
     check($far['arrived_at']===null,'GPS far from destination cannot mark arrival');
+    rejects(fn()=>tx($db,fn()=>$delivery->arrive(SHIPPER_A,$order)),'ARRIVAL_LOCATION_REQUIRED');
     $db->exec('DELETE FROM shipper_locations');
     $inaccurate=tx($db,fn()=>$gps->record(SHIPPER_A,'10.7760000','106.6880000',500));
     check($inaccurate['arrived_at']===null,'inaccurate GPS cannot auto-arrive');
+    rejects(fn()=>tx($db,fn()=>$delivery->arrive(SHIPPER_A,$order)),'ARRIVAL_LOCATION_REQUIRED');
     $db->exec('DELETE FROM shipper_locations');
     $db->exec("UPDATE shipper_locations SET accuracy_meters=8,recorded_at=now()-interval '3 minutes'");
     rejects(fn()=>tx($db,fn()=>$delivery->arrive(SHIPPER_A,$order)),'ARRIVAL_LOCATION_REQUIRED');

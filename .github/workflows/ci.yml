@@ -113,6 +113,12 @@ jobs:
         run: node tests/qa_ui_matrix.cjs
         env:
           SOMI_QA_UI_OUTPUT: artifacts/qa-ui
+      - name: Index results for all 150 canonical cases
+        if: ${{ !cancelled() }}
+        run: |
+          python scripts/verify-quality.py --suite pure --php php --output artifacts/pure
+          php -n tests/qa_no_curl.php > artifacts/pure/qa-no-curl.json
+          python tests/qa_result_index.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

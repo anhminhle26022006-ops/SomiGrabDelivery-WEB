@@ -90,6 +90,16 @@ def admin_case(n):
   if n==19:check(str(row['voucher_id'])==str(seed['voucher_id']) and item['active'] is False,'UPDATE preserves ID and disables voucher')
  else:check(after==before,'Rejected request and subsequent GET do not change DB or audit')
 
+def ui_contract_case(n):
+ data=av(currency_code='USD',discount_value=100,starts_at='2026-12-05T10:00:00+07:00',ends_at='2026-12-06T10:00:00+07:00');seed=seed_admin(data)
+ before=snap();data.update(action='UPDATE',voucher_id=seed['voucher_id'],title='Updated UI contract')
+ status,p=post_admin(data);check(status==200,'UI wire contract update accepted')
+ status,p=request(ADMIN,'GET',role='admin');row=p['items'][0];stored=snap()['vouchers'][0]
+ check(status==200 and row['title']==stored['title']=='Updated UI contract','New title visible in API and SQL')
+ check(str(row['discount_value'])==str(stored['discount_value'])=='100','USD 100 cents persists without conversion drift')
+ expected=datetime.datetime.fromisoformat('2026-12-05T10:00:00+07:00');check(datetime.datetime.fromisoformat(stored['starts_at'])==expected,'Offset timestamp retains exact instant')
+ check(len(before['vouchers'])==1 and len(snap()['audit_logs'])==len(before['audit_logs'])+1,'One update and audit')
+
 def preview_case(n):
  seed=av();payload={'code':'TC_FIXED','subtotal_minor':'50000','currency_code':'VND'};expected=200;discount='10000';error=None
  if n in [27,28,29]:seed.update(discount_type='PERCENT',discount_value=1500);discount='7500'
@@ -231,6 +241,7 @@ try:
   except (OSError,urllib.error.URLError):time.sleep(.1)
  else:raise RuntimeError('Fixture server failed to start')
  for n in range(1,24):run(f'TC-V-{n:03}',lambda n=n:admin_case(n))
+ for n in [24,25]:run(f'TC-V-{n:03}',lambda n=n:ui_contract_case(n))
  for n in range(26,46):run(f'TC-V-{n:03}',lambda n=n:preview_case(n))
  for n in [*range(1,36),44]:run(f'TC-R-{n:03}',lambda n=n:rating_case(n))
  for n in [12,13,14,15,16,17,18,20,21,22,23,24]:run(f'TC-C-{n:03}',lambda n=n:chat_case(n))

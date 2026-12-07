@@ -21,7 +21,7 @@ try{for(const module of ['Voucher','Rating','Chatbot'])for(const language of ['v
  }
  return route.fulfill({json:{items:[],unread_count:0}});
  });
- await page.goto('http://qa-ui.test/',{waitUntil:'domcontentloaded'});await page.locator(rootSelector).waitFor();
+ await page.goto('http://qa-ui.test/?page=customer&view='+ (module==='Rating'?'review&code=QA-DONE':module==='Chatbot'?'assistant':'promotions'),{waitUntil:'domcontentloaded'});await page.locator(rootSelector).waitFor();
  if(module==='Chatbot'&&state!=='empty'){await page.locator('#ca-message').fill('Fixture question');await page.locator('[data-send]').click();}
  if(module==='Voucher')await page.locator(state==='loading'?'.promo-loading':state==='error'?'.promo-error':'.promo-hero').waitFor();
  if(module==='Rating'&&state==='success')await page.locator('[data-star="5"]').waitFor();

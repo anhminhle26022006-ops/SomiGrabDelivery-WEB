@@ -25,6 +25,8 @@ if($mode==='init'){
  CREATE TABLE orders(order_id bigint PRIMARY KEY,customer_id bigint,order_code text,status text,currency_code text DEFAULT 'VND',total_charge_minor bigint DEFAULT 50000,created_at timestamptz DEFAULT now());
  CREATE TABLE order_assignments(assignment_id bigint PRIMARY KEY,order_id bigint,shipper_id bigint,assignment_status text);
  CREATE TABLE order_reviews(review_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,order_id bigint UNIQUE,customer_id bigint,shipper_id bigint,rating smallint CHECK(rating BETWEEN 1 AND 5),comment text,created_at timestamptz DEFAULT now());
+ CREATE TABLE qa_provider_calls(call_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,input_bytes int);
+ CREATE TABLE qa_settings(mode text); INSERT INTO qa_settings VALUES('normal');
  CREATE TABLE audit_logs(actor_id bigint,actor_kind text,action text,entity_type text,entity_id bigint,old_value jsonb,new_value jsonb);
  INSERT INTO users(user_id,full_name,email,phone) VALUES(1,'Admin Fixture','admin@example.invalid','0900000001'),(2,'A Fixture','a@example.invalid','0900000002'),(3,'B Fixture','b@example.invalid','0900000003'),(4,'S Fixture','s@example.invalid','0900000004'),(5,'No Permission','noperm@example.invalid','0900000005');
  INSERT INTO customer_profiles VALUES(2),(3),(5); INSERT INTO shipper_profiles(user_id) VALUES(4);
@@ -46,6 +48,7 @@ if($mode==='init'){
 if(!$valid($schema))throw new RuntimeException('Isolated test schema required.');
 $db->exec('SET search_path TO "'.$schema.'", pg_catalog');
 if(PHP_SAPI==='cli'){
+ if(str_starts_with($mode,'qa-'))require __DIR__.'/qa_case_fixture.php';
  if($mode==='cleanup'){$db->exec('SET search_path TO pg_catalog');$db->exec('DROP SCHEMA "'.$schema.'" CASCADE');echo "CLEANED\n";exit;}
  if($mode==='seed-voucher-list'){$db->exec("INSERT INTO vouchers(code,title,currency_code,discount_type,discount_value,starts_at,ends_at,active,created_at) SELECT 'BULK_'||n,'Fixture bulk','VND','FIXED',1000,now()-interval '1 day',now()+interval '1 day',true,now()+n*interval '1 second' FROM generate_series(1,205) n; INSERT INTO voucher_redemptions(voucher_id,customer_id,order_id,discount_minor) SELECT voucher_id,2,2,1000 FROM vouchers WHERE code='BULK_205'");echo "SEEDED";exit;}
  if($mode==='deny-order-read'){$db->exec("DELETE FROM role_permissions WHERE role_id=2 AND permission_id=(SELECT permission_id FROM permissions WHERE permission_code='order.read_own')");echo "DENIED";exit;}
@@ -54,7 +57,8 @@ if(PHP_SAPI==='cli'){
  throw new RuntimeException('Unsupported test command.');
 }
 $path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);
-$allowed=['/public/api/admin/vouchers.php','/public/api/customer/vouchers.php','/public/api/customer/reviews.php','/public/api/customer/assistant.php'];
+if($path==='/__qa/assistant')require __DIR__.'/qa_case_fixture.php';
+$allowed=['/public/api/customer/orders.php','/public/api/admin/vouchers.php','/public/api/customer/vouchers.php','/public/api/customer/reviews.php','/public/api/customer/assistant.php'];
 if($path==='/health'){header('Content-Type: application/json');echo '{"fixture":true}';return;}
 if(!in_array($path,$allowed,true)){http_response_code(404);return;}
 require __DIR__.'/..'.$path;

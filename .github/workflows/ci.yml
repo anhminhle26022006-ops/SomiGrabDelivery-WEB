@@ -89,6 +89,10 @@ jobs:
           python-version: '3.13'
       - name: Isolated database and HTTP checks
         run: python scripts/verify-quality.py --suite database --php php --output artifacts/database
+      - name: Case-ID execution with SQL snapshots
+        run: python tests/qa_case_execution.py
+        env:
+          SOMI_CASE_OUTPUT: artifacts/qa-cases
       - name: Browser dependencies
         run: |
           npm ci --prefix tests/browser

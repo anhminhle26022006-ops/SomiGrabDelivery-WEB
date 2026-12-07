@@ -5,7 +5,7 @@ if($path!=='/__workspace-test')return require $root.'/index.php';
 define('SOMI_FRONT_CONTROLLER',true);
 if(!function_exists('e')){function e(string $s):string{return htmlspecialchars($s,ENT_QUOTES,'UTF-8');}function assetUrl(string $path):string{return '/'.$path;}}
 $page=($_GET['role']??'')==='shipper'?'shipper':'customer';
-$allowedViews=['dashboard','account','create','orders','order','payment','matching','tracking','review','report','reports','notifications','addresses','offers','active','history','earnings','support'];
+$allowedViews=['dashboard','account','create','orders','order','payment','matching','tracking','review','assistant','report','reports','notifications','addresses','offers','active','history','earnings','support'];
 $view=in_array($_GET['view']??'', $allowedViews, true)?$_GET['view']:'dashboard';
 $sessionUserId=77;$shipperPage=$view;$hasShipperWorkspace=true;$hasCustomerWorkspace=true;
 $sessionUser=['user_id'=>77,'full_name'=>'Shipper Customer Fixture','email'=>'fixture@example.invalid','phone'=>'0900000077','app_language'=>'vi','account_status'=>'ACTIVE'];

@@ -8,8 +8,14 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 
-  const money = (value, currency) =>
-    new Intl.NumberFormat("vi-VN", { style: "currency", currency }).format(Number(value || 0) / (currency === "USD" ? 100 : 1));
+  const money = (value, currency) => {
+    const minor = BigInt(String(value || 0));
+    const formatter = new Intl.NumberFormat("vi-VN", { style: "currency", currency });
+    if (currency !== "USD") return formatter.format(minor);
+    const cents = String(minor % 100n).padStart(2, "0");
+    return formatter.formatToParts(minor / 100n)
+      .map(part => part.type === "fraction" ? cents : part.value).join("");
+  };
 
   function localDateTime(value) {
     const date = new Date(value);
@@ -57,7 +63,7 @@
             <h3>${h(item.title)}</h3>
             <p class="promo-value">
               ${item.discount_type === "PERCENT"
-                ? `${(Number(item.discount_value) / 100).toFixed(0)}% giảm`
+                ? `${new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Number(item.discount_value) / 100)}% giảm`
                 : `${money(item.discount_value, item.currency_code)} giảm`}
             </p>
             <div class="promo-meta">
@@ -85,7 +91,7 @@
             <label>Loại giảm
               <select name="discount_type"><option value="PERCENT">Phần trăm</option><option value="FIXED">Số tiền</option></select>
             </label>
-            <label>Giá trị giảm<input name="discount_value" type="number" min="1" required></label>
+            <label><span data-discount-label>Giá trị giảm</span><input name="discount_value" type="number" min="1" required></label>
             <label>Tiền tệ<select name="currency_code"><option>VND</option><option>USD</option></select></label>
             <label>Đơn tối thiểu (đơn vị nhỏ nhất)<input name="min_order_minor" type="number" min="0" value="0" required></label>
             <label>Giảm tối đa (để trống nếu không giới hạn)<input name="max_discount_minor" type="number" min="1"></label>
@@ -106,6 +112,20 @@
     const dialog = root.querySelector("[data-dialog]");
     const form = root.querySelector("[data-form]");
 
+    function updateDiscountInput() {
+      const percent = form.elements.discount_type.value === "PERCENT";
+      const field = form.elements.discount_value;
+      root.querySelector("[data-discount-label]").textContent = percent ? "Phần trăm giảm (%)" : "Số tiền giảm (đơn vị nhỏ nhất)";
+      field.min = percent ? "0.01" : "1";
+      field.step = percent ? "0.01" : "1";
+      if (percent) field.max = "100";
+      else field.removeAttribute("max");
+    }
+    form.elements.discount_type.onchange = () => {
+      form.elements.discount_value.value = "";
+      updateDiscountInput();
+    };
+
     function open(item = null) {
       form.reset();
       form.elements.voucher_id.value = item?.voucher_id || "";
@@ -120,6 +140,8 @@
         form.elements.ends_at.value = localDateTime(item.ends_at);
         form.elements.active.checked = item.active === true || item.active === "t";
       }
+      if (item?.discount_type === "PERCENT") form.elements.discount_value.value = Number(item.discount_value) / 100;
+      updateDiscountInput();
       dialog.showModal();
     }
 
@@ -148,11 +170,12 @@
       const body = {
         action: editing ? "UPDATE" : "CREATE",
         ...data,
-        discount_value: Number(data.discount_value),
-        min_order_minor: Number(data.min_order_minor),
+        discount_value: data.discount_type === "PERCENT"
+          ? Math.round(Number(data.discount_value) * 100) : data.discount_value,
+        min_order_minor: data.min_order_minor,
         per_customer_limit: Number(data.per_customer_limit),
         usage_limit: data.usage_limit ? Number(data.usage_limit) : null,
-        max_discount_minor: data.max_discount_minor ? Number(data.max_discount_minor) : null,
+        max_discount_minor: data.max_discount_minor || null,
         active: form.elements.active.checked,
         starts_at: new Date(data.starts_at).toISOString(),
         ends_at: new Date(data.ends_at).toISOString()

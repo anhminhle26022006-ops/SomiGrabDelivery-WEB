@@ -1,0 +1,37 @@
+{
+  "checked_utc": "2026-12-06T09:31:53.385598+00:00",
+  "scope": "read-only anonymous GET/HEAD; no login or application mutations",
+  "checks": [
+    {
+      "path": "/?page=customer&view=orders",
+      "method": "GET",
+      "status": 200,
+      "final_url": "https://somigrabdelivery-website.onrender.com/?page=auth&next=customer",
+      "pass": true
+    },
+    {
+      "path": "/public/api/customer/reviews.php?code=TC_READ_ONLY",
+      "method": "GET",
+      "status": 401,
+      "final_url": "https://somigrabdelivery-website.onrender.com/public/api/customer/reviews.php?code=TC_READ_ONLY",
+      "pass": true
+    },
+    {
+      "path": "/public/assets/js/customer/assistant.js",
+      "method": "GET",
+      "status": 200,
+      "final_url": "https://somigrabdelivery-website.onrender.com/public/assets/js/customer/assistant.js",
+      "pass": true
+    },
+    {
+      "path": "/.env",
+      "method": "HEAD",
+      "status": 403,
+      "final_url": "https://somigrabdelivery-website.onrender.com/.env",
+      "pass": true
+    }
+  ],
+  "staging_deployed": false,
+  "cd_implemented": false,
+  "reason": "Shared Render has real data; no separate staging DB/provider/credentials confirmed."
+}

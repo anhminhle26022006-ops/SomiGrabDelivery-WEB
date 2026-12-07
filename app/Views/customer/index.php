@@ -290,7 +290,7 @@ function customerIcon(string $paths, int $size = 20): string
     <?php endforeach; ?>
   </nav>
 
-  <?php if (!$liveCustomerView && !$person3View && $customerView !== 'chat'): ?>
+  <?php if (!$liveCustomerView && !$person3View && $customerView !== 'chat' && $customerView !== 'review'): ?>
     <aside class="c-demo" data-demo>
       <button type="button" class="c-demo-toggle" data-demo-toggle aria-expanded="false">
         <?= customerIcon('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>', 18) ?>
@@ -347,6 +347,9 @@ function customerIcon(string $paths, int $size = 20): string
   <?php endif; ?>
 
   <script defer src="<?= e(assetUrl($asset . 'server.js')) ?>"></script>
+<?php elseif ($customerView === 'review'): ?>
+  <script defer src="<?= e(assetUrl($asset . 'locale-menu.js')) ?>"></script>
+  <script defer src="<?= e(assetUrl($asset . 'pages/review.js')) ?>"></script>
 <?php elseif ($person3View || $customerView === 'chat'): ?>
   <script defer src="<?= e(assetUrl($asset . 'locale-menu.js')) ?>"></script>
 <?php else: ?>

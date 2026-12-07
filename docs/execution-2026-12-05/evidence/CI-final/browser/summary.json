@@ -1,0 +1,51 @@
+{
+  "run_utc": "2026-12-06T09:39:05.096418+00:00",
+  "suite": "browser",
+  "checks": [
+    {
+      "name": "runtime",
+      "command": [
+        "php",
+        "-r",
+        "echo PHP_MAJOR_VERSION,\".\",PHP_MINOR_VERSION;"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:57.990862+00:00"
+    },
+    {
+      "name": "browser-voucher",
+      "command": [
+        "node",
+        "tests/admin_vouchers_browser.cjs"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:58.040844+00:00"
+    },
+    {
+      "name": "browser-rating",
+      "command": [
+        "node",
+        "tests/customer_review_browser.cjs"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:38:59.383858+00:00"
+    },
+    {
+      "name": "browser-chatbot",
+      "command": [
+        "node",
+        "tests/chatbot_browser.cjs"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:39:02.662415+00:00"
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "live_provider_calls": 0,
+  "note": "Browser API/model mocks; database tests use TEMP or dedicated schemas. Not live Render acceptance."
+}

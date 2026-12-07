@@ -1,0 +1,392 @@
+{
+  "runtime": "PHP8.3",
+  "checks": [
+    {
+      "name": "Tạo FIXED hợp lệ",
+      "case_id": "TC-V-001",
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_code": null,
+      "actual_code": null,
+      "pass_": true
+    },
+    {
+      "name": "Tạo PERCENT hợp lệ",
+      "case_id": "TC-V-002",
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_code": null,
+      "actual_code": null,
+      "pass_": true
+    },
+    {
+      "name": "Code quá ngắn",
+      "case_id": "TC-V-004",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Code dài 41 ký tự",
+      "case_id": "TC-V-005",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Code chứa ký tự cấm",
+      "case_id": "TC-V-006",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Discount value không hợp lệ 0",
+      "case_id": "TC-V-008",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Discount value không hợp lệ -1",
+      "case_id": "TC-V-009",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Discount value không hợp lệ 1.5",
+      "case_id": "TC-V-010",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Discount value không hợp lệ true",
+      "case_id": "TC-V-011",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "PERCENT lớn hơn 100%",
+      "case_id": "TC-V-012",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Tiền tệ ngoài danh mục",
+      "case_id": "TC-V-014",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Active sai kiểu JSON",
+      "case_id": "TC-V-015",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Usage limit bằng 0",
+      "case_id": "TC-V-017",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Chấp nhận minimum bằng 0",
+      "case_id": "TC-V-013",
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_code": null,
+      "actual_code": null,
+      "pass_": true
+    },
+    {
+      "name": "Ngày không parse được",
+      "case_id": "TC-V-021",
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Ngày rollover không hợp lệ",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Usage limit vượt INTEGER",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "Per-customer limit vượt INTEGER",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "expected_code": "VALIDATION_ERROR",
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "TOGGLE false",
+      "case_id": null,
+      "actual_status": 200,
+      "pass_": true
+    },
+    {
+      "name": "TOGGLE true",
+      "case_id": null,
+      "actual_status": 200,
+      "pass_": true
+    },
+    {
+      "name": "Preview fixed exact",
+      "case_id": null,
+      "actual_status": 200,
+      "pass_": true
+    },
+    {
+      "name": "GET admin/vouchers.php expects AUTHENTICATION_REQUIRED",
+      "case_id": null,
+      "expected_status": 401,
+      "actual_status": 401,
+      "actual_code": "AUTHENTICATION_REQUIRED",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/vouchers.php expects ROLE_REQUIRED",
+      "case_id": null,
+      "expected_status": 403,
+      "actual_status": 403,
+      "actual_code": "ROLE_REQUIRED",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/reviews.php?code=HTTP-DONE expects ORDER_NOT_FOUND",
+      "case_id": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "actual_code": "ORDER_NOT_FOUND",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/reviews.php expects REVIEW_NOT_ALLOWED",
+      "case_id": null,
+      "expected_status": 409,
+      "actual_status": 409,
+      "actual_code": "REVIEW_NOT_ALLOWED",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/reviews.php expects SHIPPER_NOT_COMPLETED",
+      "case_id": null,
+      "expected_status": 409,
+      "actual_status": 409,
+      "actual_code": "SHIPPER_NOT_COMPLETED",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/reviews.php expects VALIDATION_ERROR",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/reviews.php expects VALIDATION_ERROR",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/reviews.php expects INVALID_FIELDS",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "actual_code": "INVALID_FIELDS",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/reviews.php expects VALIDATION_ERROR",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/assistant.php expects VALIDATION_ERROR",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/assistant.php expects VALIDATION_ERROR",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/assistant.php expects VALIDATION_ERROR",
+      "case_id": null,
+      "expected_status": 422,
+      "actual_status": 422,
+      "actual_code": "VALIDATION_ERROR",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/assistant.php expects GEMINI_NOT_CONFIGURED",
+      "case_id": null,
+      "expected_status": 503,
+      "actual_status": 503,
+      "actual_code": "GEMINI_NOT_CONFIGURED",
+      "pass_": true
+    },
+    {
+      "name": "Origin rejected admin/vouchers.php",
+      "case_id": null,
+      "actual_status": 403,
+      "pass_": true
+    },
+    {
+      "name": "Method rejected admin/vouchers.php",
+      "case_id": null,
+      "actual_status": 405,
+      "pass_": true
+    },
+    {
+      "name": "Content-Type rejected admin/vouchers.php",
+      "case_id": null,
+      "actual_status": 415,
+      "pass_": true
+    },
+    {
+      "name": "Invalid JSON rejected admin/vouchers.php",
+      "case_id": null,
+      "actual_status": 400,
+      "pass_": true
+    },
+    {
+      "name": "Origin rejected customer/reviews.php",
+      "case_id": null,
+      "actual_status": 403,
+      "pass_": true
+    },
+    {
+      "name": "Method rejected customer/reviews.php",
+      "case_id": null,
+      "actual_status": 405,
+      "pass_": true
+    },
+    {
+      "name": "Content-Type rejected customer/reviews.php",
+      "case_id": null,
+      "actual_status": 415,
+      "pass_": true
+    },
+    {
+      "name": "Invalid JSON rejected customer/reviews.php",
+      "case_id": null,
+      "actual_status": 400,
+      "pass_": true
+    },
+    {
+      "name": "Origin rejected customer/assistant.php",
+      "case_id": null,
+      "actual_status": 403,
+      "pass_": true
+    },
+    {
+      "name": "Method rejected customer/assistant.php",
+      "case_id": null,
+      "actual_status": 405,
+      "pass_": true
+    },
+    {
+      "name": "Content-Type rejected customer/assistant.php",
+      "case_id": null,
+      "actual_status": 415,
+      "pass_": true
+    },
+    {
+      "name": "Invalid JSON rejected customer/assistant.php",
+      "case_id": null,
+      "actual_status": 400,
+      "pass_": true
+    },
+    {
+      "name": "Review HTTP create",
+      "case_id": null,
+      "actual_status": 201,
+      "pass_": true
+    },
+    {
+      "name": "Review HTTP duplicate",
+      "case_id": null,
+      "actual_status": 409,
+      "pass_": true
+    },
+    {
+      "name": "Review HTTP persisted once",
+      "case_id": null,
+      "actual_status": 200,
+      "pass_": true
+    },
+    {
+      "name": "Fixture aggregate exact",
+      "case_id": null,
+      "scope": "fixture only",
+      "pass_": true
+    }
+  ],
+  "count": 50,
+  "passed": 50,
+  "failed": 0,
+  "application_table_writes": 0,
+  "provider_requests": 0,
+  "fixture_schema_cleaned": true,
+  "scope": "real HTTP/session guard/SQL; synthetic sessions only, not password login"
+}

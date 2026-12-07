@@ -46,7 +46,10 @@ final class OrderQuoteService
         $currency = $input['currency_code'] ?? ($language === 'vi' ? 'VND' : 'USD');
         $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
         $q = $this->db->prepare('SELECT * FROM pricing_policies WHERE currency_code = :currency AND active AND effective_from <= :at AND (effective_until IS NULL OR effective_until > :until)');
-        $q->execute(['currency' => $currency, 'at' => $now->format(DATE_ATOM), 'until' => $now->format(DATE_ATOM)]);
+        // Keep sub-second precision: a policy published in this same second
+        // must not appear to start after a timestamp truncated to whole seconds.
+        $effectiveAt = $now->format('Y-m-d\TH:i:s.uP');
+        $q->execute(['currency' => $currency, 'at' => $effectiveAt, 'until' => $effectiveAt]);
         $policy = $q->fetch();
         if (!$policy || !in_array($policy['calculation_rule'], ['DISTANCE_BAND_X_TIME_X_WEATHER', 'BASE_PLUS_DISTANCE_PLUS_WEIGHT'], true)) $this->unconfigured();
         if ($policy['calculation_rule'] === 'BASE_PLUS_DISTANCE_PLUS_WEIGHT' && bccomp($parcel['weight_kg'], (string) $policy['max_weight_kg'], 3) > 0) {

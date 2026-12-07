@@ -1,0 +1,73 @@
+{
+    "result": "PASS",
+    "count": 16,
+    "checks": [
+        {
+            "name": "last global use: first saved",
+            "pass": true
+        },
+        {
+            "name": "last global use: second actually waits on voucher lock",
+            "pass": true
+        },
+        {
+            "name": "last global use: first committed",
+            "pass": true
+        },
+        {
+            "name": "last global use: second result",
+            "pass": true
+        },
+        {
+            "name": "last global use: exact final usage count",
+            "pass": true
+        },
+        {
+            "name": "last customer use: first saved",
+            "pass": true
+        },
+        {
+            "name": "last customer use: second actually waits on voucher lock",
+            "pass": true
+        },
+        {
+            "name": "last customer use: first committed",
+            "pass": true
+        },
+        {
+            "name": "last customer use: second result",
+            "pass": true
+        },
+        {
+            "name": "last customer use: exact final usage count",
+            "pass": true
+        },
+        {
+            "name": "two allowed customers: first saved",
+            "pass": true
+        },
+        {
+            "name": "two allowed customers: second actually waits on voucher lock",
+            "pass": true
+        },
+        {
+            "name": "two allowed customers: first committed",
+            "pass": true
+        },
+        {
+            "name": "two allowed customers: second result",
+            "pass": true
+        },
+        {
+            "name": "two allowed customers: second committed",
+            "pass": true
+        },
+        {
+            "name": "two allowed customers: exact final usage count",
+            "pass": true
+        }
+    ],
+    "real_concurrency": true,
+    "application_table_writes": 0,
+    "fixture": "isolated schema removed in finally"
+}

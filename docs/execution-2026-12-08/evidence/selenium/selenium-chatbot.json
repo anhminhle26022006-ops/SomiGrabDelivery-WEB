@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "blank input does not call API",
+      "pass": true
+    },
+    {
+      "name": "question is trimmed and sent once",
+      "pass": true
+    },
+    {
+      "name": "provider HTML is rendered as text",
+      "pass": true
+    }
+  ],
+  "count": 3,
+  "passed": 3,
+  "provider_requests": 0,
+  "database_writes": 0,
+  "scope": "real PHP fixture/template/JS; local HTTP and mocked assistant API"
+}

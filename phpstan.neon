@@ -8,6 +8,9 @@ parameters:
         - app/Services/VoucherService.php
         - app/Services/OrderQuoteService.php
         - app/Services/GeminiSupportService.php
+        - app/Services/AssistantOrderLookup.php
+        - app/Services/CustomerAssistantService.php
+        - public/api/customer/assistant.php
         - public/api/admin/vouchers.php
     scanDirectories:
         - app/Services

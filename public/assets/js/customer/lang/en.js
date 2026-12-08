@@ -7,6 +7,8 @@
 window.SomiLangEN = {
   "← Hỗ trợ": "← Support",
   "Trợ lý SOMI": "SOMI Assistant",
+  "Đơn hàng của tôi": "My orders",
+  "Trợ lý hỗ trợ FAQ và tra cứu đơn của bạn. Thông tin riêng được ẩn. Đừng gửi mật khẩu hoặc thông tin thanh toán.": "The assistant answers FAQs and looks up your orders. Private details are hidden. Do not send passwords or payment details.",
   "Hỏi nhanh về đặt đơn, báo giá và sử dụng dịch vụ.": "Quick help with orders, quotes and SOMI services.",
   "Trợ lý AI chỉ trả lời FAQ. Đừng gửi mật khẩu, thông tin thanh toán hoặc dữ liệu cá nhân.": "The AI assistant answers FAQs only. Do not send passwords, payment details or personal data.",
   "Xin chào! Mình có thể giúp bạn tìm hiểu cách dùng SOMI.": "Hello! I can help you learn how to use SOMI.",

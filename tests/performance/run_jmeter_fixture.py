@@ -7,6 +7,7 @@ import json
 import math
 import os
 import subprocess
+import shutil
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,12 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = Path(__file__).with_name("jmeter-local-fixture.jmx")
-JMETER = Path(
-    os.environ.get(
-        "SOMI_JMETER",
-        r"C:\Users\ACER\AppData\Local\Programs\Somi-QA-Tools\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\jmeter.bat",
-    )
-)
+JMETER = Path(os.environ.get("SOMI_JMETER") or shutil.which("jmeter") or "jmeter")
 OUTPUT = Path(os.environ.get("SOMI_JMETER_OUTPUT", ROOT / "artifacts/jmeter-fixture"))
 OUTPUT.mkdir(parents=True, exist_ok=True)
 sample_count = 0
@@ -60,11 +56,7 @@ def main() -> int:
     jtl.unlink(missing_ok=True)
     started = time.monotonic()
     try:
-        command = [
-            "cmd.exe",
-            "/d",
-            "/c",
-            str(JMETER),
+        command = (["cmd.exe", "/d", "/c", str(JMETER)] if os.name == "nt" else [str(JMETER)]) + [
             "-j",
             str(OUTPUT / "jmeter.log"),
             "-n",

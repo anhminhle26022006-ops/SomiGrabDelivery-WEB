@@ -22,16 +22,11 @@ if a.suite in ['all','lint']:
   if r.returncode:errors.append({'file':str(f.relative_to(ROOT)),'error':r.stderr})
  (OUT/'lint.json').write_text(json.dumps({'php_files':len(phpfiles),'js_files':len(jsfiles),'errors':errors},indent=2)+'\n');results.append({'name':'lint','pass':not errors,'exit_code':int(bool(errors))})
 if a.suite in ['all','pure']:
- # Keep this list aligned with tests that exist in the checkout. Historical
- # plans mention environment/order/sepay fixtures that are not part of this
- # branch; invoking them made CI fail before reaching real checks.
- for f in ['domain_entities.php','voucher_input.php','chatbot.php']:
-  if (ROOT/'tests'/f).is_file():run('pure-'+Path(f).stem,[a.php,'tests/'+f])
+ for f in ['environment.php','domain_entities.php','order_schedule.php','sepay.php','voucher_input.php','chatbot.php']:run('pure-'+Path(f).stem,[a.php,'tests/'+f])
 if a.suite in ['all','database']:
  if env.get('SOMI_ALLOW_TEST_SCHEMA')!='1':raise SystemExit('SOMI_ALLOW_TEST_SCHEMA=1 is required for TEMP/isolated schema tests; never run against application tables.')
  env.update(SOMI_REVIEW_RACE_FIXTURE='1',SOMI_VOUCHER_RACE_FIXTURE='1')
- for f in ['vouchers.php','sqa_qc_migration.php','zero_amount_payment.php','customer_reviews.php','customer_reviews_concurrency.php','vouchers_concurrency.php','person1_backend.php','three_module_integration.php']:
-  if (ROOT/'tests'/f).is_file():run('db-'+Path(f).stem,[a.php,'tests/'+f])
+ for f in ['vouchers.php','sqa_qc_migration.php','zero_amount_payment.php','customer_reviews.php','customer_reviews_concurrency.php','vouchers_concurrency.php','customer_orders.php','person1_backend.php','three_module_integration.php']:run('db-'+Path(f).stem,[a.php,'tests/'+f])
  env['SOMI_MODULE_HTTP_OUTPUT']=str((OUT/'modules-http.json').resolve());run('http-modules',[sys.executable,'tests/module_http.py'])
 if a.suite in ['all','browser']:
  for name,f in [('voucher','admin_vouchers_browser.cjs'),('rating','customer_review_browser.cjs'),('chatbot','chatbot_browser.cjs')]:

@@ -126,7 +126,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL --connect-timeout 15 --max-time 120 https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz -o "$RUNNER_TEMP/jmeter.tgz"
+          curl -fsSL --retry 2 --connect-timeout 15 --max-time 600 https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz -o "$RUNNER_TEMP/jmeter.tgz"
           curl -fsSL --connect-timeout 15 --max-time 120 https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz.sha512 -o "$RUNNER_TEMP/jmeter.sha512"
           python -c "import os,pathlib,hashlib,re; p=pathlib.Path(os.environ['RUNNER_TEMP']); expected=re.search(r'[0-9a-fA-F]{128}',(p/'jmeter.sha512').read_text()).group().lower(); assert hashlib.sha512((p/'jmeter.tgz').read_bytes()).hexdigest()==expected"
           tar -xzf "$RUNNER_TEMP/jmeter.tgz" -C "$RUNNER_TEMP"

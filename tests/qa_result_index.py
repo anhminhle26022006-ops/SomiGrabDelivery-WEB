@@ -39,7 +39,7 @@ rows=[]
 for c in manifest:
  r=index.get(c['id'],dict(status='Not Run',evidence=[],actual_result='Chưa có execution artifact cho ca này.',scope='not executed'))
  status=r['status'].title();status={'Blocked':'Blocked','Partial':'Partial','Pass':'Pass','Fail':'Fail','Not Run':'Not Run'}.get(status,status)
- rows.append(dict(**c,**r,status=status,planned_executor='Lê Minh Anh',reviewer='Đinh Thị Anh Thư',review_status='NOT_CONFIRMED',execution_actor='Codex automated harness' if r['evidence'] else 'NOT_RUN',commit=os.environ.get('GITHUB_SHA',''),run_id=os.environ.get('GITHUB_RUN_ID',''),collected_utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+ rows.append(dict(**c,**(r|{"status":status}),planned_executor='Lê Minh Anh',reviewer='Đinh Thị Anh Thư',review_status='NOT_CONFIRMED',execution_actor='Codex automated harness' if r['evidence'] else 'NOT_RUN',commit=os.environ.get('GITHUB_SHA',''),run_id=os.environ.get('GITHUB_RUN_ID',''),collected_utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
 counts=dict(collections.Counter(r['status'] for r in rows));assert len(rows)==150 and len({r['id'] for r in rows})==150
 (OUT/'execution-results.json').write_text(json.dumps(dict(counts=counts,cases=rows,scope='150 canonical cases; actual channel/fixtures stated per row; human review not confirmed'),ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(dict(total=len(rows),counts=counts),ensure_ascii=False));raise SystemExit(1 if counts.get('Fail',0) or counts.get('Not Run',0) else 0)

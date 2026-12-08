@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 require_once __DIR__.'/qa_flow_fixture.php';
 if(($argv[1]??'')==='worker'){
  $schema=$argv[2]??'';if(!preg_match('/^somi_qa_flow_[a-f0-9]{12}$/D',$schema))exit(2);

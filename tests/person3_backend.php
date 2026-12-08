@@ -110,9 +110,9 @@ try{
     check($storage->content($fileId,2,'CUSTOMER')['path']===$path,'direct authenticated owner download');
     rejects(fn()=>$storage->content($fileId,3,'CUSTOMER'),'FILE_NOT_FOUND');
     check(tx($db,fn()=>$storage->content($fileId,1,'ADMIN'))['path']===$path,'direct admin read requires permissions and audit');
-    check(count(tx($db,fn()=>$storage->listing(1,['ticket_id'=>$ticket['ticket_id']]))['items'])===1,'admin lists related support files');
+    check(count(tx($db,fn()=>$storage->listing(1,['ticket_id'=>$ticket['ticket_id']],'ADMIN'))['items'])===1,'admin lists related support files');
     check(isset(tx($db,fn()=>$storage->signed($fileId,1,'ADMIN'))['download_query']),'admin signed ticket file audited');
-    rejects(fn()=>tx($db,fn()=>$storage->listing(3,['ticket_id'=>$ticket['ticket_id']])),'PERMISSION_DENIED');
+    rejects(fn()=>tx($db,fn()=>$storage->listing(3,['ticket_id'=>$ticket['ticket_id']],'ADMIN')),'PERMISSION_DENIED');
     rejects(fn()=>$storage->signed($fileId,3,'CUSTOMER'),'FILE_NOT_FOUND');
     rejects(fn()=>$storage->download($fileId,3,'CUSTOMER',$query),'LINK_EXPIRED');
     rejects(fn()=>$storage->download($fileId,2,'CUSTOMER',array_replace($query,['signature'=>'tampered'])),'LINK_EXPIRED');

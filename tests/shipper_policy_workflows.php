@@ -13,6 +13,7 @@ require_once __DIR__.'/../app/Services/Person1Worker.php';
 require_once __DIR__.'/../app/Services/Person3Worker.php';
 require_once __DIR__.'/../app/Services/ShipperBankService.php';
 require_once __DIR__.'/../app/Services/AdminFinanceService.php';
+require_once __DIR__.'/../app/Services/ShipperLocationService.php';
 function assigned(PDO $db,int $shipper=SHIPPER_A):int {
     tx($db,fn()=>(new ShipperAvailabilityService($db))->turnOn($shipper,NEAR[0],NEAR[1]));$id=paid_order($db);
     tx($db,fn()=>(new MatchingService($db))->dispatch($id));$offer=(int)value($db,"SELECT offer_id FROM order_match_offers WHERE order_id=? AND shipper_id=? AND status='PENDING'",[$id,$shipper]);
@@ -20,6 +21,9 @@ function assigned(PDO $db,int $shipper=SHIPPER_A):int {
 }
 function begin_delivery(PDO $db,int $id):void {tx($db,fn()=>(new DeliveryService($db))->pickup(SHIPPER_A,$id));tx($db,fn()=>(new DeliveryService($db))->startDelivery(SHIPPER_A,$id));}
 function deliver(PDO $db,int $id):array {
+    $q=$db->prepare('SELECT delivery_latitude,delivery_longitude FROM orders WHERE order_id=?');$q->execute([$id]);$point=$q->fetch();
+    $arrival=tx($db,fn()=>(new ShipperLocationService($db))->record(SHIPPER_A,$point['delivery_latitude'],$point['delivery_longitude'],8));
+    check($arrival['arrived_at']!==null,'policy workflow confirms actual arrival before delivery evidence');
     $file=storage_file($db,SHIPPER_A,'EVIDENCE',$id);$service=new DeliveryCompletionService($db);
     tx($db,fn()=>$service->addEvidence(SHIPPER_A,$id,'DELIVERY_PHOTO',$file,null,null,null));return tx($db,fn()=>$service->delivered(SHIPPER_A,$id));
 }

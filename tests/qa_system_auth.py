@@ -1,7 +1,7 @@
 """Real loopback authentication, using only disposable PostgreSQL accounts."""
 import os,subprocess,json,tempfile,time,urllib.request,urllib.error,http.cookiejar,socket
 from pathlib import Path
-PHP=os.environ['SOMI_TEST_PHP'];fixture='tests/qa_system_auth_fixture.php';env=dict(os.environ);out=Path(os.environ['SOMI_AUDIT_OUTPUT']);checks=[];server=None
+PHP=os.environ['SOMI_TEST_PHP'];fixture='tests/qa_system_auth_fixture.php';env=dict(os.environ,SOMI_TEST_ADMIN_FINANCE='1');out=Path(os.environ['SOMI_AUDIT_OUTPUT']);checks=[];server=None
 def cli(mode):return subprocess.check_output([PHP,fixture,mode],env=env,text=True,encoding='utf-8')
 def check(ok,label):
  checks.append(dict(name=label,pass_=bool(ok)))

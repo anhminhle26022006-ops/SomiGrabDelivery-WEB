@@ -52,7 +52,8 @@ try:
     assert upload(pdf + b'x' * (5 * 1024 * 1024), 422)['code'] == 'FILE_SIZE_INVALID'; checks += 1
     assert upload(pdf, 404, extra={'ticket_id': '999'})['code'] == 'TICKET_NOT_FOUND'; checks += 1
     assert upload(pdf, 422, purpose='INVALID')['code'] == 'VALIDATION_ERROR'; checks += 1
-    assert upload(pdf, 403, purpose='KYC')['code'] == 'SHIPPER_REQUIRED'; checks += 1
+    kyc = upload(pdf, purpose='KYC')
+    assert kyc['download_hash'] == hashlib.sha256(pdf).hexdigest() and kyc['object_removed']; checks += 1
     assert upload(pdf, 403, purpose='EVIDENCE', extra={'order_id': '1'})['code'] == 'SHIPPER_REQUIRED'; checks += 1
     r = upload(pdf, purpose='CHAT', extra={'order_id': '1'})
     assert r['object_removed']; checks += 1

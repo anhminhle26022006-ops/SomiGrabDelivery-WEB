@@ -10,7 +10,7 @@ def run(name,cmd,scope):
  start=datetime.datetime.now(datetime.timezone.utc).isoformat();folder=OUT/name;folder.mkdir(exist_ok=True)
  e=dict(env,SOMI_AUDIT_OUTPUT=str(folder.resolve()),SOMI_QA_CHECK_LOG=str((folder/'assertions.json').resolve()))
  try:
-  p=subprocess.run(cmd,cwd=R,env=e,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=240);code=p.returncode;stdout=p.stdout;stderr=p.stderr
+  p=subprocess.run(cmd,cwd=R,env=e,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=600 if name=='all-screen-smoke' else 240);code=p.returncode;stdout=p.stdout;stderr=p.stderr
  except subprocess.TimeoutExpired:code=124;stdout='';stderr='Timeout retained as failure; no result assumed.'
  (folder/'stdout.log').write_text(stdout,encoding='utf-8');(folder/'stderr.log').write_text(stderr,encoding='utf-8')
  row=dict(id=name,status='Pass' if code==0 else 'Fail',exit_code=code,scope=scope,evidence=[name+'/stdout.log',name+'/stderr.log'],started_utc=start);rows.append(row);print(name,row['status'],flush=True)

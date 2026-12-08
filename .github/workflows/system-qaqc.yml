@@ -1,0 +1,53 @@
+name: Whole system local-mock QA
+on:
+  push:
+    branches: ['codex/system-local-mock-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: somi_system_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture_ci_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d somi_system_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SOMI_SYSTEM_MODE: database
+      SOMI_SYSTEM_OUTPUT: artifacts/system-database
+      SOMI_TEST_PHP: php
+      SOMI_DB_HOST: 127.0.0.1
+      SOMI_DB_PORT: '5432'
+      SOMI_DB_NAME: somi_system_test
+      SOMI_DB_USER: postgres
+      SOMI_DB_PASSWORD: fixture_ci_only
+      SOMI_DB_SSLMODE: disable
+      SOMI_ALLOW_TEST_SCHEMA: '1'
+      GEMINI_API_KEY: ''
+      RESEND_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, mbstring, bcmath, curl, fileinfo
+          tools: none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Isolated baseline and module service regressions
+        run: python tests/qa_system_run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: system-database-evidence
+          path: artifacts/system-database/
+          retention-days: 30

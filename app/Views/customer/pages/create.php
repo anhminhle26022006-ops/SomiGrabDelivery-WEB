@@ -74,11 +74,15 @@
           <label class="c-tile"><input type="radio" name="schedule" value="later"><strong>Hẹn giờ lấy hàng</strong><small>Chọn thời điểm trong 7 ngày tới</small></label>
         </div>
         <div class="c-field" data-later hidden style="margin-top:16px"><label class="form-label" for="schedule-at">Thời điểm lấy hàng (giờ Việt Nam, UTC+7)</label><input class="form-control" id="schedule-at" name="schedule-at" type="datetime-local" aria-describedby="schedule-help"><small class="c-hint" id="schedule-help">Hẹn trước ít nhất 30 phút, tối đa 7 ngày. Sau khi thanh toán được xác nhận, SOMI bắt đầu tìm shipper trước giờ hẹn 15 phút và ưu tiên đơn đến hẹn. Thời gian thực tế phụ thuộc shipper nhận đơn.</small></div>
-        <div class="c-field" style="margin-top:16px">
-          <label class="form-label" for="voucher-code">Mã voucher (không bắt buộc)</label>
-          <input class="form-control" id="voucher-code" name="voucher-code" type="text" maxlength="40" autocomplete="off" placeholder="Ví dụ: SOMI10">
-          <small class="c-hint">Mã được kiểm tra theo giá trị đơn và điều kiện sử dụng.</small>
-        </div>
+        <fieldset class="c-field c-voucher-picker" style="margin-top:16px" aria-describedby="voucher-help">
+          <legend class="form-label c-voucher-heading">Chọn voucher ưu đãi</legend>
+          <p class="c-voucher-intro">SOMI sẽ hiện những ưu đãi bạn đủ điều kiện sử dụng cho báo giá này.</p>
+          <div class="c-voucher-options" data-voucher-options role="radiogroup" aria-label="Voucher khả dụng">
+            <label class="c-voucher-option is-selected"><input type="radio" name="voucher-choice" value="" checked><span class="c-voucher-ticket" aria-hidden="true">%</span><span class="c-voucher-copy"><strong>Không dùng voucher</strong><small>Giữ nguyên giá báo</small></span><span class="c-voucher-check" aria-hidden="true">✓</span></label>
+          </div>
+          <p class="c-voucher-status" data-voucher-status role="status" aria-live="polite">Đang tải voucher phù hợp…</p>
+          <small class="c-hint" id="voucher-help">Mức giảm được tính trên báo giá máy chủ và sẽ được kiểm tra lại khi xác nhận.</small>
+        </fieldset>
       </section>
 
       <!-- Step 4: review -->

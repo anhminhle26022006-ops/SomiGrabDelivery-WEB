@@ -9,6 +9,7 @@ This update supersedes the older snapshots below for current code, branch, CI, S
 - Run #24 executed 150 canonical cases: 133 Pass, 16 Blocked, 1 Partial. The 16 blockers are the 11 live Gemini probes (provider HTTP 503/429), TC-I-019 (three-role staging flow), and TC-Q-010–Q-012 plus TC-Q-014 (isolated performance/cold-start/deployment/review prerequisites). TC-Q-013 remains Partial pending independent retest and severity/exit-criteria review. The register does not mark any of these as passed.
 - CI Clover coverage was 67.53% (1,945/2,880 executable lines across 66 files). This is the collected overall fixture coverage, not Sonar's separate New Code metric; the latest source scan and Quality Gate remain unverified until Sonar analysis runs with configured credentials and the gate conditions pass.
 - Run #24 also passed 11 database checks, 101 isolated API/SQL assertions, 4 browser regression checks, 3 Selenium assistant checks, and the 10-request JMeter loopback fixture (0 failures). These results cover local isolated fixtures, not live staging or production behavior.
+- A follow-up test now exercises both empty and configured `GEMINI_CA_BUNDLE` cURL options without contacting Google. The local chatbot suite passes 31/31 with zero provider requests; CI for this code change is pending.
 - Existing code commit `b165b0f` fixes the two Sonar bugs in the supplied screenshot: the Voucher browser test now awaits submission through a bounded waiter, and the HTML fixture has a title.
 - Local checks before this follow-up: lint 2/2, pure suite 7/7, browser suite 4/4 after installing its locked Playwright dependency. Earlier GitHub Actions run 20 on `b165b0f` passed both jobs across database/HTTP, case execution, browser, Selenium, JMeter and UI matrix.
 - Newman collection: 3/3 requests and 6/6 assertions against local fixtures.
@@ -23,6 +24,7 @@ This update supersedes the older snapshots below for current code, branch, CI, S
 - Enable isolated Xdebug collection in CI and export a Clover report; a local exporter smoke check produced valid XML, and run #24 verified collection and import-file generation.
 - Add an optional SonarCloud CI job gated by repository variable `SONAR_ENABLED=true` and secret `SONAR_TOKEN`; it waits for the Quality Gate.
 - Add `GEMINI_CA_BUNDLE` support and a live semantic runner that records provider failures as Blocked instead of substituting mocks.
+- Cover the optional CA-bundle configuration path in the chatbot unit suite without making a provider request.
 - Initial GitHub Actions run 23 had no jobs because YAML rejected the unquoted pip `--only-binary=:all:` flag. That line is now quoted, `actionlint` passes, and run #24 passed.
 
 ## Remaining acceptance requirements

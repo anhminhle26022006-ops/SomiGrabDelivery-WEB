@@ -123,14 +123,20 @@ final class GeminiSupportService
                 return strlen($chunk);
             },
         ]);
-        $caBundle = trim((string) (getenv('GEMINI_CA_BUNDLE') ?: ''));
-        if ($caBundle !== '') {
-            curl_setopt($handle, CURLOPT_CAINFO, $caBundle);
-        }
+        self::configureCaBundle($handle);
         $success = curl_exec($handle);
         $status = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
         curl_close($handle);
         return ['status' => $status, 'body' => $success === false ? null : $body];
+    }
+
+    private static function configureCaBundle(CurlHandle $handle): bool
+    {
+        $caBundle = trim((string) (getenv('GEMINI_CA_BUNDLE') ?: ''));
+        if ($caBundle === '') {
+            return false;
+        }
+        return curl_setopt($handle, CURLOPT_CAINFO, $caBundle);
     }
 
 }

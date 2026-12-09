@@ -172,6 +172,11 @@ final class GeminiSupportService
         self::configureCaBundle($handle);
         $success = curl_exec($handle);
         $status = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
+        if ($success === false) {
+            // cURL error numbers identify DNS/TLS/timeout failures without
+            // logging the request, API key, or provider response body.
+            error_log('[SOMI Gemini] cURL transport failed; errno=' . (int) curl_errno($handle) . '.');
+        }
         curl_close($handle);
         return ['status' => $status, 'body' => $success === false ? null : $body];
     }

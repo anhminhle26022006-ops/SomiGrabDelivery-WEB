@@ -1,0 +1,155 @@
+name: SOMI quality
+on:
+  push:
+    branches: [dev, MINH-ANH, 'codex/**']
+  pull_request:
+    branches: [dev, MINH-ANH]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: '${{ github.workflow }}-${{ github.ref }}'
+  cancel-in-progress: true
+jobs:
+  syntax-and-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, bcmath, curl, pdo_pgsql, fileinfo
+          tools: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Source syntax
+        run: python scripts/verify-quality.py --suite lint --php php --output artifacts/lint
+      - name: Pure unit checks
+        run: |
+          python scripts/verify-quality.py --suite pure --php php --output artifacts/pure
+          php -n tests/qa_no_curl.php > artifacts/pure/qa-no-curl.json
+      - name: PHPStan 2.4.0 (verified release digest)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/phpstan/phpstan/releases/download/2.4.0/phpstan.phar -o "$RUNNER_TEMP/phpstan.phar"
+          printf '%s  %s\n' '1c11abdb3f030d51decea6c533be6d1f7145c672a06bb1213e466857c2a57b76' "$RUNNER_TEMP/phpstan.phar" | sha256sum -c -
+          mkdir -p artifacts/static
+          php "$RUNNER_TEMP/phpstan.phar" analyse --memory-limit=512M --no-progress --error-format=json > artifacts/static/phpstan.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: syntax-unit-static
+          path: artifacts/
+          retention-days: 14
+  integration-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: somi_ci_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture_ci_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d somi_ci_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SOMI_DB_HOST: 127.0.0.1
+      SOMI_DB_PORT: '5432'
+      SOMI_DB_NAME: somi_ci_test
+      SOMI_DB_USER: postgres
+      SOMI_DB_PASSWORD: fixture_ci_only
+      SOMI_DB_SSLMODE: disable
+      SOMI_ALLOW_TEST_SCHEMA: '1'
+      SOMI_TEST_PHP: php
+      SOMI_BROWSER_CHANNEL: bundled
+      GEMINI_API_KEY: ''
+      RESEND_API_KEY: ''
+      NODE_PATH: '${{ github.workspace }}/tests/browser/node_modules'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, mbstring, bcmath, curl, fileinfo
+          tools: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/browser/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Isolated database and HTTP checks
+        run: python scripts/verify-quality.py --suite database --php php --output artifacts/database
+      - name: Case-ID execution with SQL snapshots
+        run: python tests/qa_case_execution.py
+        env:
+          SOMI_CASE_OUTPUT: artifacts/qa-cases
+      - name: Extended isolated service and concurrency cases
+        if: ${{ !cancelled() }}
+        run: python tests/qa_extended_execution.py
+        env:
+          SOMI_QA_EXTENDED_OUTPUT: artifacts/qa-extended
+      - name: Browser dependencies
+        if: ${{ !cancelled() }}
+        run: |
+          npm ci --prefix tests/browser
+          npx --prefix tests/browser playwright install --with-deps chromium
+      - name: Template and UI regression (mock API)
+        if: ${{ !cancelled() }}
+        run: python scripts/verify-quality.py --suite browser --php php --output artifacts/browser
+      - name: Selenium dependency
+        if: ${{ !cancelled() }}
+        run: python -m pip install selenium==4.38.0
+      - name: Selenium local assistant smoke
+        if: ${{ !cancelled() }}
+        run: python tests/selenium/chatbot_smoke.py
+        env:
+          SOMI_AUDIT_OUTPUT: artifacts/selenium
+      - uses: actions/setup-java@v4
+        if: ${{ !cancelled() }}
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: JMeter 5.6.3 verified archive
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --connect-timeout 15 --max-time 600 https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz -o "$RUNNER_TEMP/jmeter.tgz"
+          curl -fsSL --connect-timeout 15 --max-time 120 https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz.sha512 -o "$RUNNER_TEMP/jmeter.sha512"
+          python -c "import os,pathlib,hashlib,re; p=pathlib.Path(os.environ['RUNNER_TEMP']); expected=re.search(r'[0-9a-fA-F]{128}',(p/'jmeter.sha512').read_text()).group().lower(); assert hashlib.sha512((p/'jmeter.tgz').read_bytes()).hexdigest()==expected"
+          tar -xzf "$RUNNER_TEMP/jmeter.tgz" -C "$RUNNER_TEMP"
+      - name: JMeter loopback harness smoke
+        if: ${{ !cancelled() }}
+        run: python tests/performance/run_jmeter_fixture.py
+        env:
+          SOMI_JMETER: '${{ runner.temp }}/apache-jmeter-5.6.3/bin/jmeter'
+          SOMI_JMETER_OUTPUT: artifacts/jmeter-fixture
+      - name: UI viewport language state matrix
+        if: ${{ !cancelled() }}
+        run: node tests/qa_ui_matrix.cjs
+        env:
+          SOMI_QA_UI_OUTPUT: artifacts/qa-ui
+      - name: Index results for all 150 canonical cases
+        if: ${{ !cancelled() }}
+        run: |
+          python scripts/verify-quality.py --suite pure --php php --output artifacts/pure
+          php -n tests/qa_no_curl.php > artifacts/pure/qa-no-curl.json
+          python tests/qa_result_index.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-integration-browser
+          path: artifacts/
+          retention-days: 14

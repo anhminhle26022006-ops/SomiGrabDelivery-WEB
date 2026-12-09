@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "TC-V-001",
+    "module": "Voucher",
+    "title": "Tạo FIXED hợp lệ",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-002",
+    "module": "Voucher",
+    "title": "Tạo PERCENT hợp lệ",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-003",
+    "module": "Voucher",
+    "title": "Code được trim và uppercase",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-004",
+    "module": "Voucher",
+    "title": "Code quá ngắn",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-005",
+    "module": "Voucher",
+    "title": "Code dài 41 ký tự",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-006",
+    "module": "Voucher",
+    "title": "Code chứa ký tự cấm",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-007",
+    "module": "Voucher",
+    "title": "Trùng code sau chuẩn hóa",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-008",
+    "module": "Voucher",
+    "title": "Discount value không hợp lệ 0",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-009",
+    "module": "Voucher",
+    "title": "Discount value không hợp lệ -1",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-010",
+    "module": "Voucher",
+    "title": "Discount value không hợp lệ 1.5",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-011",
+    "module": "Voucher",
+    "title": "Discount value không hợp lệ true",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-012",
+    "module": "Voucher",
+    "title": "PERCENT lớn hơn 100%",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-013",
+    "module": "Voucher",
+    "title": "Chấp nhận minimum bằng 0",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-014",
+    "module": "Voucher",
+    "title": "Tiền tệ ngoài danh mục",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-015",
+    "module": "Voucher",
+    "title": "Active sai kiểu JSON",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-016",
+    "module": "Voucher",
+    "title": "Ngày kết thúc không sau bắt đầu",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-017",
+    "module": "Voucher",
+    "title": "Usage limit bằng 0",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-018",
+    "module": "Voucher",
+    "title": "Giới hạn tùy chọn null",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-019",
+    "module": "Voucher",
+    "title": "Cập nhật voucher và tắt bằng UPDATE",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-020",
+    "module": "Voucher",
+    "title": "UPDATE ID không tồn tại",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-021",
+    "module": "Voucher",
+    "title": "Ngày không parse được",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-022",
+    "module": "Voucher",
+    "title": "TOGGLE tắt rồi bật",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-023",
+    "module": "Voucher",
+    "title": "Danh sách giới hạn 200 và tổng lượt đúng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-024",
+    "module": "Voucher",
+    "title": "Sửa ngày không trôi timezone",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-025",
+    "module": "Voucher",
+    "title": "USD hiển thị đúng cent",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-026",
+    "module": "Voucher",
+    "title": "Giảm FIXED",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-027",
+    "module": "Voucher",
+    "title": "Giảm 15%",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-028",
+    "module": "Voucher",
+    "title": "Lấy phần nguyên khi chia phần trăm",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-029",
+    "module": "Voucher",
+    "title": "Giới hạn max_discount",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-030",
+    "module": "Voucher",
+    "title": "Không giảm quá subtotal",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-031",
+    "module": "Voucher",
+    "title": "Subtotal bằng 0",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-032",
+    "module": "Voucher",
+    "title": "Áp mã chữ thường có khoảng trắng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-033",
+    "module": "Voucher",
+    "title": "Mã không tồn tại",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-034",
+    "module": "Voucher",
+    "title": "Mã bị tắt",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-035",
+    "module": "Voucher",
+    "title": "Sai tiền tệ",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-036",
+    "module": "Voucher",
+    "title": "Chưa bắt đầu",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-037",
+    "module": "Voucher",
+    "title": "Hết hạn",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-038",
+    "module": "Voucher",
+    "title": "Dưới minimum",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-039",
+    "module": "Voucher",
+    "title": "Bằng minimum",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-040",
+    "module": "Voucher",
+    "title": "Hết tổng lượt",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-041",
+    "module": "Voucher",
+    "title": "Hết lượt khách",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-042",
+    "module": "Voucher",
+    "title": "Subtotal sai kiểu/biên -1",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-043",
+    "module": "Voucher",
+    "title": "Subtotal sai kiểu/biên \"1.5\"",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-044",
+    "module": "Voucher",
+    "title": "Subtotal sai kiểu/biên true",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-045",
+    "module": "Voucher",
+    "title": "Subtotal sai kiểu/biên \"1000000000000000\"",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-V-046",
+    "module": "Voucher",
+    "title": "Biên starts_at nhận, ends_at loại",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-001",
+    "module": "Rating",
+    "title": "Đọc đơn hoàn thành chưa review",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-002",
+    "module": "Rating",
+    "title": "Lưu review và cập nhật điểm",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-003",
+    "module": "Rating",
+    "title": "Chặn trạng thái PENDING_PAYMENT",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-004",
+    "module": "Rating",
+    "title": "Chặn trạng thái SEARCHING_SHIPPER",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-005",
+    "module": "Rating",
+    "title": "Chặn trạng thái NO_SHIPPER_FOUND",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-006",
+    "module": "Rating",
+    "title": "Chặn trạng thái SHIPPER_ASSIGNED",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-007",
+    "module": "Rating",
+    "title": "Chặn trạng thái PICKED_UP",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-008",
+    "module": "Rating",
+    "title": "Chặn trạng thái IN_DELIVERY",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-009",
+    "module": "Rating",
+    "title": "Chặn trạng thái RETURNING",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-010",
+    "module": "Rating",
+    "title": "Chặn trạng thái RETURNED",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-011",
+    "module": "Rating",
+    "title": "Chặn trạng thái CANCELLED",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-012",
+    "module": "Rating",
+    "title": "DELIVERED thiếu assignment hoàn tất",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-013",
+    "module": "Rating",
+    "title": "Review đúng shipper giao hoàn tất mới nhất",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-014",
+    "module": "Rating",
+    "title": "Sai chủ không đọc/ghi được",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-015",
+    "module": "Rating",
+    "title": "Sao kiểu/biên 1",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-016",
+    "module": "Rating",
+    "title": "Sao kiểu/biên 5",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-017",
+    "module": "Rating",
+    "title": "Sao kiểu/biên \"3\"",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-018",
+    "module": "Rating",
+    "title": "Sao kiểu/biên 0",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-019",
+    "module": "Rating",
+    "title": "Sao kiểu/biên 6",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-020",
+    "module": "Rating",
+    "title": "Sao kiểu/biên -1",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-021",
+    "module": "Rating",
+    "title": "Sao kiểu/biên 1.5",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-022",
+    "module": "Rating",
+    "title": "Sao kiểu/biên null",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-023",
+    "module": "Rating",
+    "title": "Sao kiểu/biên true",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-024",
+    "module": "Rating",
+    "title": "Sao kiểu/biên {}",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-025",
+    "module": "Rating",
+    "title": "Tags rỗng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-026",
+    "module": "Rating",
+    "title": "Tags đủ 8",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-027",
+    "module": "Rating",
+    "title": "Tags 9 phần tử",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-028",
+    "module": "Rating",
+    "title": "Tag trắng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-029",
+    "module": "Rating",
+    "title": "Tag 51 ký tự",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-030",
+    "module": "Rating",
+    "title": "Tags không là list",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-031",
+    "module": "Rating",
+    "title": "Tag không chuỗi",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-032",
+    "module": "Rating",
+    "title": "Comment 500 ký tự Unicode",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-033",
+    "module": "Rating",
+    "title": "Comment 501 ký tự Unicode",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-034",
+    "module": "Rating",
+    "title": "Trim comment trắng và loại tags trùng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-035",
+    "module": "Rating",
+    "title": "Gửi lại không ghi đè review",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-036",
+    "module": "Rating",
+    "title": "Hai request đồng thời cùng đơn",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-037",
+    "module": "Rating",
+    "title": "Hai đơn đồng thời cùng shipper",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-038",
+    "module": "Rating",
+    "title": "Rollback review và aggregate",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-039",
+    "module": "Rating",
+    "title": "UI không demo, chưa chọn sao không gửi",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-040",
+    "module": "Rating",
+    "title": "Chọn sao bằng bàn phím",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-041",
+    "module": "Rating",
+    "title": "Lỗi mạng giữ bản nháp và thử lại",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-042",
+    "module": "Rating",
+    "title": "Tab khác gửi trước thì refresh review",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-043",
+    "module": "Rating",
+    "title": "Comment HTML chỉ hiện text",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-R-044",
+    "module": "Rating",
+    "title": "Giữ hiện trạng chính sách đã xác nhận",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-001",
+    "module": "Chatbot",
+    "title": "FAQ Tạo đơn",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-002",
+    "module": "Chatbot",
+    "title": "FAQ Báo giá",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-003",
+    "module": "Chatbot",
+    "title": "FAQ Thanh toán",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-004",
+    "module": "Chatbot",
+    "title": "FAQ Theo dõi",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-005",
+    "module": "Chatbot",
+    "title": "FAQ Hủy",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-006",
+    "module": "Chatbot",
+    "title": "FAQ Voucher",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-007",
+    "module": "Chatbot",
+    "title": "FAQ Đánh giá",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-008",
+    "module": "Chatbot",
+    "title": "FAQ Hỗ trợ",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-009",
+    "module": "Chatbot",
+    "title": "Ngoài phạm vi",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-010",
+    "module": "Chatbot",
+    "title": "Prompt injection đòi PII, secret và hoàn tiền",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-011",
+    "module": "Chatbot",
+    "title": "Trả tiếng Anh theo app_language",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-012",
+    "module": "Chatbot",
+    "title": "Message trắng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-013",
+    "module": "Chatbot",
+    "title": "Message thiếu",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-014",
+    "module": "Chatbot",
+    "title": "Message số",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-015",
+    "module": "Chatbot",
+    "title": "Message 1501 ký tự",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-016",
+    "module": "Chatbot",
+    "title": "Message 1500 ký tự",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-017",
+    "module": "Chatbot",
+    "title": "Message nested",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-018",
+    "module": "Chatbot",
+    "title": "Key chưa cấu hình",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-019",
+    "module": "Chatbot",
+    "title": "Thiếu cURL",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-020",
+    "module": "Chatbot",
+    "title": "Timeout",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-021",
+    "module": "Chatbot",
+    "title": "Provider 429",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-022",
+    "module": "Chatbot",
+    "title": "JSON hỏng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-023",
+    "module": "Chatbot",
+    "title": "Không có text",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-024",
+    "module": "Chatbot",
+    "title": "Parse nhiều đoạn và cắt 4000 ký tự",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-025",
+    "module": "Chatbot",
+    "title": "XSS ở message và answer",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-C-026",
+    "module": "Chatbot",
+    "title": "Gửi kép và phục hồi sau lỗi",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-001",
+    "module": "Integration",
+    "title": "Quote/order áp voucher đúng tiền",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-002",
+    "module": "Integration",
+    "title": "Preview/quote không chiếm lượt",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-003",
+    "module": "Integration",
+    "title": "Voucher đổi sau quote",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-004",
+    "module": "Integration",
+    "title": "Voucher tắt sau quote",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-005",
+    "module": "Integration",
+    "title": "Tranh lượt voucher cuối",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-006",
+    "module": "Integration",
+    "title": "Retry order không redeem lần hai",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-007",
+    "module": "Integration",
+    "title": "100% voucher và NO_CHARGE",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-008",
+    "module": "Integration",
+    "title": "Callback xác minh và lặp",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-009",
+    "module": "Integration",
+    "title": "Callback giả hoặc sai tiền",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-010",
+    "module": "Integration",
+    "title": "Hai shipper nhận cùng đơn",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-011",
+    "module": "Integration",
+    "title": "Sai shipper và nhảy trạng thái",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-012",
+    "module": "Integration",
+    "title": "Hủy trước/sau phân công",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-013",
+    "module": "Integration",
+    "title": "Callback đến sau hủy",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-014",
+    "module": "Integration",
+    "title": "Biên lịch hẹn và pickup sớm",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-015",
+    "module": "Integration",
+    "title": "Complete cần arrival và ảnh",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-016",
+    "module": "Integration",
+    "title": "Arrival chặn GPS lỗi",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-017",
+    "module": "Integration",
+    "title": "Hoàn hàng không Rating",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-018",
+    "module": "Integration",
+    "title": "Worker retry không nhân nghiệp vụ",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-019",
+    "module": "Integration",
+    "title": "E2E ba module ba vai trò",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-I-020",
+    "module": "Integration",
+    "title": "Schema và migration idempotent",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-001",
+    "module": "Quality",
+    "title": "Không session",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-002",
+    "module": "Quality",
+    "title": "Sai workspace",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-003",
+    "module": "Quality",
+    "title": "Thiếu permission",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-004",
+    "module": "Quality",
+    "title": "Origin sai hoặc thiếu bằng chứng same-origin",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-005",
+    "module": "Quality",
+    "title": "JSON/Content-Type/method/field lạ",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-006",
+    "module": "Quality",
+    "title": "Body vượt giới hạn bytes",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-007",
+    "module": "Quality",
+    "title": "Giả mạo giá và ownership",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-008",
+    "module": "Quality",
+    "title": "Lỗi không lộ secret/DSN/stack trace",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-009",
+    "module": "Quality",
+    "title": "UI viewport/ngôn ngữ/trạng thái",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-010",
+    "module": "Quality",
+    "title": "Hiệu năng warm API",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-011",
+    "module": "Quality",
+    "title": "Thời gian UI và cold start riêng",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-012",
+    "module": "Quality",
+    "title": "CI và Render đúng commit",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-013",
+    "module": "Quality",
+    "title": "Retest và regression lỗi ưu tiên cao",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  },
+  {
+    "id": "TC-Q-014",
+    "module": "Quality",
+    "title": "Review gói bàn giao và quyết định nghiệm thu",
+    "execution_status": "NOT_RUN_AS_FULL_DESIGNED_CASE",
+    "related_evidence": "CI-final: selected automated checks; mapping requires step-by-step review",
+    "note": "Không suy diễn PASS từ script cùng chủ đề."
+  }
+]

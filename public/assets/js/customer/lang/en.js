@@ -5,6 +5,25 @@
  * you add new Vietnamese text to the customer pages.
  */
 window.SomiLangEN = {
+  "← Hỗ trợ": "← Support",
+  "Trợ lý SOMI": "SOMI Assistant",
+  "Đơn hàng của tôi": "My orders",
+  "Trợ lý hỗ trợ FAQ và tra cứu đơn của bạn. Thông tin riêng được ẩn. Đừng gửi mật khẩu hoặc thông tin thanh toán.": "The assistant answers FAQs and looks up your orders. Private details are hidden. Do not send passwords or payment details.",
+  "Hỏi nhanh về đặt đơn, báo giá và sử dụng dịch vụ.": "Quick help with orders, quotes and SOMI services.",
+  "Trợ lý AI chỉ trả lời FAQ. Đừng gửi mật khẩu, thông tin thanh toán hoặc dữ liệu cá nhân.": "The AI assistant answers FAQs only. Do not send passwords, payment details or personal data.",
+  "Xin chào! Mình có thể giúp bạn tìm hiểu cách dùng SOMI.": "Hello! I can help you learn how to use SOMI.",
+  "Câu hỏi gợi ý": "Suggested questions",
+  "Tạo đơn thế nào?": "How do I create an order?",
+  "Theo dõi đơn ở đâu?": "Where can I track an order?",
+  "Dùng voucher thế nào?": "How do I use a voucher?",
+  "Câu hỏi của bạn": "Your question",
+  "Nhập câu hỏi của bạn…": "Enter your question…",
+  "Gửi câu hỏi": "Send question",
+  "Gửi": "Send",
+  "Làm sao để tạo đơn giao hàng?": "How do I create a delivery order?",
+  "Tôi có thể theo dõi đơn ở đâu?": "Where can I track my order?",
+  "Làm sao để dùng voucher?": "How do I use a voucher?",
+
   "Chat với Shipper": "Chat with Shipper",
   "Hỗ trợ": "Support",
   "Hỗ trợ từ SOMI": "SOMI support",

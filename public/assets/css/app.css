@@ -237,3 +237,6 @@ html.is-navigating::before{content:"";position:fixed;z-index:10000;top:0;left:0;
 @media(max-width:1100px){.somi-footer-cta{align-items:flex-start;flex-direction:column}.somi-footer-actions{flex-shrink:1}.somi-footer-columns{gap:28px}}
 @media(max-width:760px){.somi-footer-cta{padding:32px 0}.somi-footer-columns{grid-template-columns:1fr 1fr;gap:30px 20px;padding:32px 0}.somi-footer-intro{grid-column:1/-1}.somi-footer-bottom{align-items:flex-start;flex-direction:column}.somi-footer-bottom>div{gap:16px;flex-wrap:wrap}.somi-footer-pill{padding:13px 16px;gap:14px}.somi-footer-column a,.somi-footer-column button{display:inline-block;padding:5px 0}.somi-footer-column ul{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Inline navigation icons stay monochrome across platforms and languages. */
+.somi-arrow-icon{display:inline-block;flex-shrink:0;vertical-align:middle}

@@ -21,7 +21,7 @@ $vi = [
   </nav>
   <div class="header-actions">
     <?php require __DIR__ . '/language-picker.php'; ?>
-    <a class="button button-dark button-small" href="<?= linkTo('auth') ?>" data-signin>↗ <span data-i18n="signin">Sign in</span></a>
+    <a class="button button-dark button-small" href="<?= linkTo('auth') ?>" data-signin><span data-i18n="signin">Sign in</span></a>
     <button class="icon-button mobile-menu-button" type="button" data-menu-toggle aria-label="Open menu">☰</button>
   </div>
   <nav class="mobile-nav" data-mobile-nav hidden>
@@ -39,10 +39,10 @@ $vi = [
       <h1><span data-i18n="hero1">Deliver More.</span><br><span class="hero-accent" data-i18n="hero2">Earn on Your Time.</span></h1>
       <p class="hero-description" data-i18n="herodesc">Somi connects customers with trusted part-time shippers, making every delivery simple, flexible, and transparent.</p>
       <div class="hero-actions d-flex flex-wrap gap-3">
-        <a class="button button-dark" href="<?= linkTo('auth', ['next'=>'customer']) ?>" data-i18n="send">Send a Package <span>↗</span></a>
-        <a class="button button-glass" href="<?= linkTo('auth', ['next'=>'shipper']) ?>" ><span data-i18n="become">Become a Shipper</span> <span aria-hidden="true">→</span></a>
+        <a class="button button-dark" href="<?= linkTo('auth', ['next'=>'customer']) ?>"><span data-i18n="send">Send a Package</span> <svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="button button-glass" href="<?= linkTo('auth', ['next'=>'shipper']) ?>"><span data-i18n="become">Become a Shipper</span> <span aria-hidden="true">→</span></a>
       </div>
-      <a class="text-link" href="<?= linkTo('how') ?>"><span data-i18n="explore">Explore how Somi works</span> <span>↗</span></a>
+      <a class="text-link" href="<?= linkTo('how') ?>"><span data-i18n="explore">Explore how Somi works</span> <span><svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
     </div>
     <div class="hero-bottom"><span>© 2026 SOMI DELIVERY</span><span class="hero-bottom-center"><span class="status-dot"></span><span data-i18n="network">Delivery Network</span></span><span>VIETNAM · ON YOUR TIME</span></div>
   </section>
@@ -51,7 +51,7 @@ $vi = [
     <p class="section-lead">One connected network for people who need to send a package and people who want to deliver on their own schedule.</p>
   </section>
   <section class="feature-grid row g-3">
-    <div class="col-12 col-md-4"><article class="feature-card"><span class="feature-number">01</span><div class="feature-icon">↗</div><h3>Simple booking</h3><p>Create a delivery request with clear pickup and drop-off details.</p><a href="<?= linkTo('customers') ?>">For customers <span>→</span></a></article></div>
+    <div class="col-12 col-md-4"><article class="feature-card"><span class="feature-number">01</span><div class="feature-icon"><svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div><h3>Simple booking</h3><p>Create a delivery request with clear pickup and drop-off details.</p><a href="<?= linkTo('customers') ?>">For customers <span>→</span></a></article></div>
     <div class="col-12 col-md-4"><article class="feature-card feature-card-dark"><span class="feature-number">02</span><div class="feature-icon">◷</div><h3>Flexible earning</h3><p>Choose the offers that fit your time, route, and delivery preferences.</p><a href="<?= linkTo('shippers') ?>">For shippers <span>→</span></a></article></div>
     <div class="col-12 col-md-4"><article class="feature-card"><span class="feature-number">03</span><div class="feature-icon">◎</div><h3>Transparent pricing</h3><p>Review estimated delivery fees before you confirm an order.</p><a href="<?= linkTo('pricing') ?>">View pricing <span>→</span></a></article></div>
   </section>
@@ -60,8 +60,8 @@ $vi = [
 <?php else: $content = $en[$page]; ?>
 <main class="info-page">
   <section class="info-hero"><p class="eyebrow dark-eyebrow"><?= e($content[0]) ?></p><h1><?= e($content[1]) ?></h1><p><?= e($content[2]) ?></p>
-  <?php if ($page === 'customers' || $page === 'pricing'): ?><a class="button button-dark" href="<?= linkTo('auth',['next'=>'customer']) ?>"><span data-i18n="send">Send a Package</span> <span aria-hidden="true">↗</span></a><?php elseif ($page === 'shippers'): ?><a class="button button-dark" href="<?= linkTo('auth',['next'=>'shipper']) ?>"><span data-i18n="become">Become a Shipper</span> <span aria-hidden="true">↗</span></a><?php endif; ?></section>
-  <section class="info-cards"><?php foreach ($content[3] as $i=>$title): ?><article class="info-card"><span class="feature-number">0<?= $i+1 ?></span><div class="feature-icon"><?= ['↗','◷','◎'][$i] ?></div><h2><?= e($title) ?></h2><p><?= e($content[4][$i]) ?></p></article><?php endforeach; ?></section>
+  <?php if ($page === 'customers' || $page === 'pricing'): ?><a class="button button-dark" href="<?= linkTo('auth',['next'=>'customer']) ?>"><span data-i18n="send">Send a Package</span> <span aria-hidden="true"><svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a><?php elseif ($page === 'shippers'): ?><a class="button button-dark" href="<?= linkTo('auth',['next'=>'shipper']) ?>"><span data-i18n="become">Become a Shipper</span> <span aria-hidden="true"><svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a><?php endif; ?></section>
+  <section class="info-cards"><?php foreach ($content[3] as $i=>$title): ?><article class="info-card"><span class="feature-number">0<?= $i+1 ?></span><div class="feature-icon"><?= ['<svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>','◷','◎'][$i] ?></div><h2><?= e($title) ?></h2><p><?= e($content[4][$i]) ?></p></article><?php endforeach; ?></section>
 </main>
 <?php endif; ?>
 <?php require __DIR__ . '/footer.php'; ?>

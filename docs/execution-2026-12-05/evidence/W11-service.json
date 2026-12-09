@@ -1,0 +1,128 @@
+{
+    "checks": [
+        {
+            "name": "missing key rejected before network",
+            "pass": true
+        },
+        {
+            "name": "transport returns text",
+            "pass": true
+        },
+        {
+            "name": "HTTPS fixed endpoint",
+            "pass": true
+        },
+        {
+            "name": "key sent as backend header",
+            "pass": true
+        },
+        {
+            "name": "no provider storage requested",
+            "pass": true
+        },
+        {
+            "name": "configured model preserved",
+            "pass": true
+        },
+        {
+            "name": "English instruction and privacy boundary",
+            "pass": true
+        },
+        {
+            "name": "no tools or prior interaction",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Tạo đơn",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Báo giá",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Thanh toán",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Theo dõi đơn",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Hủy đơn",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Voucher",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Đánh giá",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Hỗ trợ",
+            "pass": true
+        },
+        {
+            "name": "Vietnamese instruction",
+            "pass": true
+        },
+        {
+            "name": "no key in prompt",
+            "pass": true
+        },
+        {
+            "name": "join only model output texts",
+            "pass": true
+        },
+        {
+            "name": "Unicode answer limit",
+            "pass": true
+        },
+        {
+            "name": "provider HTTP 429",
+            "pass": true
+        },
+        {
+            "name": "provider HTTP 500",
+            "pass": true
+        },
+        {
+            "name": "timeout or empty network reply",
+            "pass": true
+        },
+        {
+            "name": "invalid JSON",
+            "pass": true
+        },
+        {
+            "name": "empty model text",
+            "pass": true
+        },
+        {
+            "name": "malformed steps",
+            "pass": true
+        },
+        {
+            "name": "failed interaction not shown as success",
+            "pass": true
+        },
+        {
+            "name": "oversized provider response",
+            "pass": true
+        },
+        {
+            "name": "transport exception safely converted",
+            "pass": true
+        },
+        {
+            "name": "logs omit raw body and credential canaries",
+            "pass": true
+        }
+    ],
+    "count": 30,
+    "passed": 30,
+    "provider_requests": 0,
+    "scope": "transport fixtures and prompt contract; NOT live model semantic validation"
+}

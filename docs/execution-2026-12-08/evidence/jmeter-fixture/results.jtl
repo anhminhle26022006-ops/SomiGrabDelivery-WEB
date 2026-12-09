@@ -1,0 +1,11 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796679369090,26,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,22,0,15
+1796679369118,1,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,1,0,1
+1796679369120,1,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,1,0,0
+1796679369122,1,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,0,0,0
+1796679369123,1,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,1,0,0
+1796679369124,2,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,2,0,1
+1796679369126,1,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,1,0,1
+1796679369128,1,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,1,0,0
+1796679369129,2,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,2,0,1
+1796679369131,1,GET local /health fixture,200,OK,One local virtual user 1-1,text,true,,178,123,1,1,http://127.0.0.1:62945/health,1,0,0

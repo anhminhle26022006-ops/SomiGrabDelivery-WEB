@@ -2,7 +2,7 @@
 .promo-eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#b8d7c0}
 .promo-hero h2{font-size:25px;margin:8px 0}.promo-hero p{margin:0;color:#d5e5db;font-size:13px}
 .promo-primary{border:0;border-radius:9px;background:#d7f08b;color:#203c2b;padding:11px 16px;font-weight:750;cursor:pointer}
-.promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
 .promo-card{background:#fff;border:1px solid #e2e8e3;border-radius:15px;padding:19px;box-shadow:0 5px 20px #193d3210}
 .promo-card-top,.promo-meta,.promo-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .promo-code{font-size:11px;font-weight:800;letter-spacing:1px;background:#eef5e9;color:#286148;padding:7px 9px;border-radius:7px}
@@ -17,3 +17,4 @@
 .promo-form-grid input,.promo-form-grid select{width:100%;min-height:40px;border:1px solid #d8e1dc;border-radius:8px;padding:9px;font:inherit}
 .promo-check{display:flex;align-items:center;gap:9px;margin:17px 0;font-size:13px}.promo-error{color:#ad3341;font-size:13px}
 @media(max-width:600px){.promo-hero{align-items:flex-start;flex-direction:column}.promo-form-grid{grid-template-columns:1fr}}
+.promo-grid,.promo-card,.promo-hero>div{min-width:0}.promo-card{overflow-wrap:anywhere}.promo-meta{flex-wrap:wrap}.promo-code{min-width:0;overflow-wrap:anywhere}.promo-state{flex-shrink:0}

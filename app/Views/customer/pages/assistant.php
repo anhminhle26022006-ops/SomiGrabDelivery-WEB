@@ -16,7 +16,7 @@ declare(strict_types=1);
 
   <div class="ca-privacy">
     <span aria-hidden="true">✦</span>
-    <p>Trợ lý AI chỉ trả lời FAQ. Đừng gửi mật khẩu, thông tin thanh toán hoặc dữ liệu cá nhân.</p>
+    <p>Trợ lý hỗ trợ FAQ và tra cứu đơn của bạn. Thông tin riêng được ẩn. Đừng gửi mật khẩu hoặc thông tin thanh toán.</p>
   </div>
 
   <div class="ca-messages" data-messages role="log" aria-live="polite">
@@ -27,6 +27,7 @@ declare(strict_types=1);
   </div>
 
   <div class="ca-prompts" aria-label="Câu hỏi gợi ý">
+    <button type="button" data-prompt="Đơn hàng của tôi">Đơn hàng của tôi</button>
     <button type="button" data-prompt="Làm sao để tạo đơn giao hàng?">Tạo đơn thế nào?</button>
     <button type="button" data-prompt="Tôi có thể theo dõi đơn ở đâu?">Theo dõi đơn ở đâu?</button>
     <button type="button" data-prompt="Làm sao để dùng voucher?">Dùng voucher thế nào?</button>

@@ -26,6 +26,9 @@ somi_run_api(
                  LIMIT 200"
             )->fetchAll();
 
+            // BIGINT discounts must not cross JSON as lossy JavaScript numbers.
+            foreach ($rows as &$row) $row['discount_value'] = (string) $row['discount_value'];
+            unset($row);
             return [200, ['items' => $rows]];
         }
 
@@ -94,20 +97,16 @@ somi_run_api(
         }
 
         $minimum = DeliveryInput::amount($input['min_order_minor'] ?? 0, 'min_order_minor');
-        $perCustomer = DeliveryInput::id($input['per_customer_limit'] ?? 1, 'per_customer_limit');
+        $perCustomer = DeliveryInput::integerLimit($input['per_customer_limit'] ?? 1, 'per_customer_limit');
         $maxDiscount = isset($input['max_discount_minor'])
             ? DeliveryInput::id($input['max_discount_minor'], 'max_discount_minor')
             : null;
         $usageLimit = isset($input['usage_limit']) && $input['usage_limit'] !== ''
-            ? DeliveryInput::id($input['usage_limit'], 'usage_limit')
+            ? DeliveryInput::integerLimit($input['usage_limit'], 'usage_limit')
             : null;
 
-        $startsAt = new DateTimeImmutable(
-            (string)DeliveryInput::text($input['starts_at'] ?? null, 'starts_at', 40)
-        );
-        $endsAt = new DateTimeImmutable(
-            (string)DeliveryInput::text($input['ends_at'] ?? null, 'ends_at', 40)
-        );
+        $startsAt = DeliveryInput::timestamp($input['starts_at'] ?? null, 'starts_at');
+        $endsAt = DeliveryInput::timestamp($input['ends_at'] ?? null, 'ends_at');
 
         if ($endsAt <= $startsAt) {
             DeliveryInput::invalid('ends_at');
@@ -190,6 +189,7 @@ somi_run_api(
             ['code' => $code, 'active' => $voucher['active']]
         );
 
+        $voucher['discount_value'] = (string) $voucher['discount_value'];
         return [$action === 'CREATE' ? 201 : 200, ['voucher' => $voucher]];
     }
 );

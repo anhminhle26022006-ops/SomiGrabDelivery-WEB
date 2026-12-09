@@ -1,0 +1,53 @@
+{
+    "result": "PASS",
+    "checks": 11,
+    "details": [
+        {
+            "name": "first saved before commit",
+            "pass": true
+        },
+        {
+            "name": "different order waits on shipper aggregate lock",
+            "pass": true
+        },
+        {
+            "name": "first committed",
+            "pass": true
+        },
+        {
+            "name": "second committed after lock",
+            "pass": true
+        },
+        {
+            "name": "concurrent aggregate exact",
+            "pass": true
+        },
+        {
+            "name": "duplicate setup saved",
+            "pass": true
+        },
+        {
+            "name": "same order waits",
+            "pass": true
+        },
+        {
+            "name": "duplicate setup committed",
+            "pass": true
+        },
+        {
+            "name": "concurrent duplicate rejected",
+            "pass": true
+        },
+        {
+            "name": "only one review",
+            "pass": true
+        },
+        {
+            "name": "only one score contribution",
+            "pass": true
+        }
+    ],
+    "real_concurrency": true,
+    "application_table_writes": 0,
+    "fixture": "isolated schema removed in finally"
+}

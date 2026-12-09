@@ -1,0 +1,23 @@
+{
+  "tracked_files": 567,
+  "by_extension": {
+    "": 7,
+    ".example": 2,
+    ".yml": 1,
+    ".php": 312,
+    ".js": 53,
+    ".pdf": 5,
+    ".md": 48,
+    ".sql": 24,
+    ".html": 2,
+    ".json": 27,
+    ".py": 13,
+    ".png": 10,
+    ".css": 18,
+    ".ico": 1,
+    ".cjs": 39,
+    ".ps1": 5
+  },
+  "base_commit": "e0382efa",
+  "local_application_changes": 3
+}

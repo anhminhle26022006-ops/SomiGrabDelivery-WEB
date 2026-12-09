@@ -3,7 +3,7 @@
     <section class="somi-footer-cta" aria-labelledby="footer-cta-title">
       <div><h2 id="footer-cta-title"><span data-copy-en="Your next delivery, with SOMI." data-copy-vi="Chuyến giao tiếp theo, cùng SOMI.">Your next delivery, with SOMI.</span></h2><p><span data-copy-en="Send a package. Or start your delivery journey." data-copy-vi="Gửi một món hàng. Hoặc bắt đầu hành trình giao hàng của bạn.">Send a package. Or start your delivery journey.</span></p></div>
       <div class="somi-footer-actions">
-        <a class="somi-footer-pill somi-footer-primary" href="<?= linkTo('auth', ['next'=>'customer']) ?>"><span data-copy-en="Send a package" data-copy-vi="Gửi hàng ngay">Send a package</span> <span aria-hidden="true">↗</span></a>
+        <a class="somi-footer-pill somi-footer-primary" href="<?= linkTo('auth', ['next'=>'customer']) ?>"><span data-copy-en="Send a package" data-copy-vi="Gửi hàng ngay">Send a package</span> <span aria-hidden="true"><svg class="somi-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
         <a class="somi-footer-pill" href="<?= linkTo('auth', ['next'=>'shipper']) ?>"><span data-copy-en="Become a shipper" data-copy-vi="Trở thành shipper">Become a shipper</span> <span aria-hidden="true">→</span></a>
       </div>
     </section>

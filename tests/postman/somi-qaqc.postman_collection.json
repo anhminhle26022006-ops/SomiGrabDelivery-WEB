@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "SOMI QA/QC — read-only API checks",
+    "description": "Read-only authenticated checks for voucher list, voucher preview and review detail. Run only against a test environment with test accounts. No Gemini/provider call or business mutation is included. Use separate adminSessionCookie and customerSessionCookie; a workspace session cannot act as both roles.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "orderCode",
+      "value": "TEST-DELIVERED-ORDER"
+    },
+    {
+      "key": "voucherCode",
+      "value": "TEST-VOUCHER"
+    },
+    {
+      "key": "subtotalMinor",
+      "value": "50000"
+    },
+    {
+      "key": "currencyCode",
+      "value": "VND"
+    },
+    {
+      "key": "adminSessionCookie",
+      "value": ""
+    },
+    {
+      "key": "customerSessionCookie",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Admin — list vouchers (read only)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "{{adminSessionCookie}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/public/api/admin/vouchers.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON item list exists', () => { const body = pm.response.json(); pm.expect(body.items).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer — preview voucher (does not redeem)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "{{customerSessionCookie}}"
+          },
+          {
+            "key": "Origin",
+            "value": "{{baseUrl}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{voucherCode}}\",\n  \"subtotal_minor\": \"{{subtotalMinor}}\",\n  \"currency_code\": \"{{currencyCode}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/public/api/customer/vouchers.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON voucher preview exists', () => { const body = pm.response.json(); pm.expect(body.voucher).to.be.an('object'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer — read delivered order review detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "{{customerSessionCookie}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/public/api/customer/reviews.php?code={{orderCode}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON eligibility is boolean', () => { const body = pm.response.json(); pm.expect(body.eligible).to.be.a('boolean'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

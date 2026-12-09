@@ -1,0 +1,81 @@
+{
+  "run_utc": "2026-12-06T09:24:27.839981+00:00",
+  "suite": "pure",
+  "checks": [
+    {
+      "name": "runtime",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "-r",
+        "echo PHP_MAJOR_VERSION,\".\",PHP_MINOR_VERSION;"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:26.483875+00:00"
+    },
+    {
+      "name": "pure-environment",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/environment.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:26.599560+00:00"
+    },
+    {
+      "name": "pure-domain_entities",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/domain_entities.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:26.818046+00:00"
+    },
+    {
+      "name": "pure-order_schedule",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/order_schedule.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:27.118450+00:00"
+    },
+    {
+      "name": "pure-sepay",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/sepay.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:27.302606+00:00"
+    },
+    {
+      "name": "pure-voucher_input",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/voucher_input.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:27.460759+00:00"
+    },
+    {
+      "name": "pure-chatbot",
+      "command": [
+        "tests/.runtime/php83/php.exe",
+        "tests/chatbot.php"
+      ],
+      "exit_code": 0,
+      "pass": true,
+      "started_utc": "2026-12-06T09:24:27.619710+00:00"
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "live_provider_calls": 0,
+  "note": "Browser API/model mocks; database tests use TEMP or dedicated schemas. Not live Render acceptance."
+}

@@ -105,13 +105,13 @@ final class GeminiSupportService
             throw new DeliveryApiError(503, 'GEMINI_EMPTY_RESPONSE', 'Chatbot chưa tạo được câu trả lời. Vui lòng thử lại.');
         }
 
-        return mb_substr($answer, 0, 4000);
+        return function_exists('mb_substr') ? mb_substr($answer, 0, 4000) : substr($answer, 0, 4000);
     }
 
     private static function faqFallback(string $message, string $language): string
     {
-        // Keep the approved FAQ available even in minimal PHP CLI images that
-        // lack mbstring; Unicode-aware PCRE handles the Vietnamese keywords.
+        // php -n disables mbstring, so the fallback must not depend on it.
+        // Unicode-aware PCRE handles Vietnamese keywords.
         $text = trim($message);
         $english = $language === 'en';
         $topic = 'Hỗ trợ';

@@ -226,7 +226,8 @@ def quality_case(n):
   check(before==snap(),'Forged price/ownership no mutation');return
  if n==8:
   for mode in ['timeout','429','json']:
-   config(model_mode=mode);status,p=request(CHAT,body={'message':'Hi'});check(status==503,'Provider failure generic response')
+   config(model_mode=mode);status,p=request(CHAT,body={'message':'Hi'});check(status==200,'Provider failure serves FAQ fallback')
+   check('answer' in p and 'FAQ của SOMI' in p['answer'],'Fallback answer is available')
    text=json.dumps(p)+Path(log.name).read_text(encoding='utf-8',errors='replace')
    check(all(token not in text for token in ['TC_PRIVATE_CANARY','TC_QA_FAKE_KEY','SQLSTATE','Stack trace','SOMI_DB_PASSWORD']),'Response/log omit canaries, DSN and stack')
   return

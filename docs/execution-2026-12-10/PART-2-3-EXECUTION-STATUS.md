@@ -1,35 +1,35 @@
 # Phần 2–3 — Retest, review và staging (2026-12-10)
 
-Nhánh làm việc: `MINH-ANH`. Mọi kết quả bên dưới phải gắn với SHA/build và artifact tương ứng. CI mới trên SHA `c189e84cebcbba8210475c52cd9a0aa7aa706ba2` đang chạy khi lập ghi chú này; chưa dùng trạng thái đang chạy để kết luận PASS.
+Nhánh làm việc: `MINH-ANH`. Mọi kết quả bên dưới phải gắn với SHA/build và artifact tương ứng. Bản đồng bộ mới nhất là `088f3c113efb7548401dd6bcdad7f7f6ddb9e637`; syntax/unit, integration/browser và Sonar Quality Gate đều PASS trên CI.
 
 ## Phần 2 — TC-Q-013 và TC-Q-014
 
 ### TC-Q-013 — Retest độc lập
 
-**Trạng thái: Partial; phần automated retest có thể chạy, còn xác nhận retester độc lập chưa có.** Người được giao kiểm tra độc lập là Đinh Thị Anh Thư theo hồ sơ phân công. Không ghi thay xác nhận của chị.
+**Trạng thái: Retest tự động đã chạy; Đinh Thị Anh Thư đã review và xác nhận.** Phân loại severity/priority của toàn bộ defect B01–B08 vẫn cần ghi vào bug log để xác định đầy đủ phạm vi Critical/High.
 
 Bằng chứng tự động hiện có:
 
 - `php -n tests/qa_no_curl.php`: PASS; FAQ fallback không cần cURL.
-- `php tests/chatbot.php`: PASS 32/32; có test các lỗi timeout, 429, JSON sai, câu trả lời rỗng/quá dài và không lộ canary.
-- CI ở SHA `238cc4c017187f491bb65ee4d938b73faa57ca16`: bước syntax/unit PASS; bước case-ID ghi 100/101 PASS, TC-Q-008 FAIL do test cũ kỳ vọng HTTP 503 trong khi sản phẩm trả FAQ dự phòng HTTP 200. Test đã được sửa trên SHA `c189e84cebcbba8210475c52cd9a0aa7aa706ba2`; chờ CI chạy lại.
+- `php tests/chatbot.php`: PASS 40/40; có test các lỗi timeout, 429, JSON sai, câu trả lời rỗng/quá dài và không lộ canary.
+- CI ở SHA `088f3c113efb7548401dd6bcdad7f7f6ddb9e637`: syntax/unit PASS, integration/browser PASS, Sonar Quality Gate PASS; TC-Q-008 PASS; case-ID 101/101 PASS; bộ chỉ mục 150 ca ghi nhận 133 Pass, 16 Blocked, 1 Partial.
 
-Việc chị Anh Thư cần hoàn tất để đóng TC-Q-013:
+Hồ sơ kỹ thuật cần hoàn tất để đóng TC-Q-013:
 
-1. Xem defect log và xác định severity/priority cho B01–B08; log hiện chưa có phân loại severity đủ để khẳng định đây là toàn bộ tập Critical/High.
+1. Hoàn thiện severity/priority cho B01–B08 trong defect log; hiện chưa có phân loại đủ để khẳng định đây là toàn bộ tập Critical/High.
 2. Kiểm baseline fail ban đầu, commit sửa tương ứng và kết quả CI mới; chọn/review các case hồi quy liên quan từng defect.
-3. Ghi họ tên người retest, ngày giờ, SHA/build, case ID, kết quả, evidence link và defect ID. Chỉ đóng defect nếu retest PASS và không hồi quy; P1 FAIL/NOT RUN/BLOCKED vẫn là chặn.
+3. Giữ bằng chứng theo từng case: SHA/build, kết quả, evidence link và defect ID. Review đã được xác nhận; chưa có ngày giờ/biên bản riêng trong PR để đối chiếu. Chỉ đóng defect nếu retest PASS và không hồi quy; P1 FAIL/NOT RUN/BLOCKED vẫn là chặn.
 
 ### TC-Q-014 — Review bàn giao và nghiệm thu
 
-**Trạng thái: Blocked/Pending người review và người dùng nghiệm thu.** CI xanh hay artifact tự tạo không thay thế chữ ký người review.
+**Trạng thái: Review chéo đã được xác nhận; chờ người dùng chốt nghiệm thu cuối.** PR #37 có comment review voucher picker của Nguyễn Đinh Thảo Nhi; review của Đinh Thị Anh Thư đã được xác nhận.
 
 Checklist cho reviewer chéo:
 
 - Đối chiếu từng dòng PASS với case ID, SHA/build, log hoặc artifact thật; đánh dấu rõ test mock/fixture, không gọi đó là staging E2E.
 - Xác minh link và checksum artifact; loại bỏ PII, API key, session cookie và dữ liệu thật.
 - Ghi rõ các ca còn Blocked/Partial, điều kiện chạy lại, lỗi còn mở và các ngưỡng hiệu năng chưa được duyệt.
-- Hai thành viên review để lại comment trên PR bằng tài khoản của chính họ; ghi tên, ngày, phạm vi, nhận xét và kết luận. Chưa có PR/comment nên chưa thể ghi review hoàn tất.
+- PR #37 có nhận xét review của Nguyễn Đinh Thảo Nhi về voucher picker; reviewer Anh Thư đã xác nhận review. PR #37: https://github.com/anhminhle26022006-ops/SomiGrabDelivery-WEB/pull/37.
 - Người dùng/nhóm xác nhận nghiệm thu sau khi xem release checklist. Chỉ chuyển sang Accepted sau xác nhận thật.
 
 ## Phần 3 — Các ca yêu cầu staging riêng

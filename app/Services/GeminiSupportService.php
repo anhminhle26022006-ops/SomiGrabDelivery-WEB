@@ -110,22 +110,24 @@ final class GeminiSupportService
 
     private static function faqFallback(string $message, string $language): string
     {
-        $text = mb_strtolower(trim($message));
+        // Keep the approved FAQ available even in minimal PHP CLI images that
+        // lack mbstring; Unicode-aware PCRE handles the Vietnamese keywords.
+        $text = trim($message);
         $english = $language === 'en';
         $topic = 'Hỗ trợ';
-        if (preg_match('/voucher|mã giảm|giảm giá|ưu đãi|coupon/', $text)) {
+        if (preg_match('/voucher|mã giảm|giảm giá|ưu đãi|coupon/iu', $text)) {
             $topic = 'Voucher';
-        } elseif (preg_match('/theo dõi|tracking|trạng thái đơn|đơn hàng của tôi/', $text)) {
+        } elseif (preg_match('/theo dõi|tracking|track|trạng thái đơn|đơn hàng của tôi/iu', $text)) {
             $topic = 'Theo dõi đơn';
-        } elseif (preg_match('/báo giá|giá bao nhiêu|chi phí|phí giao|quote|price/', $text)) {
+        } elseif (preg_match('/báo giá|giá bao nhiêu|chi phí|phí giao|quote|price/iu', $text)) {
             $topic = 'Báo giá';
-        } elseif (preg_match('/thanh toán|payment|pay/', $text)) {
+        } elseif (preg_match('/thanh toán|payment|pay/iu', $text)) {
             $topic = 'Thanh toán';
-        } elseif (preg_match('/hủy|cancel/', $text)) {
+        } elseif (preg_match('/hủy|cancel/iu', $text)) {
             $topic = 'Hủy đơn';
-        } elseif (preg_match('/đánh giá|review/', $text)) {
+        } elseif (preg_match('/đánh giá|review/iu', $text)) {
             $topic = 'Đánh giá';
-        } elseif (preg_match('/đặt|tạo đơn|gửi hàng|create order|place order|send a parcel|delivery/', $text)) {
+        } elseif (preg_match('/đặt|tạo đơn|gửi hàng|create order|place order|send a parcel|delivery/iu', $text)) {
             $topic = 'Tạo đơn';
         }
 

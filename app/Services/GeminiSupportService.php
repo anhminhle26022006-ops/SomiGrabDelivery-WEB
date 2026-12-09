@@ -123,6 +123,10 @@ final class GeminiSupportService
                 return strlen($chunk);
             },
         ]);
+        $caBundle = trim((string) (getenv('GEMINI_CA_BUNDLE') ?: ''));
+        if ($caBundle !== '') {
+            curl_setopt($handle, CURLOPT_CAINFO, $caBundle);
+        }
         $success = curl_exec($handle);
         $status = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
         curl_close($handle);

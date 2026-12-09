@@ -14,7 +14,7 @@ Bằng chứng tự động hiện có:
 - `php tests/chatbot.php`: PASS 40/40; có test các lỗi timeout, 429, JSON sai, câu trả lời rỗng/quá dài và không lộ canary.
 - CI ở SHA `088f3c113efb7548401dd6bcdad7f7f6ddb9e637`: syntax/unit PASS, integration/browser PASS, Sonar Quality Gate PASS; TC-Q-008 PASS; case-ID 101/101 PASS; bộ chỉ mục 150 ca ghi nhận 133 Pass, 16 Blocked, 1 Partial. Cùng bộ mã trên `dev` tại SHA `627ed72` cũng PASS cả ba job.
 - Trên nhánh `ANH-THU`, chạy lại `php -n tests/qa_no_curl.php` PASS và `php tests/chatbot.php` PASS 40/40.
-- CI push `main` tại SHA `627ed72` có syntax/unit và case-ID 101/101 PASS, nhưng export Clover gặp file coverage JSON rỗng/ghi dở. Đã chuyển writer sang file tạm + rename atomic trên `ANH-THU`; CI retest cho bản sửa đang chờ.
+- CI trên `ANH-THU` SHA `8961fbb`: syntax/unit PASS, integration/browser PASS, Sonar Quality Gate PASS; Clover export PASS sau sửa atomic. TC-Q-008 PASS, case-ID 101/101 PASS; chỉ mục 150 ca: 133 Pass, 16 Blocked, 1 Partial. Retest tự động tại `ANH-THU` PASS; bản sửa coverage đã được đồng bộ về `MINH-ANH`, `dev` và `main` (HEAD `a1ca446`).
 
 Hồ sơ kỹ thuật cần hoàn tất để đóng TC-Q-013:
 

@@ -1,7 +1,7 @@
 name: SOMI quality
 on:
   push:
-    branches: [dev, MINH-ANH, 'codex/**']
+    branches: [dev, MINH-ANH, ANH-THU, 'codex/**']
   pull_request:
     branches: [dev, MINH-ANH]
   workflow_dispatch:

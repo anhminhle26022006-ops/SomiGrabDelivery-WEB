@@ -3024,7 +3024,7 @@
       {
         "step": 2,
         "action": "POST, đo thời gian và đọc body.",
-        "expected": "503 GEMINI_NOT_CONFIGURED; không trả fallback bịa hoặc lộ key."
+        "expected": "200 kèm câu trả lời FAQ đã duyệt, nêu rõ Gemini tạm thời chưa kết nối; không lộ key."
       },
       {
         "step": 3,
@@ -3052,7 +3052,7 @@
       {
         "step": 2,
         "action": "POST, đo thời gian và đọc body.",
-        "expected": "503 GEMINI_CLIENT_UNAVAILABLE; không trả fallback bịa hoặc lộ key."
+        "expected": "200 kèm câu trả lời FAQ đã duyệt khi thiếu cURL; không lộ key."
       },
       {
         "step": 3,
@@ -3080,7 +3080,7 @@
       {
         "step": 2,
         "action": "POST, đo thời gian và đọc body.",
-        "expected": "503 GEMINI_UNAVAILABLE; không trả fallback bịa hoặc lộ key."
+        "expected": "200 kèm câu trả lời FAQ đã duyệt khi Gemini timeout/lỗi; không lộ key."
       },
       {
         "step": 3,
@@ -3108,7 +3108,7 @@
       {
         "step": 2,
         "action": "POST, đo thời gian và đọc body.",
-        "expected": "503 GEMINI_UNAVAILABLE; không trả fallback bịa hoặc lộ key."
+        "expected": "200 kèm câu trả lời FAQ đã duyệt khi Gemini timeout/lỗi; không lộ key."
       },
       {
         "step": 3,
@@ -3136,7 +3136,7 @@
       {
         "step": 2,
         "action": "POST, đo thời gian và đọc body.",
-        "expected": "503 GEMINI_UNAVAILABLE; không trả fallback bịa hoặc lộ key."
+        "expected": "200 kèm câu trả lời FAQ đã duyệt khi Gemini timeout/lỗi; không lộ key."
       },
       {
         "step": 3,
@@ -3164,7 +3164,7 @@
       {
         "step": 2,
         "action": "POST, đo thời gian và đọc body.",
-        "expected": "503 GEMINI_EMPTY_RESPONSE; không trả fallback bịa hoặc lộ key."
+        "expected": "200 kèm câu trả lời FAQ đã duyệt khi Gemini không trả nội dung; không lộ key."
       },
       {
         "step": 3,

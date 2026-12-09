@@ -4,7 +4,15 @@ declare(strict_types=1);
 require_once __DIR__ . '/../_delivery.php';
 require_once __DIR__ . '/../../../app/Services/VoucherService.php';
 
-delivery_run(['POST'], 'order.create', false, static function (PDO $db, int $customerId): array {
+delivery_run(['GET', 'POST'], 'order.create', false, static function (PDO $db, int $customerId): array {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+        DeliveryInput::only($_GET, ['quote_id']);
+        $quoteId = DeliveryInput::text($_GET['quote_id'] ?? null, 'quote_id', 32);
+        return [200, [
+            'items' => VoucherService::availableForQuote($db, $customerId, $quoteId),
+        ]];
+    }
+
     $input = delivery_body();
     DeliveryInput::only($input, ['code', 'subtotal_minor', 'currency_code']);
 

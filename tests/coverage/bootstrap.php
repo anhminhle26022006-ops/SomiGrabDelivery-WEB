@@ -42,5 +42,11 @@ register_shutdown_function(static function () use ($coverageDirectory, $reposito
     }
     $record = json_encode($files, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     $name = sprintf('%d-%s.json', getmypid(), bin2hex(random_bytes(6)));
-    file_put_contents($coverageDirectory . DIRECTORY_SEPARATOR . $name, $record, LOCK_EX);
+    $target = $coverageDirectory . DIRECTORY_SEPARATOR . $name;
+    $temporary = $target . '.tmp-' . bin2hex(random_bytes(4));
+    $written = file_put_contents($temporary, $record, LOCK_EX);
+    if ($written !== strlen($record) || !rename($temporary, $target)) {
+        @unlink($temporary);
+        error_log('[SOMI Coverage] Could not persist an atomic coverage record.');
+    }
 });

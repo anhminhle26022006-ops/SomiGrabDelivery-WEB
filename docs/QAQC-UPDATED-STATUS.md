@@ -4,22 +4,26 @@ This update supersedes the older snapshots below for current code, branch, CI, S
 
 ## Current verified state
 
-- Follow-up code is pushed on `MINH-ANH` as `8892a02`; `dev` and `main` were fast-forwarded to `cd5e573`.
+- Follow-up code is pushed on `MINH-ANH` as `e26bd74`; `dev` and `main` were fast-forwarded to `cd5e573` before this QA follow-up.
+- GitHub Actions run [#24](https://github.com/anhminhle26022006-ops/SomiGrabDelivery-WEB/actions/runs/48290008378) completed successfully on `e26bd7413fb57a3439a2d1094bce0ed40f443af2`: syntax/unit and integration/browser jobs passed. Sonar analysis was **skipped** because `SONAR_ENABLED=true` and the `SONAR_TOKEN` secret are not configured for Actions; this run does not prove a Sonar Quality Gate pass.
+- Run #24 executed 150 canonical cases: 133 Pass, 16 Blocked, 1 Partial. The 16 blockers are the 11 live Gemini probes (provider HTTP 503/429), TC-I-019 (three-role staging flow), and TC-Q-010–Q-012 plus TC-Q-014 (isolated performance/cold-start/deployment/review prerequisites). TC-Q-013 remains Partial pending independent retest and severity/exit-criteria review. The register does not mark any of these as passed.
+- CI Clover coverage was 67.53% (1,945/2,880 executable lines across 66 files). This is the collected overall fixture coverage, not Sonar's separate New Code metric; the latest source scan and Quality Gate remain unverified until Sonar analysis runs with configured credentials and the gate conditions pass.
+- Run #24 also passed 11 database checks, 101 isolated API/SQL assertions, 4 browser regression checks, 3 Selenium assistant checks, and the 10-request JMeter loopback fixture (0 failures). These results cover local isolated fixtures, not live staging or production behavior.
 - Existing code commit `b165b0f` fixes the two Sonar bugs in the supplied screenshot: the Voucher browser test now awaits submission through a bounded waiter, and the HTML fixture has a title.
 - Local checks before this follow-up: lint 2/2, pure suite 7/7, browser suite 4/4 after installing its locked Playwright dependency. Earlier GitHub Actions run 20 on `b165b0f` passed both jobs across database/HTTP, case execution, browser, Selenium, JMeter and UI matrix.
 - Newman collection: 3/3 requests and 6/6 assertions against local fixtures.
 - Anonymous SonarCloud `sinceLeakPeriod` query confirmed exactly 12 New Code issues on the analyzed `main@d3f7da6`: 10 workflow security findings and the same 2 fixture bugs. This follow-up fixes the workflow findings, scopes tests and SQL correctly, and adds Clover export to CI; a new Sonar analysis is still required to verify the gate.
 - Gemini API key and HTTPS connectivity were confirmed by a read-only Models API response (HTTP 200). Latest full live run attempted 11 synthetic prompts and received 11 provider errors (HTTP 503/429); none passed. Evidence is `docs/execution-2026-12-09/evidence/gemini-live/results.json`. The full 150-case index has not yet been regenerated with this live evidence.
-- Last complete 150-case register: 133 Pass, 16 Blocked, 1 Partial. These counts are historical until the register is regenerated; blocked/partial cases are not counted as passes.
+- CI regenerated the 150-case register in run #24. Its counts match the latest totals above. The CI artifact did not contain the live Gemini report, so those 11 rows remain Blocked without CI evidence; a separate live run recorded HTTP 503/429 outcomes. Blocked/Partial cases are not counted as passes.
 
 ## Changes in this follow-up
 
 - Pin GitHub Actions to full commit SHAs, require HTTPS on download redirects, disable npm lifecycle scripts, use local Playwright binary, require wheel-only Selenium installation, and replace literal fixture DB passwords with per-run values.
 - Add `sonar-project.properties` with explicit source/test scope, PHP Clover import, and no PL/SQL parsing for PostgreSQL `.sql` files.
-- Enable isolated Xdebug collection in CI and export a Clover report; a local exporter smoke check produced valid XML. The GitHub workflow will verify collection on its next run.
+- Enable isolated Xdebug collection in CI and export a Clover report; a local exporter smoke check produced valid XML, and run #24 verified collection and import-file generation.
 - Add an optional SonarCloud CI job gated by repository variable `SONAR_ENABLED=true` and secret `SONAR_TOKEN`; it waits for the Quality Gate.
 - Add `GEMINI_CA_BUNDLE` support and a live semantic runner that records provider failures as Blocked instead of substituting mocks.
-- Initial GitHub Actions run 23 had no jobs because YAML rejected the unquoted pip `--only-binary=:all:` flag. That line is now quoted and `actionlint` passes; the next push will rerun CI.
+- Initial GitHub Actions run 23 had no jobs because YAML rejected the unquoted pip `--only-binary=:all:` flag. That line is now quoted, `actionlint` passes, and run #24 passed.
 
 ## Remaining acceptance requirements
 

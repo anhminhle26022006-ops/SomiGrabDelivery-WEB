@@ -1,6 +1,6 @@
 # Phần 2–3 — Retest, review và staging (2026-12-10)
 
-Các thay đổi đã được cập nhật theo thứ tự `MINH-ANH` → `dev` → `main`; nhánh retest `ANH-THU` được tạo từ main tại SHA `627ed72e9a717401aecbb4d5500a3b831f7afbd8`. Mọi kết quả bên dưới gắn với SHA/build và artifact tương ứng.
+Các thay đổi đã được cập nhật theo thứ tự `MINH-ANH` → `dev` → `main`; nhánh retest `ANH-THU` được tạo từ main. Mọi kết quả bên dưới gắn với SHA/build và artifact tương ứng.
 
 ## Phần 2 — TC-Q-013 và TC-Q-014
 

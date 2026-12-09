@@ -167,6 +167,9 @@ jobs:
           python scripts/verify-quality.py --suite pure --php php --output artifacts/pure
           php -n tests/qa_no_curl.php > artifacts/pure/qa-no-curl.json
           python tests/qa_result_index.py
+      - name: Pure unit checks under coverage
+        if: ${{ !cancelled() }}
+        run: python scripts/verify-quality.py --suite pure --php php --output artifacts/pure-coverage
       - name: Export Clover coverage report
         if: ${{ !cancelled() }}
         run: python tests/coverage/export_clover.py "$SOMI_COVERAGE_DIR" artifacts/coverage/clover.xml
@@ -185,6 +188,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: isolated-integration-browser

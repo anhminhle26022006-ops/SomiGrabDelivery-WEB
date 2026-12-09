@@ -105,27 +105,28 @@ final class GeminiSupportService
             throw new DeliveryApiError(503, 'GEMINI_EMPTY_RESPONSE', 'Chatbot chưa tạo được câu trả lời. Vui lòng thử lại.');
         }
 
-        return mb_substr($answer, 0, 4000);
+        return function_exists('mb_substr') ? mb_substr($answer, 0, 4000) : substr($answer, 0, 4000);
     }
 
     private static function faqFallback(string $message, string $language): string
     {
-        $text = mb_strtolower(trim($message));
+        // php -n disables mbstring, so the fallback must not depend on it.
+        $text = trim($message);
         $english = $language === 'en';
         $topic = 'Hỗ trợ';
-        if (preg_match('/voucher|mã giảm|giảm giá|ưu đãi|coupon/', $text)) {
+        if (preg_match('/voucher|mã giảm|giảm giá|ưu đãi|coupon/iu', $text)) {
             $topic = 'Voucher';
-        } elseif (preg_match('/theo dõi|tracking|trạng thái đơn|đơn hàng của tôi/', $text)) {
+        } elseif (preg_match('/theo dõi|tracking|trạng thái đơn|đơn hàng của tôi/iu', $text)) {
             $topic = 'Theo dõi đơn';
-        } elseif (preg_match('/báo giá|giá bao nhiêu|chi phí|phí giao|quote|price/', $text)) {
+        } elseif (preg_match('/báo giá|giá bao nhiêu|chi phí|phí giao|quote|price/iu', $text)) {
             $topic = 'Báo giá';
-        } elseif (preg_match('/thanh toán|payment|pay/', $text)) {
+        } elseif (preg_match('/thanh toán|payment|pay/iu', $text)) {
             $topic = 'Thanh toán';
-        } elseif (preg_match('/hủy|cancel/', $text)) {
+        } elseif (preg_match('/hủy|cancel/iu', $text)) {
             $topic = 'Hủy đơn';
-        } elseif (preg_match('/đánh giá|review/', $text)) {
+        } elseif (preg_match('/đánh giá|review/iu', $text)) {
             $topic = 'Đánh giá';
-        } elseif (preg_match('/đặt|tạo đơn|gửi hàng|create order|place order|send a parcel|delivery/', $text)) {
+        } elseif (preg_match('/đặt|tạo đơn|gửi hàng|create order|place order|send a parcel|delivery/iu', $text)) {
             $topic = 'Tạo đơn';
         }
 

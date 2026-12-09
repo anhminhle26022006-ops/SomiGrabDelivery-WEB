@@ -50,6 +50,18 @@ foreach ($checks as $case) {
     $providerRequests++;
     try {
         $answer = $service->reply($case['prompt'], $case['language']);
+        $fallbackPrefix = $case['language'] === 'en'
+            ? 'Gemini is temporarily unavailable.'
+            : 'Gemini đang tạm thời chưa kết nối.';
+        if (str_starts_with($answer, $fallbackPrefix)) {
+            $results[] = [
+                'case_id'=>$case['id'],
+                'status'=>'BLOCKED',
+                'prompt'=>$case['prompt'],
+                'reason'=>'GEMINI_PROVIDER_UNAVAILABLE_OR_FAQ_FALLBACK',
+            ];
+            continue;
+        }
         $normalized = mb_strtolower($answer);
         $matched = 0;
         foreach ($case['groups'] as $group) {

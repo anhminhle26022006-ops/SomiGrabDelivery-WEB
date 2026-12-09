@@ -1,3 +1,26 @@
+# QA/QC status update — 09/12/2026
+
+This update supersedes the 08/12 snapshot below for branch, CI, Sonar, and Postman status. The earlier work-assignment table remains historical context and is not a current acceptance claim.
+
+## Current verified state
+
+- Working branch and remote: `MINH-ANH` at `b165b0f2309f3dfba43075a70ab1f795855c3ef4`; local and `origin/MINH-ANH` match, working tree clean after the commit.
+- `dev` remains at `d3f7da6`; `main` remains at `3ca2485`. The QA fixes were committed only to `MINH-ANH` as requested.
+- Commit `b165b0f` fixes the two findings shown in the supplied Sonar screenshot: the voucher browser test now awaits submission through a bounded waiter, and the workspace fixture has a document title.
+- Local browser suite: 4/4 jobs passed (runtime, Voucher, Rating, Chatbot). PHP and JavaScript syntax checks for the edited files passed.
+- GitHub Actions run 20 on `b165b0f`: both `syntax-and-unit` and `integration-and-browser` passed, including database/HTTP, case execution, browser, Selenium, JMeter, and UI matrix steps.
+- Postman collection via Newman: 3/3 requests and 6/6 assertions passed against local fixtures.
+- SonarScanner uploaded analysis for `d3f7da6`. The matching SonarCloud check failed its Quality Gate: new-code coverage 0% (required 80%), Security Rating C (required A), and Reliability Rating E (required A). The screenshot’s two Reliability findings are fixed on `MINH-ANH`; there is no Sonar analysis/check yet for `b165b0f`, so the ratings are not reported as cleared.
+- The 150-case register remains 133 Pass, 16 Blocked, 1 Partial. The blocked/partial cases are not counted as passing.
+
+## Remaining completion requirements
+
+- Sonar needs a new analysis with an authorized token and a Clover coverage report; the previous analysis log also warned that `sonar.tests` was unset and PostgreSQL SQL files were being parsed by the PL/SQL analyzer. Do not send the token in chat.
+- The supplied Sonar screenshot is filtered to `Type: Bug`, so it does not show the file/line for the Security Rating C finding. The authenticated Chrome UI could not be read by the available browser-control tool.
+- Live Gemini semantic cases remain unrun: the local PHP cURL request failed certificate verification (error 60), and the Windows HTTP attempt timed out. No successful provider response was received.
+- Full staging E2E and representative performance testing still require an isolated staging URL/accounts and an approved load profile. The historic handover identifies the known Render environment as shared/real-data.
+- Independent teammate review and final user acceptance remain unrecorded.
+
 # QA/QC task status — updated 08/12/2026
 
 ## Scope and branch

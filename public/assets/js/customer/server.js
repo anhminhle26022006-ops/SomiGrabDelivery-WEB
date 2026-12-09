@@ -270,6 +270,7 @@
     const addresses=addressData.items,categories=categoryData.items.filter(c=>c.restriction_type==='ALLOWED');
     if(!categories.length){$('[data-create-blocked]').hidden=false;$('[data-create-blocked]').innerHTML=empty(t('Chưa có loại hàng được phép','No parcel categories available'),t('Vui lòng liên hệ hỗ trợ để được mở danh mục hàng.','Please contact support to enable parcel categories.'));$('[data-create-form-wrap]').hidden=true;return;}
     let step=1,quote=null,key=null,revision=0,busy=false,restoring=false;
+    let voucherBasis=null,voucherBasisRevision=-1,voucherRequest=0,voucherTimer=0,voucherSelection='';
     let routePicker;
     const draftKey='somi-create-draft:'+String(profile.user_id||profile.email||'current');
     let completed=false;
@@ -288,8 +289,8 @@
     const error=document.createElement('div');error.dataset.createError='';error.setAttribute('role','alert');form.append(error);
     const field=name=>form.elements.namedItem(name);
     function quoteView(){sidebar.innerHTML=quote?`<h2>${h(t('Báo giá của bạn','Your quote'))}</h2>${fees({pricing_snapshot:quote.snapshot,currency_code:quote.snapshot.currency_code,total_charge_minor:quote.snapshot.components.total_charge_minor})}<p class="c-quote-note">${h(quote.snapshot.context.distance_km)} km · ${h(quote.snapshot.parcel.weight_kg)} kg</p><p class="c-quote-note">${h(t('Hiệu lực đến','Valid until'))}: ${h(date(quote.expires_at))}</p>`:`<h2>${h(t('Phí giao hàng','Delivery quote'))}</h2><p class="c-quote-note">${h(t('Hoàn tất thông tin để nhận báo giá trước khi xác nhận.','Complete the details to receive a quote before confirming.'))}</p>`;}
-    function invalidate(){if(restoring)return;revision++;quote=null;key=null;quoteView();if(step===4)show(3);saveDraft();}
-    function show(n){step=n;$('[data-create-map-panel]').hidden=n!==1;sidebar.hidden=n===1;$$('[data-step]',form).forEach(el=>el.hidden=Number(el.dataset.step)!==step);$$('[data-stepper] li').forEach((el,i)=>{el.classList.toggle('is-current',i+1===step);el.classList.toggle('is-done',i+1<step);});$('[data-prev]',form).hidden=step===1;$('[data-next]',form).textContent=step===4?t('Xác nhận tạo đơn','Confirm order'):step===3?t('Lấy báo giá','Get quote'):t('Tiếp tục','Continue');if(step===4)$('[data-next]',form).dataset.confirm='';else delete $('[data-next]',form).dataset.confirm;}
+    function invalidate(){if(restoring)return;revision++;quote=null;key=null;voucherBasis=null;voucherBasisRevision=-1;voucherRequest++;quoteView();if(step===4)show(3);if(step===3){clearTimeout(voucherTimer);voucherTimer=setTimeout(()=>refreshVoucherOptions(),350);}saveDraft();}
+    function show(n){step=n;$('[data-create-map-panel]').hidden=n!==1;sidebar.hidden=n===1;$$('[data-step]',form).forEach(el=>el.hidden=Number(el.dataset.step)!==step);$$('[data-stepper] li').forEach((el,i)=>{el.classList.toggle('is-current',i+1===step);el.classList.toggle('is-done',i+1<step);});$('[data-prev]',form).hidden=step===1;$('[data-next]',form).textContent=step===4?t('Xác nhận tạo đơn','Confirm order'):step===3?t('Lấy báo giá','Get quote'):t('Tiếp tục','Continue');if(step===4)$('[data-next]',form).dataset.confirm='';else delete $('[data-next]',form).dataset.confirm;if(step===3)refreshVoucherOptions();}
     routePicker=window.SomiCreateRoute.attach({root,form,addresses,profile,api,t,onChange:invalidate});
     mapHandles.push(routePicker);
     $('[data-types]').innerHTML=categories.map((c,i)=>`<label class="c-tile"><input type="radio" name="type" value="${h(c.category_id)}" ${i===0?'checked':''}><strong>${h(vi?c.name_vi:c.name_en)}</strong></label>`).join('');
@@ -302,14 +303,44 @@
     function syncSchedule(){const scheduled=later.checked;$('[data-later]',form).hidden=!scheduled;scheduleAt.required=scheduled;scheduleAt.min=localAppointmentInput(Date.now()+31*60000);scheduleAt.max=localAppointmentInput(Date.now()+7*86400000);if(scheduled&&!scheduleAt.value)scheduleAt.value=localAppointmentInput(Date.now()+3600000);}
     function readSchedule(){if(!later.checked)return {mode:'now',at:null};const value=scheduleAt.value;const when=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(value)?Date.parse(value+(value.length===16?':00':'')+'+07:00'):NaN;if(!Number.isFinite(when)||when<Date.now()+30*60000||when>Date.now()+7*86400000)throw new Error(t('Chọn giờ lấy hàng sau ít nhất 30 phút và trong 7 ngày tới (UTC+7).','Choose pickup 30 minutes to 7 days ahead, in Vietnam time (UTC+7).'));return {mode:'later',at:new Date(when).toISOString()};}
     $$('input[name=schedule]',form).forEach(input=>input.addEventListener('change',syncSchedule));syncSchedule();
-    form.addEventListener('input',invalidate);form.addEventListener('change',invalidate);$('[data-prev]',form).onclick=()=>{if(!busy)show(Math.max(1,step-1));};
+    form.addEventListener('input',event=>{if(event.target.matches('[name="voucher-choice"]'))return;invalidate();});
+    form.addEventListener('change',event=>{if(event.target.matches('[name="voucher-choice"]')){voucherSelection=event.target.value;quote=null;key=null;quoteView();saveDraft();return;}invalidate();});
+    $('[data-prev]',form).onclick=()=>{if(!busy)show(Math.max(1,step-1));};
     function point(side){const saved=$(`[data-side="${side}"] [data-saved]`).value,name=field(side+'-name').value.trim(),phone=field(side+'-phone').value.replace(/\s/g,'');if(!name||!/^\+?[0-9]{8,15}$/.test(phone))throw new Error(t('Kiểm tra tên và số điện thoại người gửi/người nhận.','Check sender/recipient names and phone numbers.'));const p={contact_name:name,contact_phone:phone};if(saved)p.saved_address_id=saved;else{const lat=field(side+'-latitude').value,lng=field(side+'-longitude').value,address=field(side+'-detail').value.trim();if(!address||!lat||!lng||!field(side+'-latitude').checkValidity()||!field(side+'-longitude').checkValidity()){$(`[data-side="${side}"] details`).open=true;throw new Error(t('Tìm và chọn một địa chỉ hoặc ghim hợp lệ cho điểm lấy/giao.','Search and select a valid pickup/delivery address or map pin.'));}p.address=routePicker.address(side);}return p;}
     function parcel(){const weight=field('pkg-weight').value,quantity=field('pkg-quantity').value;if(!/^\d+(?:\.\d{1,3})?$/.test(weight)||!/^\d+$/.test(quantity)||Number(quantity)<1||Number(quantity)>1000)throw new Error(t('Kiểm tra khối lượng và số kiện.','Check parcel weight and quantity.'));const [whole,fraction='']=weight.split('.'),grams=(BigInt(whole)*1000n+BigInt(fraction.padEnd(3,'0')))*BigInt(quantity);if(grams<=0n||grams>30000n)throw new Error(t('Tổng khối lượng phải lớn hơn 0 và không vượt 30 kg.','Combined weight must be greater than 0 and at most 30 kg.'));return {category_id:form.elements.type.value,weight_kg:`${grams/1000n}.${String(grams%1000n).padStart(3,'0')}`,description:(quantity==='1'?'':`[${quantity} ${t('kiện','parcels')}] `)+field('pkg-description').value};}
+    function quotePayload(voucherCode=null){const body={currency_code:currency,pickup:point('pickup'),delivery:point('delivery'),parcel:parcel(),customer_note:field('pkg-note').value,schedule:readSchedule()};if(voucherCode)body.voucher_code=voucherCode;return body;}
+    function selectedVoucher(){return form.querySelector('input[name="voucher-choice"]:checked')?.value||voucherSelection||'';}
+    function renderVoucherOptions(items,preferred=selectedVoucher()){
+      const holder=$('[data-voucher-options]',form),eligible=Array.isArray(items)?items:[],selected=eligible.some(item=>item.code===preferred)?preferred:'';
+      voucherSelection=selected;
+      const none=`<label class="c-voucher-option ${selected?'':'is-selected'}"><input type="radio" name="voucher-choice" value="" ${selected?'':'checked'}><span class="c-voucher-ticket" aria-hidden="true">%</span><span class="c-voucher-copy"><strong>${h(t('Không dùng voucher','No voucher'))}</strong><small>${h(t('Giữ nguyên giá báo','Keep the quoted price'))}</small></span><span class="c-voucher-check" aria-hidden="true">✓</span></label>`;
+      const cards=eligible.map(item=>`<label class="c-voucher-option ${selected===item.code?'is-selected':''}"><input type="radio" name="voucher-choice" value="${h(item.code)}" ${selected===item.code?'checked':''}><span class="c-voucher-ticket" aria-hidden="true">%</span><span class="c-voucher-copy"><strong>${h(item.title)}</strong><small>${h(item.code)} · ${h(t('Đơn tối thiểu','Minimum order'))} ${h(money(item.min_order_minor,item.currency_code))}</small><small>${h(t('Hết hạn','Expires'))} ${h(date(item.ends_at))}</small></span><span class="c-voucher-discount">−${h(money(item.discount_minor,item.currency_code))}</span><span class="c-voucher-check" aria-hidden="true">✓</span></label>`).join('');
+      holder.innerHTML=none+cards;
+    }
+    async function refreshVoucherOptions(){
+      if(step!==3||busy)return;
+      const request=++voucherRequest,version=revision,preferred=selectedVoucher(),status=$('[data-voucher-status]',form);
+      status.textContent=t('Đang kiểm tra ưu đãi theo báo giá…','Checking offers against your quote…');
+      try{
+        const basisData=await api('customer/quotes.php','POST',quotePayload());
+        if(request!==voucherRequest||version!==revision||step!==3)return;
+        voucherBasis=basisData.quote;voucherBasisRevision=version;
+        const data=await api('customer/vouchers.php?quote_id='+encodeURIComponent(voucherBasis.quote_id));
+        if(request!==voucherRequest||version!==revision||step!==3)return;
+        const items=Array.isArray(data.items)?data.items:[];
+        renderVoucherOptions(items,preferred);
+        status.textContent=items.length?t('Chọn một voucher áp dụng cho báo giá này.','Choose a voucher for this quote.'):t('Hiện chưa có voucher nào bạn đủ điều kiện sử dụng.','No eligible vouchers are available for this quote.');
+        saveDraft();
+      }catch(error){
+        if(request!==voucherRequest||version!==revision||step!==3)return;
+        voucherBasis=null;voucherBasisRevision=-1;renderVoucherOptions([],preferred);status.textContent=errorMessage(error);
+      }
+    }
     function setBusy(value){busy=value;document.querySelectorAll('[data-set-currency]').forEach(el=>el.disabled=value);for(const control of form.elements)control.disabled=value;if(!value)later.disabled=false;}
     form.onsubmit=async e=>{e.preventDefault();if(busy)return;error.innerHTML='';try{
       if(step===1){point('pickup');point('delivery');if(await routePicker.confirmPickup())show(2);return;}
       if(step===2){parcel();show(3);return;}
-      if(step===3){point('pickup');point('delivery');if(!await routePicker.confirmPickup())return;const body={currency_code:currency,pickup:point('pickup'),delivery:point('delivery'),parcel:parcel(),customer_note:field('pkg-note').value,schedule:readSchedule(),voucher_code:field('voucher-code')?.value.trim()||null};const version=revision;setBusy(true);try{const data=await api('customer/quotes.php','POST',body);if(version!==revision)return;quote=data.quote;key=crypto.randomUUID();$('[data-summary]').innerHTML=route({pickup_address:field('pickup-detail').value,delivery_address:field('delivery-detail').value,sender_name:body.pickup.contact_name,sender_phone:body.pickup.contact_phone,receiver_name:body.delivery.contact_name,receiver_phone:body.delivery.contact_phone})+`<p class="c-panel-sub">${h(body.parcel.description)} · ${h(body.parcel.weight_kg)} kg</p>`+scheduleLabel({schedule:quote.snapshot.schedule})+`<p class="c-hint">${h(t('Giá được chốt theo báo giá đã xác nhận.','The price is fixed by the confirmed quote.'))}</p>`;quoteView();show(4);}finally{setBusy(false);}return;}
+      if(step===3){point('pickup');point('delivery');if(!await routePicker.confirmPickup())return;const voucherCode=selectedVoucher(),body=quotePayload(voucherCode||null),version=revision;setBusy(true);try{if(!voucherCode&&voucherBasis&&voucherBasisRevision===version&&Date.parse(voucherBasis.expires_at)>Date.now())quote=voucherBasis;else{const data=await api('customer/quotes.php','POST',body);quote=data.quote;}if(version!==revision)return;key=crypto.randomUUID();$('[data-summary]').innerHTML=route({pickup_address:field('pickup-detail').value,delivery_address:field('delivery-detail').value,sender_name:body.pickup.contact_name,sender_phone:body.pickup.contact_phone,receiver_name:body.delivery.contact_name,receiver_phone:body.delivery.contact_phone})+`<p class="c-panel-sub">${h(body.parcel.description)} · ${h(body.parcel.weight_kg)} kg</p>`+scheduleLabel({schedule:quote.snapshot.schedule})+`<p class="c-hint">${h(t('Giá được chốt theo báo giá đã xác nhận.','The price is fixed by the confirmed quote.'))}</p>`;quoteView();show(4);}finally{setBusy(false);}return;}
       if(!quote||Date.parse(quote.expires_at)<=Date.now()){invalidate();throw new Error(t('Báo giá đã hết hạn. Vui lòng lấy báo giá mới.','Quote expired. Please request a new quote.'));}
       if(!field('agree').checked)throw new Error(t('Vui lòng xác nhận điều kiện kiện hàng.','Please confirm the parcel declaration.'));
       if(!await routePicker.confirmPickup())return;
@@ -329,6 +360,7 @@
         else if(control.type==='checkbox')control.checked=Boolean(saved.fields[control.name]);
         else control.value=saved.fields[control.name];
       }
+      voucherSelection=typeof saved.fields['voucher-choice']==='string'?saved.fields['voucher-choice']:'';
       let scheduleMatches=false;try{const requested=readSchedule(),quoted=saved.quote?.snapshot?.schedule;scheduleMatches=requested.mode===(quoted?.mode||'now')&&(requested.mode==='now'||Date.parse(requested.at)===Date.parse(quoted?.at));}catch{}
       quote=saved.currency===currency&&scheduleMatches&&Date.parse(saved.quote?.expires_at)>Date.now()?saved.quote:null;
       key=quote?saved.key:null;

@@ -19,7 +19,7 @@ final class GeminiSupportService
         'Thanh toán' => 'Trạng thái thanh toán chỉ được xác nhận khi SOMI nhận kết quả hợp lệ từ nhà cung cấp thanh toán.',
         'Theo dõi đơn' => 'Mở mục Đơn hàng, chọn đơn cần xem để theo dõi trạng thái và lộ trình.',
         'Hủy đơn' => 'Khả năng hủy phụ thuộc trạng thái đơn. Mở chi tiết đơn để xem lựa chọn hiện có.',
-        'Voucher' => 'Nhập mã voucher ở bước lấy báo giá. Voucher hợp lệ sẽ được áp dụng vào báo giá.',
+        'Voucher' => 'Ở bước xác nhận thời gian, chọn một voucher đang hiển thị trong danh sách ưu đãi đủ điều kiện. SOMI sẽ tính mức giảm vào báo giá và kiểm tra lại khi xác nhận đơn.',
         'Đánh giá' => 'Bạn có thể gửi đánh giá sau khi đơn được giao thành công.',
         'Hỗ trợ' => 'Nếu câu trả lời chưa giải quyết được vấn đề, mở mục Hỗ trợ để gửi yêu cầu đến nhân viên.',
     ];
@@ -28,11 +28,24 @@ final class GeminiSupportService
     {
         $key = getenv('GEMINI_API_KEY');
         if (!is_string($key) || trim($key) === '') {
-            throw new DeliveryApiError(503, 'GEMINI_NOT_CONFIGURED', 'Chatbot chưa được cấu hình.');
+            return self::faqFallback($message, $language);
         }
         if ($this->transport === null && !function_exists('curl_init')) {
-            throw new DeliveryApiError(503, 'GEMINI_CLIENT_UNAVAILABLE', 'Máy chủ chưa bật cURL.');
+            return self::faqFallback($message, $language);
         }
+
+        try {
+            return $this->replyWithGemini($message, $language, trim($key));
+        } catch (Throwable $error) {
+            // Keep customer support available if the provider is not configured
+            // correctly, rate limited, or temporarily unreachable.
+            error_log('[SOMI Gemini] Provider unavailable; serving approved FAQ fallback.');
+            return self::faqFallback($message, $language);
+        }
+    }
+
+    private function replyWithGemini(string $message, string $language, string $key): string
+    {
 
         $faq = [];
         foreach (self::FAQ as $question => $answer) {
@@ -50,13 +63,7 @@ final class GeminiSupportService
             'store' => false,
         ];
 
-        try {
-            $result = $this->send(trim($key), $payload);
-        } catch (Throwable $error) {
-            // Provider/transport details can contain customer input or credentials.
-            error_log('[SOMI Gemini] Transport failure.');
-            throw new DeliveryApiError(503, 'GEMINI_UNAVAILABLE', 'Chatbot hiện chưa trả lời được. Vui lòng thử lại.');
-        }
+        $result = $this->send($key, $payload);
         $response = $result['body'] ?? null;
         $status = (int) ($result['status'] ?? 0);
         if (!is_string($response) || $response === '' || strlen($response) > 262144) {
@@ -101,6 +108,45 @@ final class GeminiSupportService
         return mb_substr($answer, 0, 4000);
     }
 
+    private static function faqFallback(string $message, string $language): string
+    {
+        $text = mb_strtolower(trim($message));
+        $english = $language === 'en';
+        $topic = 'Hỗ trợ';
+        if (preg_match('/voucher|mã giảm|giảm giá|ưu đãi|coupon/', $text)) {
+            $topic = 'Voucher';
+        } elseif (preg_match('/theo dõi|tracking|trạng thái đơn|đơn hàng của tôi/', $text)) {
+            $topic = 'Theo dõi đơn';
+        } elseif (preg_match('/báo giá|giá bao nhiêu|chi phí|phí giao|quote|price/', $text)) {
+            $topic = 'Báo giá';
+        } elseif (preg_match('/thanh toán|payment|pay/', $text)) {
+            $topic = 'Thanh toán';
+        } elseif (preg_match('/hủy|cancel/', $text)) {
+            $topic = 'Hủy đơn';
+        } elseif (preg_match('/đánh giá|review/', $text)) {
+            $topic = 'Đánh giá';
+        } elseif (preg_match('/đặt|tạo đơn|gửi hàng|create order|place order|send a parcel|delivery/', $text)) {
+            $topic = 'Tạo đơn';
+        }
+
+        $answer = self::FAQ[$topic];
+        if ($english) {
+            $translations = [
+                'Tạo đơn' => 'Choose pickup and delivery locations, select the parcel type and schedule, review the quote, then confirm your order.',
+                'Báo giá' => 'The quote is calculated from the route, pricing policies, time, and weather at pickup.',
+                'Thanh toán' => 'Payment is confirmed only after SOMI receives a valid result from the payment provider.',
+                'Theo dõi đơn' => 'Open Orders and select an order to see its status and route.',
+                'Hủy đơn' => 'Cancellation depends on the order status. Open the order details to see available options.',
+                'Voucher' => 'At the schedule step, choose an eligible voucher shown in the offers list. SOMI applies the discount to your quote and checks eligibility again when you confirm.',
+                'Đánh giá' => 'You can submit a review after your order has been delivered successfully.',
+                'Hỗ trợ' => 'For help with a specific issue, open Support and send a request to our team.',
+            ];
+            $answer = $translations[$topic];
+            return 'Gemini is temporarily unavailable. Here is the verified SOMI FAQ: ' . $answer;
+        }
+        return 'Gemini đang tạm thời chưa kết nối. Mình trả lời theo FAQ của SOMI: ' . $answer;
+    }
+
     private function send(string $key, array $payload): array
     {
         $url = 'https://generativelanguage.googleapis.com/v1beta/interactions';
@@ -123,10 +169,25 @@ final class GeminiSupportService
                 return strlen($chunk);
             },
         ]);
+        self::configureCaBundle($handle);
         $success = curl_exec($handle);
         $status = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
+        if ($success === false) {
+            // cURL error numbers identify DNS/TLS/timeout failures without
+            // logging the request, API key, or provider response body.
+            error_log('[SOMI Gemini] cURL transport failed; errno=' . (int) curl_errno($handle) . '.');
+        }
         curl_close($handle);
         return ['status' => $status, 'body' => $success === false ? null : $body];
+    }
+
+    private static function configureCaBundle(CurlHandle $handle): bool
+    {
+        $caBundle = trim((string) (getenv('GEMINI_CA_BUNDLE') ?: ''));
+        if ($caBundle === '') {
+            return false;
+        }
+        return curl_setopt($handle, CURLOPT_CAINFO, $caBundle);
     }
 
 }

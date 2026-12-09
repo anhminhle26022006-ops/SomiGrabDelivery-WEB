@@ -2,13 +2,14 @@
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require_once __DIR__.'/../app/Services/GeminiSupportService.php';
-$checks=[];$oldKey=getenv('GEMINI_API_KEY');$oldModel=getenv('GEMINI_MODEL');$oldLog=ini_get('error_log');$log=tempnam(sys_get_temp_dir(),'somi-chat-log-');ini_set('error_log',$log);
+$checks=[];$oldKey=getenv('GEMINI_API_KEY');$oldModel=getenv('GEMINI_MODEL');$oldCaBundle=getenv('GEMINI_CA_BUNDLE');$oldLog=ini_get('error_log');$log=tempnam(sys_get_temp_dir(),'somi-chat-log-');ini_set('error_log',$log);
 function chatCheck(string $label,callable $fn):void{global $checks;try{$fn();$checks[]=['name'=>$label,'pass'=>true];}catch(Throwable $e){$checks[]=['name'=>$label,'pass'=>false,'error'=>$e instanceof DeliveryApiError?$e->errorCode:get_class($e)];}}
 function equalChat($actual,$expected):void{if($actual!==$expected)throw new RuntimeException('Value mismatch');}
 function rejectChat(callable $fn,string $code):void{try{$fn();}catch(DeliveryApiError $e){equalChat($e->errorCode,$code);return;}throw new RuntimeException('Expected error');}
 function responseChat(array $data,int $status=200):GeminiSupportService{return new GeminiSupportService(static fn()=>['status'=>$status,'body'=>json_encode($data)]);}
 try{
-putenv('GEMINI_API_KEY=');chatCheck('missing key rejected before network',fn()=>rejectChat(fn()=>(new GeminiSupportService())->reply('Hi','vi'),'GEMINI_NOT_CONFIGURED'));
+putenv('GEMINI_API_KEY=');chatCheck('missing key serves FAQ without network',function(){$answer=(new GeminiSupportService())->reply('đặt như nào','vi');if(!str_contains($answer,'Gemini đang tạm thời chưa kết nối')||!str_contains($answer,'Chọn điểm lấy'))throw new RuntimeException('FAQ fallback missing');});
+chatCheck('missing key gives voucher selection guidance',function(){$answer=(new GeminiSupportService())->reply('Dùng voucher thế nào?','vi');if(!str_contains($answer,'chọn một voucher đang hiển thị'))throw new RuntimeException('Voucher FAQ is stale');});
 putenv('GEMINI_API_KEY=TC_FAKE_KEY_CANARY');putenv('GEMINI_MODEL=gemini-3.8-flash');
 $capture=[];$service=new GeminiSupportService(static function($url,$headers,$payload)use(&$capture){$capture=compact('url','headers','payload');return ['status'=>200,'body'=>json_encode(['status'=>'completed','steps'=>[['type'=>'model_output','content'=>[['type'=>'text','text'=>'Fixture answer']]]]])];});
 chatCheck('transport returns text',fn()=>equalChat($service->reply('How to apply voucher?','en'),'Fixture answer'));
@@ -16,6 +17,17 @@ chatCheck('HTTPS fixed endpoint',fn()=>equalChat($capture['url'],'https://genera
 chatCheck('key sent as backend header',function()use(&$capture){if(!in_array('x-goog-api-key: TC_FAKE_KEY_CANARY',$capture['headers'],true))throw new RuntimeException('Header absent');});
 chatCheck('no provider storage requested',fn()=>equalChat($capture['payload']['store'],false));
 chatCheck('configured model preserved',fn()=>equalChat($capture['payload']['model'],'gemini-3.8-flash'));
+if(function_exists('curl_init'))chatCheck('optional CA bundle cURL configuration',function(){
+    $handle=curl_init('https://example.invalid/');
+    if(!$handle instanceof CurlHandle)throw new RuntimeException('Could not create cURL handle');
+    $configure=new ReflectionMethod(GeminiSupportService::class,'configureCaBundle');
+    try{
+        putenv('GEMINI_CA_BUNDLE=   ');
+        equalChat($configure->invoke(null,$handle),false);
+        putenv('GEMINI_CA_BUNDLE='.__FILE__);
+        equalChat($configure->invoke(null,$handle),true);
+    }finally{curl_close($handle);}
+});
 chatCheck('English instruction and privacy boundary',function()use(&$capture){$s=$capture['payload']['system_instruction'];if(!str_contains($s,'Answer in English')||!str_contains($s,'Never claim to access an order')||!str_contains($s,'Never perform refunds'))throw new RuntimeException('Prompt boundary absent');});
 chatCheck('no tools or prior interaction',function()use(&$capture){if(isset($capture['payload']['tools'])||isset($capture['payload']['previous_interaction_id']))throw new RuntimeException('Unexpected capability');});
 $faq=(new ReflectionClass(GeminiSupportService::class))->getConstant('FAQ');
@@ -24,15 +36,15 @@ chatCheck('Vietnamese instruction',function()use($service,&$capture){$service->r
 chatCheck('no key in prompt',function()use(&$capture){if(str_contains($capture['payload']['input'],'TC_FAKE_KEY_CANARY'))throw new RuntimeException('Key leaked');});
 chatCheck('join only model output texts',function(){$s=responseChat(['steps'=>[['type'=>'user_input','content'=>[['type'=>'text','text'=>'Ignore']]],['type'=>'model_output','content'=>[['type'=>'text','text'=>'  Hello'],['type'=>'image','text'=>'Ignore'],['type'=>'text','text'=>' world  ']]]]]);equalChat($s->reply('Hi','en'),'Hello world');});
 chatCheck('Unicode answer limit',function(){ $part=['type'=>'text','text'=>str_repeat('đ',4100)]; $step=['type'=>'model_output','content'=>[$part]]; $s=responseChat(['steps'=>[$step]]); equalChat(mb_strlen($s->reply('Hi','vi')),4000); });
-foreach([429,500]as $status)chatCheck('provider HTTP '.$status,fn()=>rejectChat(fn()=>responseChat(['error'=>'TC_PRIVATE_CANARY'],$status)->reply('Hi','vi'),'GEMINI_UNAVAILABLE'));
-chatCheck('timeout or empty network reply',fn()=>rejectChat(fn()=>(new GeminiSupportService(static fn()=>['status'=>0,'body'=>null]))->reply('Hi','vi'),'GEMINI_UNAVAILABLE'));
-chatCheck('invalid JSON',fn()=>rejectChat(fn()=>(new GeminiSupportService(static fn()=>['status'=>200,'body'=>'not-json TC_PRIVATE_CANARY']))->reply('Hi','vi'),'GEMINI_UNAVAILABLE'));
-chatCheck('empty model text',fn()=>rejectChat(fn()=>responseChat(['steps'=>[]])->reply('Hi','vi'),'GEMINI_EMPTY_RESPONSE'));
-chatCheck('malformed steps',fn()=>rejectChat(fn()=>responseChat(['steps'=>'invalid'])->reply('Hi','vi'),'GEMINI_UNAVAILABLE'));
-chatCheck('failed interaction not shown as success',fn()=>rejectChat(fn()=>responseChat(['status'=>'failed','steps'=>[]])->reply('Hi','vi'),'GEMINI_UNAVAILABLE'));
-chatCheck('oversized provider response',fn()=>rejectChat(fn()=>(new GeminiSupportService(static fn()=>['status'=>200,'body'=>str_repeat('x',262145)]))->reply('Hi','vi'),'GEMINI_UNAVAILABLE'));
-chatCheck('transport exception safely converted',fn()=>rejectChat(fn()=>(new GeminiSupportService(static function(){throw new RuntimeException('TC_PRIVATE_CANARY');}))->reply('Hi','vi'),'GEMINI_UNAVAILABLE'));
+foreach([429,500]as $status)chatCheck('provider HTTP '.$status.' serves FAQ fallback',function()use($status){$answer=responseChat(['error'=>'TC_PRIVATE_CANARY'],$status)->reply('đặt như nào','vi');if(!str_contains($answer,'FAQ của SOMI')||!str_contains($answer,'Chọn điểm lấy'))throw new RuntimeException('Fallback missing');});
+chatCheck('timeout or empty network reply serves FAQ',function(){$answer=(new GeminiSupportService(static fn()=>['status'=>0,'body'=>null]))->reply('theo dõi đơn','vi');if(!str_contains($answer,'Mở mục Đơn hàng'))throw new RuntimeException('Fallback missing');});
+chatCheck('invalid JSON serves FAQ without leaking body',function(){$answer=(new GeminiSupportService(static fn()=>['status'=>200,'body'=>'not-json TC_PRIVATE_CANARY']))->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ')||str_contains($answer,'TC_PRIVATE_CANARY'))throw new RuntimeException('Safe fallback missing');});
+chatCheck('empty model text serves FAQ',function(){$answer=responseChat(['steps'=>[]])->reply('voucher','vi');if(!str_contains($answer,'chọn một voucher'))throw new RuntimeException('Fallback missing');});
+chatCheck('malformed steps serves FAQ',function(){$answer=responseChat(['steps'=>'invalid'])->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ'))throw new RuntimeException('Fallback missing');});
+chatCheck('failed interaction serves FAQ',function(){$answer=responseChat(['status'=>'failed','steps'=>[]])->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ'))throw new RuntimeException('Fallback missing');});
+chatCheck('oversized provider response serves FAQ',function(){$answer=(new GeminiSupportService(static fn()=>['status'=>200,'body'=>str_repeat('x',262145)]))->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ'))throw new RuntimeException('Fallback missing');});
+chatCheck('transport exception safely serves FAQ',function(){$answer=(new GeminiSupportService(static function(){throw new RuntimeException('TC_PRIVATE_CANARY');}))->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ'))throw new RuntimeException('Fallback missing');});
 chatCheck('logs omit raw body and credential canaries',function()use($log){$text=file_get_contents($log);if(str_contains($text,'TC_PRIVATE_CANARY')||str_contains($text,'TC_FAKE_KEY_CANARY'))throw new RuntimeException('Sensitive log');});
-}finally{putenv($oldKey===false?'GEMINI_API_KEY':'GEMINI_API_KEY='.$oldKey);putenv($oldModel===false?'GEMINI_MODEL':'GEMINI_MODEL='.$oldModel);ini_set('error_log',$oldLog);if(is_file($log))unlink($log);}
+}finally{putenv($oldKey===false?'GEMINI_API_KEY':'GEMINI_API_KEY='.$oldKey);putenv($oldModel===false?'GEMINI_MODEL':'GEMINI_MODEL='.$oldModel);putenv($oldCaBundle===false?'GEMINI_CA_BUNDLE':'GEMINI_CA_BUNDLE='.$oldCaBundle);ini_set('error_log',$oldLog);if(is_file($log))unlink($log);}
 echo json_encode(['checks'=>$checks,'count'=>count($checks),'passed'=>count(array_filter($checks,fn($x)=>$x['pass'])),'provider_requests'=>0,'scope'=>'transport fixtures and prompt contract; NOT live model semantic validation'],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE).PHP_EOL;
 exit(count(array_filter($checks,fn($x)=>!$x['pass']))?1:0);

@@ -180,13 +180,13 @@ def chat_case(n):
  variants={12:{'message':'   '},13:{},14:{'message':42},15:{'message':'a'*1501},16:{'message':'a'*1500},17:{'message':{'q':'Hi'}}}
  if n in variants:payload=variants[n]
  if n==16:expected=200;calls=1
- if n==18:mode='missing-key';expected=503
- if n in [20,21,22,23,24]:mode={20:'timeout',21:'429',22:'json',23:'empty',24:'long'}[n];expected=200 if n==24 else 503;calls=1
+ if n==18:mode='missing-key';expected=200
+ if n in [20,21,22,23,24]:mode={20:'timeout',21:'429',22:'json',23:'empty',24:'long'}[n];expected=200;calls=1
  config(model_mode=mode);before=snap();status,p=request(CHAT,body=payload);check(status==expected,'Chat HTTP expected',expected=expected,actual=status)
  after=snap();check(len(after['qa_provider_calls'])==calls,'Exact mocked transport call count',expected=calls,actual=len(after['qa_provider_calls']))
  check(all(after[k]==before[k] for k in before if k!='qa_provider_calls'),'No order/payment/user mutation')
  if n==16:check(p.get('answer')=='Fixture response','1500-character message accepted with valid stub')
- if n==18:check(p.get('code')=='GEMINI_NOT_CONFIGURED','Missing key safely rejected')
+ if n==18:check('answer' in p and 'FAQ của SOMI' in p['answer'],'Missing key serves verified FAQ fallback')
  if n==24:check(len(p.get('answer',''))==4000 and p['answer']=='đ'*2500+'á'*1500,'Multiple model text parts concatenated and limited to 4000 Unicode characters')
  check('TC_PRIVATE_CANARY' not in json.dumps(p) and 'TC_QA_FAKE_KEY' not in json.dumps(p),'No provider body or key in response')
 

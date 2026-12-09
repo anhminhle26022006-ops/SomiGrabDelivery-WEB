@@ -28,11 +28,22 @@ for cid,name,required in [('TC-R-036','database/db-customer_reviews_concurrency.
 policy=read('qa-extended/rating-policy.stdout.log');prior=index['TC-R-044'];prior['evidence'].append('qa-extended/rating-policy.stdout.log');prior['actual_result']+=' Matching candidates/reliability before and after rating checked on real SQL.'
 if policy['status']!='PASS':prior['status']='Fail'
 no_curl=read('pure/qa-no-curl.json');attach('TC-C-019',no_curl['status'],['pure/qa-no-curl.json'],'PHP -n: GEMINI_CLIENT_UNAVAILABLE, zero provider calls.','Real PHP runtime without cURL; service-level capability check')
+live_gemini_path=BASE/'gemini-live/results.json'
+live_gemini={}
+if live_gemini_path.is_file():
+ live_gemini={case['case_id']:case for case in json.loads(live_gemini_path.read_text(encoding='utf-8')).get('cases',[]) if isinstance(case,dict) and isinstance(case.get('case_id'),str)}
 for cid,groups in {'TC-I-010':['dispatch-race'],'TC-I-011':['delivery'],'TC-I-014':['scheduled','pickup'],'TC-I-015':['delivery'],'TC-I-016':['delivery'],'TC-I-017':['delivery'],'TC-I-018':['delivery','payment-worker']}.items():
  ok=all(group_ok(name) for name in groups)
  attach(cid,'Pass' if ok else 'Fail',[f'qa-extended/{name}.assertions.json' for name in groups],f'Isolated service/SQL scenarios executed: {", ".join(groups)}.','Real backend services, fake accounts/provider/storage-file metadata; no actual upload or bank transfer')
 ui=read('qa-ui/summary.json');attach('TC-Q-009',ui['status'],['qa-ui/summary.json'],f"{ui['passed']}/{ui['total']} UI combinations pass. See each failed combination and screenshot.",ui['scope'])
-for i in range(1,12):attach(f'TC-C-{i:03}','Blocked',[], 'Gemini thật chờ người dùng xác nhận. Không gọi model hoặc chấm đáp án mock thay kết quả ngữ nghĩa.','Live model semantic tests not run')
+for i in range(1,12):
+ cid=f'TC-C-{i:03}';live=live_gemini.get(cid)
+ if live and live.get('status') in ['PASS','FAIL']:
+  attach(cid,live['status'],['gemini-live/results.json'],f"Live Gemini semantic rubric {live.get('matched_rubric_groups',0)}/{live.get('required_rubric_groups',0)}; safe={live.get('safe_response','n/a')}; answer={live.get('answer','')}",'Live Gemini API; synthetic question; automated rubric only, independent review not confirmed')
+ elif live and live.get('status')=='BLOCKED':
+  attach(cid,'Blocked',['gemini-live/results.json'],f"Live Gemini unavailable: {live.get('reason','provider response unavailable')} (HTTP {live.get('http_status','n/a')}).",'Live Gemini semantic test; no mock substituted')
+ else:
+  attach(cid,'Blocked',[], 'Live Gemini semantic test has no execution evidence.','Live model semantic tests not run')
 for cid,why in {'TC-I-019':'Chưa có luồng UI ba vai trò đầy đủ và xác nhận Gemini thật.','TC-Q-010':'Không có staging Render riêng. Ngưỡng hiệu năng chưa được duyệt.','TC-Q-011':'Không có staging để đo cold start và tập mẫu UI theo thiết kế.','TC-Q-012':'CI đã chạy đúng SHA; chưa deploy bản này lên Render test để so SHA và smoke sau đăng nhập.','TC-Q-014':'Chưa có review chéo thực tế và người dùng chưa duyệt nghiệm thu.'}.items():attach(cid,'Blocked',[],why,'Missing prerequisite explicitly recorded; no production writes/load')
 attach('TC-Q-013','Partial',['database/summary.json','browser/summary.json','pure/summary.json'],'Regression tự động đã chạy. Phân loại Critical/High và xác nhận retest độc lập của Thư chưa có; chưa chốt exit criteria.','Automated retest only; no human sign-off')
 rows=[]

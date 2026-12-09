@@ -1,25 +1,38 @@
 # QA/QC status update — 09/12/2026
 
-This update supersedes the 08/12 snapshot below for branch, CI, Sonar, and Postman status. The earlier work-assignment table remains historical context and is not a current acceptance claim.
+This update supersedes the older snapshots below for current code, branch, CI, Sonar and Gemini status. Historical assignment rows remain context and are not current acceptance claims.
 
 ## Current verified state
 
-- Working branch and remote: `MINH-ANH` at `b165b0f2309f3dfba43075a70ab1f795855c3ef4`; local and `origin/MINH-ANH` match, working tree clean after the commit.
-- `dev` remains at `d3f7da6`; `main` remains at `3ca2485`. The QA fixes were committed only to `MINH-ANH` as requested.
-- Commit `b165b0f` fixes the two findings shown in the supplied Sonar screenshot: the voucher browser test now awaits submission through a bounded waiter, and the workspace fixture has a document title.
-- Local browser suite: 4/4 jobs passed (runtime, Voucher, Rating, Chatbot). PHP and JavaScript syntax checks for the edited files passed.
-- GitHub Actions run 20 on `b165b0f`: both `syntax-and-unit` and `integration-and-browser` passed, including database/HTTP, case execution, browser, Selenium, JMeter, and UI matrix steps.
-- Postman collection via Newman: 3/3 requests and 6/6 assertions passed against local fixtures.
-- SonarScanner uploaded analysis for `d3f7da6`. The matching SonarCloud check failed its Quality Gate: new-code coverage 0% (required 80%), Security Rating C (required A), and Reliability Rating E (required A). The screenshot’s two Reliability findings are fixed on `MINH-ANH`; there is no Sonar analysis/check yet for `b165b0f`, so the ratings are not reported as cleared.
-- The 150-case register remains 133 Pass, 16 Blocked, 1 Partial. The blocked/partial cases are not counted as passing.
+- Follow-up code is pushed on `MINH-ANH` as `e26bd74`; `dev` and `main` were fast-forwarded to `cd5e573` before this QA follow-up.
+- GitHub Actions run [#24](https://github.com/anhminhle26022006-ops/SomiGrabDelivery-WEB/actions/runs/48290008378) completed successfully on `e26bd7413fb57a3439a2d1094bce0ed40f443af2`: syntax/unit and integration/browser jobs passed. Sonar analysis was **skipped** because `SONAR_ENABLED=true` and the `SONAR_TOKEN` secret are not configured for Actions; this run does not prove a Sonar Quality Gate pass.
+- The CA-bundle coverage follow-up is pushed as `b0069a5` and verified by GitHub Actions run [#26](https://github.com/anhminhle26022006-ops/SomiGrabDelivery-WEB/actions/runs/48293721243): syntax/unit and integration/browser jobs passed; Sonar analysis was again skipped.
+- Run #24 executed 150 canonical cases: 133 Pass, 16 Blocked, 1 Partial. The 16 blockers are the 11 live Gemini probes (provider HTTP 503/429), TC-I-019 (three-role staging flow), and TC-Q-010–Q-012 plus TC-Q-014 (isolated performance/cold-start/deployment/review prerequisites). TC-Q-013 remains Partial pending independent retest and severity/exit-criteria review. The register does not mark any of these as passed.
+- CI Clover coverage in run #26 was 67.63% (1,949/2,882 executable lines across 66 files). This is the collected overall fixture coverage, not Sonar's separate New Code metric; the latest source scan and Quality Gate remain unverified until Sonar analysis runs with configured credentials and the gate conditions pass.
+- Run #24 also passed 11 database checks, 101 isolated API/SQL assertions, 4 browser regression checks, 3 Selenium assistant checks, and the 10-request JMeter loopback fixture (0 failures). These results cover local isolated fixtures, not live staging or production behavior.
+- A follow-up test exercises both empty and configured `GEMINI_CA_BUNDLE` cURL options without contacting Google. The local chatbot suite passes 31/31, and run #26 passed its pure suite with zero provider requests.
+- Existing code commit `b165b0f` fixes the two Sonar bugs in the supplied screenshot: the Voucher browser test now awaits submission through a bounded waiter, and the HTML fixture has a title.
+- Local checks before this follow-up: lint 2/2, pure suite 7/7, browser suite 4/4 after installing its locked Playwright dependency. Earlier GitHub Actions run 20 on `b165b0f` passed both jobs across database/HTTP, case execution, browser, Selenium, JMeter and UI matrix.
+- Newman collection: 3/3 requests and 6/6 assertions against local fixtures.
+- Anonymous SonarCloud `sinceLeakPeriod` query confirmed exactly 12 New Code issues on the analyzed `main@d3f7da6`: 10 workflow security findings and the same 2 fixture bugs. This follow-up fixes the workflow findings, scopes tests and SQL correctly, and adds Clover export to CI; a new Sonar analysis is still required to verify the gate.
+- Gemini API key and HTTPS connectivity were confirmed by a read-only Models API response (HTTP 200). Latest full live run attempted 11 synthetic prompts and received 11 provider errors (HTTP 503/429); none passed. Evidence is `docs/execution-2026-12-09/evidence/gemini-live/results.json`. The full 150-case index has not yet been regenerated with this live evidence.
+- CI regenerated the 150-case register in run #24. Its counts match the latest totals above. The CI artifact did not contain the live Gemini report, so those 11 rows remain Blocked without CI evidence; a separate live run recorded HTTP 503/429 outcomes. Blocked/Partial cases are not counted as passes.
 
-## Remaining completion requirements
+## Changes in this follow-up
 
-- Sonar needs a new analysis with an authorized token and a Clover coverage report; the previous analysis log also warned that `sonar.tests` was unset and PostgreSQL SQL files were being parsed by the PL/SQL analyzer. Do not send the token in chat.
-- The supplied Sonar screenshot is filtered to `Type: Bug`, so it does not show the file/line for the Security Rating C finding. The authenticated Chrome UI could not be read by the available browser-control tool.
-- Live Gemini semantic cases remain unrun: the local PHP cURL request failed certificate verification (error 60), and the Windows HTTP attempt timed out. No successful provider response was received.
-- Full staging E2E and representative performance testing still require an isolated staging URL/accounts and an approved load profile. The historic handover identifies the known Render environment as shared/real-data.
-- Independent teammate review and final user acceptance remain unrecorded.
+- Pin GitHub Actions to full commit SHAs, require HTTPS on download redirects, disable npm lifecycle scripts, use local Playwright binary, require wheel-only Selenium installation, and replace literal fixture DB passwords with per-run values.
+- Add `sonar-project.properties` with explicit source/test scope, PHP Clover import, and no PL/SQL parsing for PostgreSQL `.sql` files.
+- Enable isolated Xdebug collection in CI and export a Clover report; a local exporter smoke check produced valid XML, and run #24 verified collection and import-file generation.
+- Add an optional SonarCloud CI job gated by repository variable `SONAR_ENABLED=true` and secret `SONAR_TOKEN`; it waits for the Quality Gate.
+- Add `GEMINI_CA_BUNDLE` support and a live semantic runner that records provider failures as Blocked instead of substituting mocks.
+- Cover the optional CA-bundle configuration path in the chatbot unit suite without making a provider request.
+- Initial GitHub Actions run 23 had no jobs because YAML rejected the unquoted pip `--only-binary=:all:` flag. That line is now quoted, `actionlint` passes, and run #24 passed.
+
+## Remaining acceptance requirements
+
+- SonarCloud still needs a fresh analysis. To enable the CI job, configure repository Actions variable `SONAR_ENABLED=true` and secret `SONAR_TOKEN`; never put the token in source or chat. The scan must confirm coverage >=80%, Security A and Reliability A.
+- All 11 live Gemini semantic probes are still blocked by Google's HTTP 503/429 responses. Retry after the provider/quota is available, then regenerate the case index from the resulting report.
+- TC-I-019 and Q10–Q12 require an isolated deployed staging environment, accounts and load profile; the known Render environment is shared/real-data. Q13 needs independent retest; Q14 needs a real reviewer and user acceptance.
 
 # QA/QC task status — updated 08/12/2026
 

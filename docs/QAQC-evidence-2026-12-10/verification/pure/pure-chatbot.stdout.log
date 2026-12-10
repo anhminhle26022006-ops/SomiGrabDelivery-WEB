@@ -1,0 +1,168 @@
+{
+    "checks": [
+        {
+            "name": "missing key serves FAQ without network",
+            "pass": true
+        },
+        {
+            "name": "missing key gives voucher selection guidance",
+            "pass": true
+        },
+        {
+            "name": "missing key FAQ topic vi: báo giá bao nhiêu",
+            "pass": true
+        },
+        {
+            "name": "missing key FAQ topic vi: thanh toán xong chưa",
+            "pass": true
+        },
+        {
+            "name": "missing key FAQ topic vi: muốn hủy đơn",
+            "pass": true
+        },
+        {
+            "name": "missing key FAQ topic vi: gửi đánh giá",
+            "pass": true
+        },
+        {
+            "name": "missing key FAQ topic vi: xin chào",
+            "pass": true
+        },
+        {
+            "name": "missing key FAQ topic en: What is the PRICE?",
+            "pass": true
+        },
+        {
+            "name": "missing key FAQ topic en: Can I CANCEL?",
+            "pass": true
+        },
+        {
+            "name": "transport returns text",
+            "pass": true
+        },
+        {
+            "name": "HTTPS fixed endpoint",
+            "pass": true
+        },
+        {
+            "name": "key sent as backend header",
+            "pass": true
+        },
+        {
+            "name": "no provider storage requested",
+            "pass": true
+        },
+        {
+            "name": "configured model preserved",
+            "pass": true
+        },
+        {
+            "name": "optional CA bundle cURL configuration",
+            "pass": true
+        },
+        {
+            "name": "English instruction and privacy boundary",
+            "pass": true
+        },
+        {
+            "name": "no tools or prior interaction",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Tạo đơn",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Báo giá",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Thanh toán",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Theo dõi đơn",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Hủy đơn",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Voucher",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Đánh giá",
+            "pass": true
+        },
+        {
+            "name": "FAQ included: Hỗ trợ",
+            "pass": true
+        },
+        {
+            "name": "Vietnamese instruction",
+            "pass": true
+        },
+        {
+            "name": "no key in prompt",
+            "pass": true
+        },
+        {
+            "name": "join only model output texts",
+            "pass": true
+        },
+        {
+            "name": "Unicode answer limit",
+            "pass": true
+        },
+        {
+            "name": "provider HTTP 429 serves FAQ fallback",
+            "pass": true
+        },
+        {
+            "name": "provider HTTP 500 serves FAQ fallback",
+            "pass": true
+        },
+        {
+            "name": "timeout or empty network reply serves FAQ",
+            "pass": true
+        },
+        {
+            "name": "invalid JSON serves FAQ without leaking body",
+            "pass": true
+        },
+        {
+            "name": "empty model text serves FAQ",
+            "pass": true
+        },
+        {
+            "name": "malformed steps serves FAQ",
+            "pass": true
+        },
+        {
+            "name": "failed interaction serves FAQ",
+            "pass": true
+        },
+        {
+            "name": "oversized provider response serves FAQ",
+            "pass": true
+        },
+        {
+            "name": "transport exception safely serves FAQ",
+            "pass": true
+        },
+        {
+            "name": "logs omit raw body and credential canaries",
+            "pass": true
+        },
+        {
+            "name": "cURL transport failure serves FAQ without leaking key",
+            "pass": true
+        }
+    ],
+    "count": 40,
+    "passed": 40,
+    "provider_requests": 0,
+    "scope": "transport fixtures and prompt contract; NOT live model semantic validation"
+}

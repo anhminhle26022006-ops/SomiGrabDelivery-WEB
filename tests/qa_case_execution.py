@@ -42,7 +42,7 @@ def seed_admin(data=None):
 def run(case_id,fn):
  global current
  definition=next(x for x in manifest if x['id']==case_id)
- current=dict(case_id=case_id,title=definition['title'],started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),status='RUNNING',assertions=[],http=[],planned_executor='Lê Minh Anh',reviewer='Đinh Thị Anh Thư',executed_by='Automated CI harness',review_status='CONFIRMED',scope='real HTTP/kernel/SQL; chatbot uses shared handler with injected transport, no live Gemini')
+ current=dict(case_id=case_id,title=definition['title'],started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),status='RUNNING',assertions=[],http=[],planned_executor='Lê Minh Anh',reviewer='Đinh Thị Anh Thư',executed_by='Automated CI harness',review_status='NOT_REVIEWED',scope='real HTTP/kernel/SQL; chatbot uses shared handler with injected transport, no live Gemini')
  try:
   cli('qa-reset');current['before']=snap();fn();current['after']=snap();current['status']='PASS'
  except Exception as error:

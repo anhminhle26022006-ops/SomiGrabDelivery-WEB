@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "scope": "Local checks plus the successful GitHub CI run; CI success is not staging acceptance",
+  "github_actions": {
+    "run_number": 57,
+    "run_id": 48522627484,
+    "branch": "dev",
+    "commit": "92316dfc116a1356c6016baa16aa8dc06123952d",
+    "url": "https://github.com/anhminhle26022006-ops/SomiGrabDelivery-WEB/actions/runs/48522627484",
+    "jobs": {
+      "syntax-and-unit": "success",
+      "integration-and-browser": "success",
+      "sonar-analysis": "success"
+    },
+    "coverage": ["PHP/JS syntax and unit", "PHPStan", "isolated PostgreSQL/HTTP", "150 canonical case execution", "extended service and concurrency", "Playwright browser regression", "Selenium assistant smoke", "JMeter loopback fixture", "48-case UI matrix", "Clover export", "Sonar Quality Gate"],
+    "case_level_baseline": "138/150 canonical Pass, 12 Blocked in the source register; successful workflow jobs do not turn blocked cases into Pass."
+  },
+  "local_passed": [
+    {"check": "PHP and JavaScript source lint", "result": "PASS", "details": "257 PHP files and 50 JavaScript files; zero syntax errors"},
+    {"check": "Pure CI suite", "result": "PASS", "details": "7/7 checks"},
+    {"check": "Playwright browser suite", "result": "PASS", "details": "4/4; mocked APIs, no live provider requests"},
+    {"check": "UI language, viewport and state matrix", "result": "PASS", "details": "48/48; Voucher, Rating and Chatbot x Vietnamese/English x 390/1440 px x empty/loading/error/success; mocked APIs"},
+    {"check": "TC-C-019 no-cURL fallback", "result": "PASS", "details": "No external provider calls"},
+    {"check": "Open-Meteo fixture", "result": "PASS", "details": "20 assertions; zero external requests"},
+    {"check": "Geoapify address fixture", "result": "PASS", "details": "17 assertions; zero external requests"},
+    {"check": "Pricing provider fixture", "result": "PASS", "details": "39 assertions; zero external requests"},
+    {"check": "Supabase storage fixture", "result": "PASS", "details": "14 assertions; zero external requests"}
+  ],
+  "blocked_or_not_run": [
+    {"check": "Configured database direct test from this PC", "result": "BLOCKED", "reason": "The configured database hostname did not resolve locally. CI #57 separately passed using an isolated PostgreSQL service."},
+    {"check": "Live Gemini semantic questions", "result": "NOT RUN", "reason": "No live Gemini calls were made in this run; external quota/availability remains separate."},
+    {"check": "Render/staging end-to-end acceptance", "result": "NOT RUN", "reason": "No isolated staging environment with synthetic data was available; CI fixtures do not certify Render."},
+    {"check": "All-workspace browser matrix", "result": "NOT RUN", "reason": "The 48-combination matrix covers Voucher, Rating and Chatbot; it does not exercise every UI in every workspace."},
+    {"check": "TC-FULL-001 through TC-FULL-080", "result": "NOT RUN", "reason": "These added broad regression cases are in the workbook and await execution. They were not included in run #57."}
+  ]
+}

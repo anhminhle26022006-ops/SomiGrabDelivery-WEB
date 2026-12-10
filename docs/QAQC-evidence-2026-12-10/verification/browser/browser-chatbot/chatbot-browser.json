@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "name": "Own-order shortcut sends explicit lookup request",
+      "pass": true
+    },
+    {
+      "name": "blank message does not request provider",
+      "pass": true
+    },
+    {
+      "name": "message payload is trimmed and sent once",
+      "pass": true
+    },
+    {
+      "name": "provider HTML rendered as text",
+      "pass": true
+    },
+    {
+      "name": "TC-C-025 user HTML rendered as text",
+      "pass": true
+    },
+    {
+      "name": "pending blocks duplicate and prompt submits",
+      "pass": true
+    },
+    {
+      "name": "TC-C-026 delayed failure removes loading and preserves user message",
+      "pass": true
+    },
+    {
+      "name": "TC-C-026 new request succeeds after delayed failure",
+      "pass": true
+    },
+    {
+      "name": "provider error shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "invalid JSON shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "empty answer shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "non-string answer shown as error and allows retry",
+      "pass": true
+    },
+    {
+      "name": "English static UI and placeholder",
+      "pass": true
+    },
+    {
+      "name": "English suggested prompt is translated",
+      "pass": true
+    },
+    {
+      "name": "English own-order shortcut translated",
+      "pass": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "count": 16,
+  "passed": 16,
+  "provider_requests": 0,
+  "application_table_writes": 0,
+  "scope": "actual PHP templates and JS, mocked API/model; not live semantic validation"
+}

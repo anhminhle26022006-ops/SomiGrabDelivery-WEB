@@ -1,0 +1,164 @@
+{
+  "checks": [
+    {
+      "name": "delivered order offers a review entry point",
+      "pass": true
+    },
+    {
+      "name": "direct review URL loads eligible order",
+      "pass": true
+    },
+    {
+      "name": "unrated shipper is shown as unrated instead of 0 out of 5",
+      "pass": true
+    },
+    {
+      "name": "no demo simulator or demo store on review",
+      "pass": true
+    },
+    {
+      "name": "TC-R-039 no star means disabled submit and no POST",
+      "pass": true
+    },
+    {
+      "name": "TC-R-040 only one star is a tab stop",
+      "pass": true
+    },
+    {
+      "name": "keyboard selects next star",
+      "pass": true
+    },
+    {
+      "name": "TC-R-040 ArrowLeft selects previous star",
+      "pass": true
+    },
+    {
+      "name": "TC-R-040 Home selects first star",
+      "pass": true
+    },
+    {
+      "name": "End selects fifth star",
+      "pass": true
+    },
+    {
+      "name": "TC-R-040 keyboard submits exactly once",
+      "pass": true
+    },
+    {
+      "name": "review sends rating, tags and comment to API",
+      "pass": true
+    },
+    {
+      "name": "review comment is rendered as text",
+      "pass": true
+    },
+    {
+      "name": "RETURNED order has no delivery review entry point",
+      "pass": true
+    },
+    {
+      "name": "CANCELLED order has no delivery review entry point",
+      "pass": true
+    },
+    {
+      "name": "failed submit preserves draft and enables retry",
+      "pass": true
+    },
+    {
+      "name": "TC-R-041 retry succeeds with original draft",
+      "pass": true
+    },
+    {
+      "name": "duplicate submit refreshes saved review",
+      "pass": true
+    },
+    {
+      "name": "existing review remains read only after reload",
+      "pass": true
+    },
+    {
+      "name": "English review loads without demo",
+      "pass": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    {
+      "state": "delivered-order",
+      "width": 1440,
+      "file": "screenshots/delivered-order-1440.png"
+    },
+    {
+      "state": "delivered-order",
+      "width": 390,
+      "file": "screenshots/delivered-order-390.png"
+    },
+    {
+      "state": "rating-unrated",
+      "width": 1440,
+      "file": "screenshots/rating-unrated-1440.png"
+    },
+    {
+      "state": "rating-unrated",
+      "width": 390,
+      "file": "screenshots/rating-unrated-390.png"
+    },
+    {
+      "state": "rating-selected",
+      "width": 1440,
+      "file": "screenshots/rating-selected-1440.png"
+    },
+    {
+      "state": "rating-selected",
+      "width": 390,
+      "file": "screenshots/rating-selected-390.png"
+    },
+    {
+      "state": "rating-saved",
+      "width": 1440,
+      "file": "screenshots/rating-saved-1440.png"
+    },
+    {
+      "state": "rating-saved",
+      "width": 390,
+      "file": "screenshots/rating-saved-390.png"
+    },
+    {
+      "state": "returned-order",
+      "width": 1440,
+      "file": "screenshots/returned-order-1440.png"
+    },
+    {
+      "state": "returned-order",
+      "width": 390,
+      "file": "screenshots/returned-order-390.png"
+    },
+    {
+      "state": "cancelled-order",
+      "width": 1440,
+      "file": "screenshots/cancelled-order-1440.png"
+    },
+    {
+      "state": "cancelled-order",
+      "width": 390,
+      "file": "screenshots/cancelled-order-390.png"
+    },
+    {
+      "state": "rating-duplicate-saved",
+      "width": 1440,
+      "file": "screenshots/rating-duplicate-saved-1440.png"
+    },
+    {
+      "state": "rating-duplicate-saved",
+      "width": 390,
+      "file": "screenshots/rating-duplicate-saved-390.png"
+    }
+  ],
+  "live_database_writes": 0,
+  "provider_requests": 0,
+  "screenshot_source": "Current PHP templates and JavaScript; mocked API responses and fixture identities, not production screenshots."
+}

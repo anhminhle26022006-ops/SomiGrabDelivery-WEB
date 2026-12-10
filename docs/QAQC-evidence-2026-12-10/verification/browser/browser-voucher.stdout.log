@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "name": "USD minor units display as dollars divided by 100",
+      "actual": "1,00 US$ giảm",
+      "expected": "1,00 US$",
+      "pass": true
+    },
+    {
+      "name": "editing preserves local start time",
+      "actual": "2026-12-05T10:00",
+      "expected": "2026-12-05T10:00",
+      "pass": true
+    },
+    {
+      "name": "saving unchanged voucher preserves absolute start time",
+      "actual": "2026-12-05T03:00:00.000Z",
+      "expected": "2026-12-05T03:00:00.000Z",
+      "pass": true
+    },
+    {
+      "name": "TC-V-025 USD save retains exactly 100 cents",
+      "pass": true
+    },
+    {
+      "name": "TC-V-025 reload still displays one USD",
+      "pass": true
+    },
+    {
+      "name": "TC-V-024 reload preserves local time and new title",
+      "pass": true
+    },
+    {
+      "name": "fractional percent is displayed without rounding",
+      "pass": true,
+      "actual": "12,5% giảm"
+    },
+    {
+      "name": "percent editor uses human percent units",
+      "pass": true,
+      "actual": "12.5"
+    },
+    {
+      "name": "percent save converts to basis points",
+      "pass": true,
+      "actual": 1275
+    },
+    {
+      "name": "large money label is exact",
+      "pass": true
+    },
+    {
+      "name": "large money values are sent without Number precision loss",
+      "pass": true
+    },
+    {
+      "name": "language switch translates open voucher dialog",
+      "pass": true
+    },
+    {
+      "name": "language switch preserves unsaved title money and time",
+      "pass": true
+    },
+    {
+      "name": "switching back to Vietnamese preserves draft",
+      "pass": true
+    }
+  ],
+  "live_database_writes": 0,
+  "provider_requests": 0
+}

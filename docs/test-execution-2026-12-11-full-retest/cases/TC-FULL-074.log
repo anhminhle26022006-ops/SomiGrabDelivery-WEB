@@ -1,0 +1,74 @@
+{
+  "result": {
+    "case_id": "TC-FULL-074",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 231,
+    "requirement": "SYS-02",
+    "module": "Accessibility",
+    "title": "Dùng bàn phím và trình đọc nhãn cho form trọng yếu",
+    "preconditions": "Có form login, order create, review, support và admin action.",
+    "steps": "Thao tác chỉ bàn phím; kiểm tra focus, label, error association và dialog.",
+    "expected": "Focus theo thứ tự; nhãn và lỗi gắn đúng input; dialog đóng/mở có thể sử dụng.",
+    "priority": "Medium",
+    "status": "FAIL",
+    "local_execution_result": "FAIL",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:23:04.953Z",
+    "finished_utc": "2026-12-11T01:23:08.600Z",
+    "scope": "Actual login template/app.js, keyboard activation and accessibility tree; test stops on first unmet requirement",
+    "actual_result": "validation error is programmatically associated with failing login input",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "keyboard Tab reaches next focusable control",
+        "pass": true
+      },
+      {
+        "name": "login inputs have accessible labels",
+        "pass": true
+      },
+      {
+        "name": "validation error is programmatically associated with failing login input",
+        "pass": false
+      }
+    ],
+    "evidence": [
+      "TC-FULL-074.json",
+      "TC-FULL-074-error.png"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-074",
+    "scope": "Actual login template/app.js, keyboard activation and accessibility tree; test stops on first unmet requirement",
+    "started_utc": "2026-12-11T01:23:04.953Z",
+    "assertions": [
+      {
+        "name": "keyboard Tab reaches next focusable control",
+        "pass": true
+      },
+      {
+        "name": "login inputs have accessible labels",
+        "pass": true
+      },
+      {
+        "name": "validation error is programmatically associated with failing login input",
+        "pass": false
+      }
+    ],
+    "focus_after_tab": "<button type=\"button\" class=\"text-button\" data-forgot=\"\">Forgot password?</button>",
+    "accessibility_tree": "- group \"Choose a workspace\":\n  - text: Choose a workspace\n  - radio \"Customer Send and track deliveries\" [checked]\n  - strong: Customer\n  - text: Send and track deliveries\n  - radio \"Shipper Manage delivery work\"\n  - strong: Shipper\n  - text: Manage delivery work\n  - radio \"Admin Open admin console\"\n  - strong: Admin\n  - text: Open admin console\n- text: Phone number or email\n- textbox \"Phone number or email\":\n  - /placeholder: +84 90 123 4567 or you@example.com\n- text: Password\n- button \"Forgot password?\"\n- textbox \"Password\":\n  - /placeholder: Enter your password\n- button \"Sign in\"\n- paragraph: New accounts must verify both their phone number and email address.",
+    "error_text": "Enter your phone/email and password to continue.",
+    "error_association": {
+      "describedby": null,
+      "errormessage": null,
+      "invalid": null,
+      "alertId": ""
+    },
+    "status": "FAIL",
+    "error": "validation error is programmatically associated with failing login input",
+    "finished_utc": "2026-12-11T01:23:08.600Z"
+  }
+}

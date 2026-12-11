@@ -1,0 +1,140 @@
+{
+  "case_id": "TC-FULL-012",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:46:56.579589+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST customer/addresses.php: expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST customer/addresses.php: expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/addresses.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "only newest default",
+      "pass_": true
+    },
+    {
+      "name": "PUT customer/addresses.php?id=1: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/addresses.php?id=1: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "updated address persisted",
+      "pass_": true
+    },
+    {
+      "name": "DELETE customer/addresses.php?id=1: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/addresses.php?id=1: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/addresses.php",
+      "method": "POST",
+      "status": 201,
+      "response_keys": [
+        "address"
+      ],
+      "response_sha256": "424bf2488d932227c97ea9b57842319c091fd10c177fcf90163f8ec259fb85db"
+    },
+    {
+      "path": "customer/addresses.php",
+      "method": "POST",
+      "status": 201,
+      "response_keys": [
+        "address"
+      ],
+      "response_sha256": "168fc17df284779738e8537cc6899eee4d4daa7b304ac4112160168fdf956aa3"
+    },
+    {
+      "path": "customer/addresses.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items"
+      ],
+      "response_sha256": "b29128f33c34c5908a968d331449344778e7981cb7132fc2fd352a8de4955c75"
+    },
+    {
+      "path": "customer/addresses.php?id=1",
+      "method": "PUT",
+      "status": 200,
+      "response_keys": [
+        "address"
+      ],
+      "response_sha256": "9c6d2dd282a8dd19ad4f8c109cfea97051d1df08789bc22da5d6dc8a404fbce4"
+    },
+    {
+      "path": "customer/addresses.php?id=1",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "address"
+      ],
+      "response_sha256": "9c6d2dd282a8dd19ad4f8c109cfea97051d1df08789bc22da5d6dc8a404fbce4"
+    },
+    {
+      "path": "customer/addresses.php?id=1",
+      "method": "DELETE",
+      "status": 200,
+      "response_keys": [
+        "archived"
+      ],
+      "response_sha256": "4fadf489c911d3fa6d127fe6d72e43edba5d0bcd327cfc06aa819fdaa6268caa"
+    },
+    {
+      "path": "customer/addresses.php?id=1",
+      "method": "GET",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:46:57.913424+00:00"
+}

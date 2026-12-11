@@ -1,0 +1,31 @@
+{
+  "case_id": "TC-FULL-020",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:30:03.641713+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "independent currency VND",
+      "pass_": true
+    },
+    {
+      "name": "positive server price VND",
+      "pass_": true
+    },
+    {
+      "name": "independent currency USD",
+      "pass_": true
+    },
+    {
+      "name": "positive server price USD",
+      "pass_": true
+    },
+    {
+      "name": "currency selection preserves account language",
+      "pass_": true
+    }
+  ],
+  "http": [],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:30:07.173457+00:00"
+}

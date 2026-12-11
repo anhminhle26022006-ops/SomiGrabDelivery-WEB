@@ -1,0 +1,94 @@
+{
+  "case_id": "TC-FULL-024",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:30:14.975449+00:00",
+  "status": "FAIL",
+  "assertions": [
+    {
+      "name": "orders POST expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/orders.php?id=5: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/orders.php?id=6: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/orders.php?id=5: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/orders.php?limit=100: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 201,
+      "code": null
+    },
+    {
+      "path": "customer/orders.php?id=5",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "order"
+      ],
+      "response_sha256": "7970b639c55e7a1984cbe884ea1e1a64a66e0f381e4828b3ffa557711bb2e0dd"
+    },
+    {
+      "path": "customer/orders.php?id=6",
+      "method": "GET",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "7a7bcc5eb1993e3025a2a99bb224e4e69c28854c4b83c548ce10439887e8fdca"
+    },
+    {
+      "path": "customer/orders.php?id=5",
+      "method": "GET",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "7a7bcc5eb1993e3025a2a99bb224e4e69c28854c4b83c548ce10439887e8fdca"
+    },
+    {
+      "path": "customer/orders.php?limit=100",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "next_before_id"
+      ],
+      "response_sha256": "f2461dd4ecfcb551f60cc242478084c1bd536cba88c0948e80c8291abfba3a46"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "error": "'customer_id'",
+  "finished_utc": "2026-12-11T01:30:19.085277+00:00"
+}

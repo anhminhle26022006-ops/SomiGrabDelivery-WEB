@@ -1,0 +1,154 @@
+{
+  "result": {
+    "case_id": "TC-FULL-004",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 161,
+    "requirement": "AUTH-01",
+    "module": "Authentication",
+    "title": "Xác minh email và số điện thoại bằng mã hợp lệ",
+    "preconditions": "Có tài khoản chờ xác minh và mã mới.",
+    "steps": "Gửi mã đúng trong thời hạn cho từng kênh; đọc lại trạng thái tài khoản.",
+    "expected": "Mỗi kênh chỉ chuyển sang verified sau mã hợp lệ; ghi nhận đúng thời điểm.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:46:37.456077+00:00",
+    "finished_utc": "2026-12-10T16:46:39.440656+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "9 assertions; 4 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "POST auth/login.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/verify-phone.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/send-email-code.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/verify-email-code.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "both verification timestamps and ACTIVE persisted",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-004.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-004",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-10T16:46:37.456077+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "POST auth/login.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/verify-phone.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/send-email-code.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/verify-email-code.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "both verification timestamps and ACTIVE persisted",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "auth/login.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "status",
+          "role",
+          "demo_code",
+          "notice"
+        ],
+        "response_sha256": "834c7802632fbc6cedc5f365ab75af1b14cd30feb59623452bf969844794bf70"
+      },
+      {
+        "path": "auth/verify-phone.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "status"
+        ],
+        "response_sha256": "bac9339829d46261fd158a0d0dce446db2d4efc960d956d3cd3dc0bb303501a5"
+      },
+      {
+        "path": "auth/send-email-code.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "status"
+        ],
+        "response_sha256": "9182f56e63f08442930c2eb9de1c5f29540e7f5b3cc61356b2eeed5a2fd49a1f"
+      },
+      {
+        "path": "auth/verify-email-code.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "status",
+          "role"
+        ],
+        "response_sha256": "afa83e8fcb9a826ffa68c15377878c935099fd24010de1e57e57c33dcee29206"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-10T16:46:39.440656+00:00"
+  }
+}

@@ -1,0 +1,104 @@
+{
+    "checks": [
+        {
+            "name": "fixed exact",
+            "pass": true
+        },
+        {
+            "name": "percent exact",
+            "pass": true
+        },
+        {
+            "name": "percent floor",
+            "pass": true
+        },
+        {
+            "name": "max cap",
+            "pass": true
+        },
+        {
+            "name": "subtotal cap",
+            "pass": true
+        },
+        {
+            "name": "zero subtotal",
+            "pass": true
+        },
+        {
+            "name": "minimum inclusive",
+            "pass": true
+        },
+        {
+            "name": "100 percent",
+            "pass": true
+        },
+        {
+            "name": "starts inclusive",
+            "pass": true
+        },
+        {
+            "name": "disabled",
+            "pass": true
+        },
+        {
+            "name": "not started",
+            "pass": true
+        },
+        {
+            "name": "ends exclusive",
+            "pass": true
+        },
+        {
+            "name": "below minimum",
+            "pass": true
+        },
+        {
+            "name": "case and whitespace normalization",
+            "pass": true
+        },
+        {
+            "name": "unknown voucher",
+            "pass": true
+        },
+        {
+            "name": "currency mismatch",
+            "pass": true
+        },
+        {
+            "name": "invalid subtotal -1",
+            "pass": true
+        },
+        {
+            "name": "invalid subtotal 1.5",
+            "pass": true
+        },
+        {
+            "name": "invalid subtotal true",
+            "pass": true
+        },
+        {
+            "name": "invalid subtotal 1000000000000000",
+            "pass": true
+        },
+        {
+            "name": "preview does not consume usage",
+            "pass": true
+        },
+        {
+            "name": "global usage reached",
+            "pass": true
+        },
+        {
+            "name": "per-customer reached",
+            "pass": true
+        },
+        {
+            "name": "actual redeem revalidates changed terms",
+            "pass": true
+        }
+    ],
+    "count": 24,
+    "passed": 24,
+    "writes": "TEMP only, rollback",
+    "provider_requests": 0
+}

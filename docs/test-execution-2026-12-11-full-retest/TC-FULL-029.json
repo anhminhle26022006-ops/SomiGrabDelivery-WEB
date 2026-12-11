@@ -1,0 +1,31 @@
+{
+  "case_id": "TC-FULL-029",
+  "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+  "started_utc": "2026-12-11T01:08:20+00:00",
+  "status": "PASS",
+  "finished_utc": "2026-12-11T01:08:35+00:00",
+  "assertions": [
+    {
+      "name": "all writes use isolated test tables",
+      "pass": true
+    },
+    {
+      "name": "one of three simultaneous callbacks applies",
+      "pass": true
+    },
+    {
+      "name": "one callback transaction persisted",
+      "pass": true
+    },
+    {
+      "name": "order transitions once to matching",
+      "pass": true
+    },
+    {
+      "name": "one matching event",
+      "pass": true
+    }
+  ],
+  "checks": 5,
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+}

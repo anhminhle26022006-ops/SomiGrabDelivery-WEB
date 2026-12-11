@@ -1,0 +1,99 @@
+{
+  "result": {
+    "case_id": "TC-FULL-028",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 185,
+    "requirement": "PAY-01",
+    "module": "Payments",
+    "title": "Từ chối callback sai chữ ký, sai số tiền hoặc sai đơn",
+    "preconditions": "Có payment pending và callback fixture sai.",
+    "steps": "Gửi callback sai chữ ký, amount, currency và order reference.",
+    "expected": "Không chuyển trạng thái thanh toán; ghi log an toàn; không lộ secret.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:37.297612+00:00",
+    "finished_utc": "2026-12-10T16:42:36.043168+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Chữ ký sai và amount/currency/reference sai bị từ chối; callback conflict không áp dụng lại thanh toán.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "callback replay",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "CALLBACK_CONFLICT got CALLBACK_CONFLICT",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "SePay signature",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "INVALID_CALLBACK_SIGNATURE got INVALID_CALLBACK_SIGNATURE",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+        "pass": true,
+        "source": "person1_backend"
+      }
+    ],
+    "evidence": [
+      "person1_backend.stdout.log",
+      "person1_backend.stderr.log",
+      "person1_backend.assertions.json",
+      "sepay.stdout.log",
+      "sepay.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "person1_backend",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:37.297612+00:00",
+        "finished_utc": "2026-12-10T16:41:43.302565+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/person1_backend.php"
+        ],
+        "stdout": "person1_backend.stdout.log",
+        "stderr": "person1_backend.stderr.log"
+      },
+      {
+        "name": "sepay",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:35.609904+00:00",
+        "finished_utc": "2026-12-10T16:42:36.043168+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/sepay.php"
+        ],
+        "stdout": "sepay.stdout.log",
+        "stderr": "sepay.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

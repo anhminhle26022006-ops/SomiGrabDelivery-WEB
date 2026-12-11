@@ -1,0 +1,48 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "manual transfer requires no gateway",
+            "pass": true
+        },
+        {
+            "name": "unique transfer reference",
+            "pass": true
+        },
+        {
+            "name": "matching waits for evidence",
+            "pass": true
+        },
+        {
+            "name": "payment retry idempotent",
+            "pass": true
+        },
+        {
+            "name": "matching starts after admin verifies",
+            "pass": true
+        },
+        {
+            "name": "no shipper refunds full amount",
+            "pass": true
+        },
+        {
+            "name": "expected REFUND_MISMATCH, got REFUND_MISMATCH",
+            "pass": true
+        },
+        {
+            "name": "refund completed only after evidence",
+            "pass": true
+        },
+        {
+            "name": "destination frozen",
+            "pass": true
+        },
+        {
+            "name": "refund retry does not duplicate transfer",
+            "pass": true
+        }
+    ]
+}

@@ -1,0 +1,136 @@
+{
+  "result": {
+    "case_id": "TC-FULL-063",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 220,
+    "requirement": "ADM-04",
+    "module": "Admin reviews",
+    "title": "Xem và xử lý review theo chính sách",
+    "preconditions": "Review hợp lệ, nội dung độc hại và review ngoài phạm vi.",
+    "steps": "Đọc danh sách; xử lý nội dung cần moderation; thử truy cập qua role thường.",
+    "expected": "Chỉ thao tác được phép; không sửa điểm giao dịch trái chính sách; lưu audit.",
+    "priority": "High",
+    "status": "PARTIAL",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:14:26.495923+00:00",
+    "finished_utc": "2026-12-11T01:14:28.235945+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "8 assertions; 3 HTTP records. API contract hiện tại chỉ đọc review.",
+    "remaining": "Đã kiểm tra list/filter/RBAC và từ chối sửa điểm qua API read-only. Chưa có thao tác moderation được hỗ trợ/được xác định để xác nhận toàn bộ bước moderation/audit trong Excel.",
+    "assertions": [
+      {
+        "name": "GET admin/console.php?section=reviews&rating=4: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "review list rating filter",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=reviews: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/console.php?section=reviews: expected 405, got 405",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "unsupported mutation cannot alter review",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-063.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-063",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:14:26.495923+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "GET admin/console.php?section=reviews&rating=4: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "review list rating filter",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=reviews: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/console.php?section=reviews: expected 405, got 405",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "unsupported mutation cannot alter review",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "admin/console.php?section=reviews&rating=4",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "items",
+          "next_before_id"
+        ],
+        "response_sha256": "e0f267618c1d956772f95fce99fab9f9bcdc4c622594891a4a2d2fcdb4f861ce"
+      },
+      {
+        "path": "admin/console.php?section=reviews",
+        "method": "GET",
+        "status": 403,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+      },
+      {
+        "path": "admin/console.php?section=reviews",
+        "method": "POST",
+        "status": 405,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "36f786fa87448176cde2c12e3a5692b3dcaba6105bb25438a4bf44abceedc79a"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:14:28.235945+00:00"
+  }
+}

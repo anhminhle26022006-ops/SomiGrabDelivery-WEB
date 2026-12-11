@@ -1,0 +1,19 @@
+{
+    "case_id": "TC-FULL-068",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments\/email",
+    "started_utc": "2026-12-11T01:21:19+00:00",
+    "status": "FAIL",
+    "error": "RuntimeException: FAILED: five-minute cache hit for centre",
+    "finished_utc": "2026-12-11T01:21:21+00:00",
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "five-minute cache hit for centre",
+            "pass": false
+        }
+    ],
+    "checks": 2
+}

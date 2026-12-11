@@ -1,0 +1,43 @@
+{
+  "case_id": "TC-FULL-058",
+  "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+  "started_utc": "2026-12-11T01:24:06+00:00",
+  "status": "PASS",
+  "finished_utc": "2026-12-11T01:24:08+00:00",
+  "assertions": [
+    {
+      "name": "all writes use isolated test tables",
+      "pass": true
+    },
+    {
+      "name": "aggregate includes paid money only, excludes pending/failed",
+      "pass": true
+    },
+    {
+      "name": "all three statuses listed",
+      "pass": true
+    },
+    {
+      "name": "finance filters pending order state",
+      "pass": true
+    },
+    {
+      "name": "finance rows preserve order/payment/currency linkage",
+      "pass": true
+    },
+    {
+      "name": "finance rows preserve order/payment/currency linkage",
+      "pass": true
+    },
+    {
+      "name": "finance rows preserve order/payment/currency linkage",
+      "pass": true
+    },
+    {
+      "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+      "pass": true
+    }
+  ],
+  "checks": 8,
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+}

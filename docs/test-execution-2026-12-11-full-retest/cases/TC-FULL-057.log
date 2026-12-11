@@ -1,0 +1,265 @@
+{
+  "result": {
+    "case_id": "TC-FULL-057",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 214,
+    "requirement": "ADM-02",
+    "module": "Admin operations",
+    "title": "Dashboard, notifications và work queue cập nhật đúng",
+    "preconditions": "Có hàng chờ, notification và tác vụ ở các trạng thái.",
+    "steps": "Mở overview/work queue; xử lý một mục; làm mới và đối chiếu counter.",
+    "expected": "Counter và trạng thái cập nhật theo dữ liệu nguồn; mục đã xử lý không xuất hiện sai.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:14:22.674233+00:00",
+    "finished_utc": "2026-12-11T01:14:24.534747+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "18 assertions; 8 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "GET admin/console.php?section=work-counts: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST interactions.php?resource=tickets: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=work-counts: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "open queue increases",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/actions.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/actions.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/actions.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=work-counts: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "closed ticket leaves open queue",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=overview: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-057.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-057",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:14:22.674233+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "GET admin/console.php?section=work-counts: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST interactions.php?resource=tickets: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=work-counts: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "open queue increases",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/actions.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/actions.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/actions.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=work-counts: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "closed ticket leaves open queue",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=overview: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "admin/console.php?section=work-counts",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "counts"
+        ],
+        "response_sha256": "dcca4ad25b290be97040268443bd35e73e551ec5c6fb0d3492876fc9aaab9809"
+      },
+      {
+        "path": "interactions.php?resource=tickets",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "ticket"
+        ],
+        "response_sha256": "5f3dc1082329fbd954b256ff21e8cb73d84bd30792e92d28bad29345ca189d54"
+      },
+      {
+        "path": "admin/console.php?section=work-counts",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "counts"
+        ],
+        "response_sha256": "f278d27b0caea8609e3aa36c6986e57cbd1bcbb57e7b376a14a77b8d14efb607"
+      },
+      {
+        "path": "admin/actions.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "ticket_id",
+          "status"
+        ],
+        "response_sha256": "d8e39848231622438740a68462b630c586d010b746fd684f34b4e715e42d944a"
+      },
+      {
+        "path": "admin/actions.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "ticket_id",
+          "status"
+        ],
+        "response_sha256": "644baaae7e6b5170620abb5102aa894b47662ed0f224ee6f88d231d7c2732b8f"
+      },
+      {
+        "path": "admin/actions.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "ticket_id",
+          "status"
+        ],
+        "response_sha256": "02055727aa53e8b5c8a296f34c70d28d901285b0e04a29b157b4857745de2daa"
+      },
+      {
+        "path": "admin/console.php?section=work-counts",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "counts"
+        ],
+        "response_sha256": "dcca4ad25b290be97040268443bd35e73e551ec5c6fb0d3492876fc9aaab9809"
+      },
+      {
+        "path": "admin/console.php?section=overview",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "stats",
+          "collected",
+          "days",
+          "recent_orders",
+          "recent_audit"
+        ],
+        "response_sha256": "65eac1de9c6f2b4ab053329088837313077854d967b95cca4a1bc81321d8d57d"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:14:24.534747+00:00"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "result": {
+    "case_id": "TC-FULL-042",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 199,
+    "requirement": "SHP-03",
+    "module": "Delivery",
+    "title": "Tải và đọc bằng chứng giao hàng an toàn",
+    "preconditions": "Có ảnh hợp lệ, MIME giả, ảnh quá lớn và file chứa script.",
+    "steps": "Tải proof; đọc bằng link được cấp; thử link từ session khác.",
+    "expected": "Chỉ file hợp lệ được lưu riêng tư; link hết hạn/owner sai bị từ chối.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:47.392761+00:00",
+    "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Upload ảnh proof thật, MIME giả/quá cỡ, owner sai/link hết hạn; gắn proof vào delivery bằng file ID đã kiểm tra, không tin metadata client.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "arrival precedes delivery evidence",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected EVIDENCE_REQUIRED, got EVIDENCE_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "same file retry does not duplicate evidence and ignores client metadata",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "evidence unlocks completion and hides storage keys",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "delivered with evidence",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected EVIDENCE_REQUIRED, got EVIDENCE_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "manual payout awaits evidence, no bank transfer API",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "manual evidence reconciliation marks completed payout",
+        "pass": true,
+        "source": "shipper_delivery"
+      }
+    ],
+    "evidence": [
+      "upload-adapted.stdout.log",
+      "upload-adapted.stderr.log",
+      "shipper_delivery.stdout.log",
+      "shipper_delivery.stderr.log",
+      "shipper_delivery.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "upload-adapted",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-11T01:19:15.559949+00:00",
+        "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "C:\\Users\\My PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\upload-adapted.py"
+        ],
+        "stdout": "upload-adapted.stdout.log",
+        "stderr": "upload-adapted.stderr.log"
+      },
+      {
+        "name": "shipper_delivery",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:47.392761+00:00",
+        "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/shipper_delivery.php"
+        ],
+        "stdout": "shipper_delivery.stdout.log",
+        "stderr": "shipper_delivery.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

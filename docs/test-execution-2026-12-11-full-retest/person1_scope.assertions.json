@@ -1,0 +1,104 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "real matching exhaustion event",
+            "pass": true
+        },
+        {
+            "name": "exhaustion auto cancels",
+            "pass": true
+        },
+        {
+            "name": "full refund reserved",
+            "pass": true
+        },
+        {
+            "name": "no cancellation fee",
+            "pass": true
+        },
+        {
+            "name": "refund reason explicit",
+            "pass": true
+        },
+        {
+            "name": "event replay does not reserve twice",
+            "pass": true
+        },
+        {
+            "name": "refund job once",
+            "pass": true
+        },
+        {
+            "name": "cancel event once",
+            "pass": true
+        },
+        {
+            "name": "refund pending is not transferred",
+            "pass": true
+        },
+        {
+            "name": "active search ignored",
+            "pass": true
+        },
+        {
+            "name": "expected PAYMENT_NOT_REFUNDABLE, got PAYMENT_NOT_REFUNDABLE",
+            "pass": true
+        },
+        {
+            "name": "refund failure rolls cancellation back",
+            "pass": true
+        },
+        {
+            "name": "expected REFUND_NOT_ELIGIBLE, got REFUND_NOT_ELIGIBLE",
+            "pass": true
+        },
+        {
+            "name": "exhausted matching waived for customer cancellation",
+            "pass": true
+        },
+        {
+            "name": "exhausted matching waived for admin cancellation",
+            "pass": true
+        },
+        {
+            "name": "legacy USD refund preserves minor units and currency",
+            "pass": true
+        },
+        {
+            "name": "only submitted KYC files",
+            "pass": true
+        },
+        {
+            "name": "no private object keys exposed",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "admin can inspect order evidence without a support ticket",
+            "pass": true
+        },
+        {
+            "name": "order evidence linked through delivery",
+            "pass": true
+        },
+        {
+            "name": "expired KYC hidden",
+            "pass": true
+        },
+        {
+            "name": "expired evidence hidden",
+            "pass": true
+        },
+        {
+            "name": "all five successful sensitive list reads audited",
+            "pass": true
+        }
+    ]
+}

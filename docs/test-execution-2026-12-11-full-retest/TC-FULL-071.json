@@ -1,0 +1,134 @@
+{
+  "case_id": "TC-FULL-071",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:14:31.104164+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "raw account/profile.php: expected 403, got 403",
+      "pass_": true
+    },
+    {
+      "name": "safe errors exclude credentials/stack/DSN",
+      "pass_": true
+    },
+    {
+      "name": "raw account/profile.php: expected 403, got 403",
+      "pass_": true
+    },
+    {
+      "name": "safe errors exclude credentials/stack/DSN",
+      "pass_": true
+    },
+    {
+      "name": "raw account/profile.php: expected 400, got 400",
+      "pass_": true
+    },
+    {
+      "name": "safe errors exclude credentials/stack/DSN",
+      "pass_": true
+    },
+    {
+      "name": "raw account/profile.php: expected 400, got 400",
+      "pass_": true
+    },
+    {
+      "name": "safe errors exclude credentials/stack/DSN",
+      "pass_": true
+    },
+    {
+      "name": "raw account/profile.php: expected 415, got 415",
+      "pass_": true
+    },
+    {
+      "name": "safe errors exclude credentials/stack/DSN",
+      "pass_": true
+    },
+    {
+      "name": "raw account/profile.php: expected 413, got 413",
+      "pass_": true
+    },
+    {
+      "name": "safe errors exclude credentials/stack/DSN",
+      "pass_": true
+    },
+    {
+      "name": "raw account/profile.php: expected 405, got 405",
+      "pass_": true
+    },
+    {
+      "name": "safe errors exclude credentials/stack/DSN",
+      "pass_": true
+    },
+    {
+      "name": "PUT account/profile.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 403,
+      "code": "ORIGIN_REQUIRED",
+      "request_bytes": 2
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 403,
+      "code": "ORIGIN_REQUIRED",
+      "request_bytes": 2
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 400,
+      "code": "INVALID_JSON",
+      "request_bytes": 7
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 400,
+      "code": "INVALID_JSON",
+      "request_bytes": 2
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 415,
+      "code": "JSON_REQUIRED",
+      "request_bytes": 2
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 413,
+      "code": "BODY_TOO_LARGE",
+      "request_bytes": 66016
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PATCH",
+      "status": 405,
+      "code": "METHOD_NOT_ALLOWED",
+      "request_bytes": 0
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 200,
+      "response_keys": [
+        "profile"
+      ],
+      "response_sha256": "140175c430f6714edf60354a4c39d77b927ad101c4a38c95e863e98ce9b12db8"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:14:32.135228+00:00"
+}

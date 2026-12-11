@@ -1,0 +1,24 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "expected OFFER_NOT_FOUND, got OFFER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "foreign accept did not assign",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_AVAILABLE, got ORDER_NOT_AVAILABLE",
+            "pass": true
+        },
+        {
+            "name": "Excel expects expired individual offer rejected; current open-dispatch may ignore expires_at",
+            "pass": false
+        }
+    ]
+}

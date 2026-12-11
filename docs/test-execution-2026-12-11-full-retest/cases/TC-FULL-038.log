@@ -1,0 +1,109 @@
+{
+  "result": {
+    "case_id": "TC-FULL-038",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 195,
+    "requirement": "SHP-02",
+    "module": "Matching",
+    "title": "Chặn hai shipper cùng nhận một đơn đồng thời",
+    "preconditions": "Hai shipper cùng nhận offer hợp lệ trên đơn chưa nhận.",
+    "steps": "Gửi accept đồng thời; đọc order, assignment và events.",
+    "expected": "Một accept thành công; request còn lại bị từ chối; chỉ có một assignment.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:42:37.474259+00:00",
+    "finished_utc": "2026-12-10T16:42:48.285116+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Ba vòng hai tiến trình accept đồng thời: đúng một winner/assignment/delivery; race accept/cancel nhất quán.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "two simultaneous accepts have exactly one winner",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "one active assignment",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "one delivery record",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "accept/cancel race remains consistent",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "two simultaneous accepts have exactly one winner",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "one active assignment",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "one delivery record",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "accept/cancel race remains consistent",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "two simultaneous accepts have exactly one winner",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "one active assignment",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "one delivery record",
+        "pass": true,
+        "source": "open_dispatch_race"
+      },
+      {
+        "name": "accept/cancel race remains consistent",
+        "pass": true,
+        "source": "open_dispatch_race"
+      }
+    ],
+    "evidence": [
+      "open_dispatch_race.stdout.log",
+      "open_dispatch_race.stderr.log",
+      "open_dispatch_race.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "open_dispatch_race",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:37.474259+00:00",
+        "finished_utc": "2026-12-10T16:42:48.285116+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/open_dispatch_race.php",
+          "--isolated"
+        ],
+        "stdout": "open_dispatch_race.stdout.log",
+        "stderr": "open_dispatch_race.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

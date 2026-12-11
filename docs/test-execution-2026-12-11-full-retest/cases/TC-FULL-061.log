@@ -1,0 +1,103 @@
+{
+  "result": {
+    "case_id": "TC-FULL-061",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 218,
+    "requirement": "ADM-03",
+    "module": "Admin payouts",
+    "title": "Tạo, xem và retry payout không trùng",
+    "preconditions": "Payout có thể chạy lại do timeout/provider error.",
+    "steps": "Tạo payout; giả lập timeout; retry; đọc ledger và trạng thái.",
+    "expected": "Retry theo idempotency; ledger không tăng kép; lỗi provider có trạng thái phục hồi.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:51:02.425269+00:00",
+    "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Manual payout thất bại/retry giữ cùng reservation và idempotency key; không retry khi chưa xác nhận giao dịch chưa chuyển tiền.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "chat retry dedup",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "ticket retry dedup",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "reservation retry no duplicate transfer",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "attachment retry preserves same message",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "failed manual transfer recorded",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "failed record retry idempotent",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "retry reopens same reservation",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "retry idempotency",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "retry never creates a second payout",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "TRANSFER_REVIEW_REQUIRED got TRANSFER_REVIEW_REQUIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "successful retry clears failure",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      }
+    ],
+    "evidence": [
+      "person3_backend.supplement.stdout.log",
+      "person3_backend.supplement.stderr.log",
+      "person3_backend.supplement.assertions.json.jsonl"
+    ],
+    "suite_runs": [
+      {
+        "name": "person3_backend.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:51:02.425269+00:00",
+        "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+        ],
+        "stdout": "person3_backend.supplement.stdout.log",
+        "stderr": "person3_backend.supplement.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

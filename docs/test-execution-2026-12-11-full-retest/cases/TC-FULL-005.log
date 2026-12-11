@@ -1,0 +1,115 @@
+{
+  "result": {
+    "case_id": "TC-FULL-005",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 162,
+    "requirement": "AUTH-01",
+    "module": "Authentication",
+    "title": "Từ chối mã xác minh sai, hết hạn hoặc dùng lại",
+    "preconditions": "Có mã sai, mã hết hạn và mã đã dùng.",
+    "steps": "Thử từng mã; sau đó thử lại mã đã xác minh thành công.",
+    "expected": "Không xác minh với mã sai/hết hạn/đã dùng; không thay đổi trạng thái lần hai.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:17:32+00:00",
+    "finished_utc": "2026-12-11T01:17:35+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "9 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "wrong email OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "expired email OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "invalid email OTP cannot verify",
+        "pass": true
+      },
+      {
+        "name": "consumed email OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "email verification time unchanged on replay",
+        "pass": true
+      },
+      {
+        "name": "wrong phone OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "expired phone OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "consumed phone OTP rejected",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-005.json",
+      "TC-FULL-005.stdout.log",
+      "TC-FULL-005.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-005",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:17:32+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:17:35+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "wrong email OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "expired email OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "invalid email OTP cannot verify",
+        "pass": true
+      },
+      {
+        "name": "consumed email OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "email verification time unchanged on replay",
+        "pass": true
+      },
+      {
+        "name": "wrong phone OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "expired phone OTP rejected",
+        "pass": true
+      },
+      {
+        "name": "consumed phone OTP rejected",
+        "pass": true
+      }
+    ],
+    "checks": 9,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

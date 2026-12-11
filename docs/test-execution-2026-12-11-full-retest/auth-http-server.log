@@ -1,0 +1,232 @@
+[Thu Dec 10 23:46:29 2026] PHP 8.3.37 Development Server (http://127.0.0.1:3089) started
+[Thu Dec 10 23:46:30 2026] 127.0.0.1:63602 Accepted
+[Thu Dec 10 23:46:31 2026] 127.0.0.1:63602 [201]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:31 2026] 127.0.0.1:63602 Closing
+[Thu Dec 10 23:46:32 2026] 127.0.0.1:63606 Accepted
+[Thu Dec 10 23:46:32 2026] 127.0.0.1:63606 [401]: GET /public/api/account/profile.php
+[Thu Dec 10 23:46:32 2026] 127.0.0.1:63606 Closing
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63609 Accepted
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63609 [422]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63609 Closing
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63610 Accepted
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63610 [422]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63610 Closing
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63611 Accepted
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63611 [422]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:33 2026] 127.0.0.1:63611 Closing
+[Thu Dec 10 23:46:34 2026] 127.0.0.1:63612 Accepted
+[Thu Dec 10 23:46:34 2026] 127.0.0.1:63612 [422]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:34 2026] 127.0.0.1:63612 Closing
+[Thu Dec 10 23:46:34 2026] 127.0.0.1:63613 Accepted
+[Thu Dec 10 23:46:34 2026] 127.0.0.1:63613 [422]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:34 2026] 127.0.0.1:63613 Closing
+[Thu Dec 10 23:46:35 2026] 127.0.0.1:63617 Accepted
+[Thu Dec 10 23:46:35 2026] 127.0.0.1:63617 [409]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:35 2026] 127.0.0.1:63617 Closing
+[Thu Dec 10 23:46:36 2026] 127.0.0.1:63619 Accepted
+[Thu Dec 10 23:46:36 2026] 127.0.0.1:63619 [409]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:36 2026] 127.0.0.1:63619 Closing
+[Thu Dec 10 23:46:36 2026] 127.0.0.1:63621 Accepted
+[Thu Dec 10 23:46:37 2026] 127.0.0.1:63621 [409]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:37 2026] 127.0.0.1:63621 Closing
+[Thu Dec 10 23:46:37 2026] 127.0.0.1:63624 Accepted
+[Thu Dec 10 23:46:37 2026] 127.0.0.1:63624 [200]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:37 2026] 127.0.0.1:63624 Closing
+[Thu Dec 10 23:46:37 2026] 127.0.0.1:63626 Accepted
+[Thu Dec 10 23:46:38 2026] 127.0.0.1:63626 [200]: POST /public/api/auth/verify-phone.php
+[Thu Dec 10 23:46:38 2026] 127.0.0.1:63626 Closing
+[Thu Dec 10 23:46:38 2026] 127.0.0.1:63628 Accepted
+[Thu Dec 10 23:46:38 2026] 127.0.0.1:63628 [200]: POST /public/api/auth/send-email-code.php
+[Thu Dec 10 23:46:38 2026] 127.0.0.1:63628 Closing
+[Thu Dec 10 23:46:38 2026] 127.0.0.1:63631 Accepted
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63631 [200]: POST /public/api/auth/verify-email-code.php
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63631 Closing
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63634 Accepted
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63634 [422]: POST /public/api/auth/verify-phone.php
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63634 Closing
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63636 Accepted
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63636 [422]: POST /public/api/auth/verify-email-code.php
+[Thu Dec 10 23:46:39 2026] 127.0.0.1:63636 Closing
+[Thu Dec 10 23:46:40 2026] 127.0.0.1:63639 Accepted
+[Thu Dec 10 23:46:40 2026] 127.0.0.1:63639 [201]: POST /public/api/auth/register.php
+[Thu Dec 10 23:46:40 2026] 127.0.0.1:63639 Closing
+[Thu Dec 10 23:46:41 2026] 127.0.0.1:63642 Accepted
+[Thu Dec 10 23:46:41 2026] 127.0.0.1:63642 [422]: POST /public/api/auth/verify-phone.php
+[Thu Dec 10 23:46:41 2026] 127.0.0.1:63642 Closing
+[Thu Dec 10 23:46:41 2026] 127.0.0.1:63645 Accepted
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63645 [422]: POST /public/api/auth/verify-phone.php
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63645 Closing
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63648 Accepted
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63648 [200]: POST /public/api/auth/logout.php
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63648 Closing
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63649 Accepted
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63649 [401]: GET /public/api/account/profile.php
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63649 Closing
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63650 Accepted
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63650 [401]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63650 Closing
+[Thu Dec 10 23:46:42 2026] 127.0.0.1:63652 Accepted
+[Thu Dec 10 23:46:43 2026] 127.0.0.1:63652 [200]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:43 2026] 127.0.0.1:63652 Closing
+[Thu Dec 10 23:46:43 2026] 127.0.0.1:63655 Accepted
+[Thu Dec 10 23:46:43 2026] 127.0.0.1:63655 [200]: GET /public/api/account/profile.php
+[Thu Dec 10 23:46:43 2026] 127.0.0.1:63655 Closing
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63660 Accepted
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63660 [401]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63660 Closing
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63663 Accepted
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63663 [200]: POST /public/api/auth/logout.php
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63663 Closing
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63664 Accepted
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63664 [401]: GET /public/api/account/profile.php
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63664 Closing
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63665 Accepted
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63665 [200]: POST /public/api/auth/request-password-reset.php
+[Thu Dec 10 23:46:44 2026] 127.0.0.1:63665 Closing
+[Thu Dec 10 23:46:45 2026] 127.0.0.1:63668 Accepted
+[Thu Dec 10 23:46:45 2026] 127.0.0.1:63668 [200]: POST /public/api/auth/complete-password-reset.php
+[Thu Dec 10 23:46:45 2026] 127.0.0.1:63668 Closing
+[Thu Dec 10 23:46:45 2026] 127.0.0.1:63670 Accepted
+[Thu Dec 10 23:46:45 2026] 127.0.0.1:63670 [422]: POST /public/api/auth/complete-password-reset.php
+[Thu Dec 10 23:46:45 2026] 127.0.0.1:63670 Closing
+[Thu Dec 10 23:46:45 2026] 127.0.0.1:63672 Accepted
+[Thu Dec 10 23:46:46 2026] 127.0.0.1:63672 [200]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:46 2026] 127.0.0.1:63672 Closing
+[Thu Dec 10 23:46:46 2026] 127.0.0.1:63675 Accepted
+[Thu Dec 10 23:46:46 2026] 127.0.0.1:63675 [422]: POST /public/api/auth/complete-password-reset.php
+[Thu Dec 10 23:46:46 2026] 127.0.0.1:63675 Closing
+[Thu Dec 10 23:46:46 2026] 127.0.0.1:63677 Accepted
+[Thu Dec 10 23:46:47 2026] 127.0.0.1:63677 [200]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:47 2026] 127.0.0.1:63677 Closing
+[Thu Dec 10 23:46:47 2026] 127.0.0.1:63679 Accepted
+[Thu Dec 10 23:46:47 2026] 127.0.0.1:63679 [422]: POST /public/api/account/change-password.php
+[Thu Dec 10 23:46:47 2026] 127.0.0.1:63679 Closing
+[Thu Dec 10 23:46:47 2026] 127.0.0.1:63681 Accepted
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63681 [200]: POST /public/api/account/change-password.php
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63681 Closing
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63683 Accepted
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63683 [401]: GET /public/api/account/profile.php
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63683 Closing
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63685 Accepted
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63685 [401]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63685 Closing
+[Thu Dec 10 23:46:48 2026] 127.0.0.1:63687 Accepted
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63687 [200]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63687 Closing
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63690 Accepted
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63690 [200]: PUT /public/api/account/profile.php
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63690 Closing
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63692 Accepted
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63692 [422]: PUT /public/api/account/profile.php
+[Thu Dec 10 23:46:49 2026] 127.0.0.1:63692 Closing
+[Thu Dec 10 23:46:50 2026] 127.0.0.1:63695 Accepted
+[Thu Dec 10 23:46:50 2026] 127.0.0.1:63695 [200]: GET /public/api/account/profile.php
+[Thu Dec 10 23:46:50 2026] 127.0.0.1:63695 Closing
+[Thu Dec 10 23:46:50 2026] 127.0.0.1:63698 Accepted
+[Thu Dec 10 23:46:50 2026] 127.0.0.1:63698 [200]: POST /public/api/account/avatar.php
+[Thu Dec 10 23:46:50 2026] 127.0.0.1:63698 Closing
+[Thu Dec 10 23:46:51 2026] 127.0.0.1:63701 Accepted
+[Thu Dec 10 23:46:51 2026] 127.0.0.1:63701 [422]: POST /public/api/account/avatar.php
+[Thu Dec 10 23:46:51 2026] 127.0.0.1:63701 Closing
+[Thu Dec 10 23:46:51 2026] 127.0.0.1:63703 Accepted
+[Thu Dec 10 23:46:52 2026] 127.0.0.1:63703 [422]: POST /public/api/account/avatar.php
+[Thu Dec 10 23:46:52 2026] 127.0.0.1:63703 Closing
+[Thu Dec 10 23:46:52 2026] 127.0.0.1:63706 Accepted
+[Thu Dec 10 23:46:52 2026] 127.0.0.1:63706 [200]: GET /public/api/account/avatar.php?content=1
+[Thu Dec 10 23:46:52 2026] 127.0.0.1:63706 Closing
+[Thu Dec 10 23:46:54 2026] 127.0.0.1:63710 Accepted
+[Thu Dec 10 23:46:54 2026] 127.0.0.1:63710 [200]: POST /public/api/auth/login.php
+[Thu Dec 10 23:46:54 2026] 127.0.0.1:63710 Closing
+[Thu Dec 10 23:46:54 2026] 127.0.0.1:63712 Accepted
+[Thu Dec 10 23:46:54 2026] 127.0.0.1:63712 [422]: POST /public/api/account/nationality-request.php
+[Thu Dec 10 23:46:54 2026] 127.0.0.1:63712 Closing
+[Thu Dec 10 23:46:54 2026] 127.0.0.1:63714 Accepted
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63714 [201]: POST /public/api/account/nationality-request.php
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63714 Closing
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63716 Accepted
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63716 [403]: POST /public/api/admin/nationality-requests.php
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63716 Closing
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63718 Accepted
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63718 [200]: POST /public/api/admin/nationality-requests.php
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63718 Closing
+[Thu Dec 10 23:46:55 2026] 127.0.0.1:63721 Accepted
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63721 [201]: POST /public/api/account/nationality-request.php
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63721 Closing
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63723 Accepted
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63723 [200]: POST /public/api/admin/nationality-requests.php
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63723 Closing
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63726 Accepted
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63726 [201]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63726 Closing
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63728 Accepted
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63728 [201]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63728 Closing
+[Thu Dec 10 23:46:56 2026] 127.0.0.1:63730 Accepted
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63730 [200]: GET /public/api/customer/addresses.php
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63730 Closing
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63732 Accepted
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63732 [200]: PUT /public/api/customer/addresses.php?id=1
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63732 Closing
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63734 Accepted
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63734 [200]: GET /public/api/customer/addresses.php?id=1
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63734 Closing
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63736 Accepted
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63736 [200]: DELETE /public/api/customer/addresses.php?id=1
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63736 Closing
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63738 Accepted
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63738 [404]: GET /public/api/customer/addresses.php?id=1
+[Thu Dec 10 23:46:57 2026] 127.0.0.1:63738 Closing
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63743 Accepted
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63743 [404]: GET /public/api/customer/addresses.php?id=3
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63743 Closing
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63745 Accepted
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63745 [404]: PUT /public/api/customer/addresses.php?id=3
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63745 Closing
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63747 Accepted
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63747 [404]: DELETE /public/api/customer/addresses.php?id=3
+[Thu Dec 10 23:46:59 2026] 127.0.0.1:63747 Closing
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63751 Accepted
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63751 [422]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63751 Closing
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63753 Accepted
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63753 [422]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63753 Closing
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63755 Accepted
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63755 [422]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63755 Closing
+[Thu Dec 10 23:47:00 2026] 127.0.0.1:63757 Accepted
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63757 [422]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63757 Closing
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63759 Accepted
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63759 [422]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63759 Closing
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63761 Accepted
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63761 [422]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63761 Closing
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63763 Accepted
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63763 [422]: POST /public/api/customer/addresses.php
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63763 Closing
+[Thu Dec 10 23:47:01 2026] 127.0.0.1:63766 Accepted
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63766 [403]: GET /public/api/admin/accounts.php
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63766 Closing
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63768 Accepted
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63768 [401]: GET /public/api/admin/accounts.php
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63768 Closing
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63769 Accepted
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63769 [200]: GET /public/api/admin/accounts.php
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63769 Closing
+[Thu Dec 10 23:47:02 2026] 127.0.0.1:63773 Accepted
+[Thu Dec 10 23:47:03 2026] 127.0.0.1:63773 [403]: GET /public/api/admin/accounts.php
+[Thu Dec 10 23:47:03 2026] 127.0.0.1:63773 Closing
+[Thu Dec 10 23:47:03 2026] 127.0.0.1:63776 Accepted
+[Thu Dec 10 23:47:03 2026] 127.0.0.1:63776 [200]: POST /public/api/admin/accounts.php
+[Thu Dec 10 23:47:03 2026] 127.0.0.1:63776 Closing
+[Thu Dec 10 23:47:03 2026] 127.0.0.1:63778 Accepted
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63778 [401]: GET /public/api/account/profile.php
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63778 Closing
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63780 Accepted
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63780 [200]: POST /public/api/admin/accounts.php
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63780 Closing
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63782 Accepted
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63782 [200]: POST /public/api/auth/login.php
+[Thu Dec 10 23:47:04 2026] 127.0.0.1:63782 Closing

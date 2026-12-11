@@ -1,0 +1,98 @@
+{
+  "case_id": "TC-FULL-007",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:44:24.606434+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST auth/request-password-reset.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/complete-password-reset.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/complete-password-reset.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/login.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/complete-password-reset.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "auth/request-password-reset.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "status"
+      ],
+      "response_sha256": "5a119971c433330e2de45f23792012064f72bb2344042003901b0413cfc35279"
+    },
+    {
+      "path": "auth/complete-password-reset.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "status"
+      ],
+      "response_sha256": "43ff89784ef69f4dfd94d68630518c1bed7634ea74d16d76618aaff70ae529c3"
+    },
+    {
+      "path": "auth/complete-password-reset.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "2bb7320e7f94b82423357db9aa5a1e29a8d3eba9753bd30a1522079faaa06492"
+    },
+    {
+      "path": "auth/login.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "status",
+        "role"
+      ],
+      "response_sha256": "4e97942949cf1b2634e58285f576a472afeebc4528fc973a9da24e7bef8ecafd"
+    },
+    {
+      "path": "auth/complete-password-reset.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "2bb7320e7f94b82423357db9aa5a1e29a8d3eba9753bd30a1522079faaa06492"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:44:26.567755+00:00"
+}

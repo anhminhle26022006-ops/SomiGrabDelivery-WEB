@@ -1,0 +1,61 @@
+{
+  "case_id": "TC-FULL-021",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:30:07.175949+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "orders POST expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/orders.php?id=5: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "one order uses exact server quote total and unpaid state",
+      "pass_": true
+    },
+    {
+      "name": "initial order history exists",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "retry returns same order",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 201,
+      "code": null
+    },
+    {
+      "path": "customer/orders.php?id=5",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "order"
+      ],
+      "response_sha256": "7970b639c55e7a1984cbe884ea1e1a64a66e0f381e4828b3ffa557711bb2e0dd"
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:30:09.589594+00:00"
+}

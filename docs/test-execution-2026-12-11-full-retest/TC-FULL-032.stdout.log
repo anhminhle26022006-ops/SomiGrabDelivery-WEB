@@ -1,0 +1,42 @@
+{
+    "case_id": "TC-FULL-032",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments\/email",
+    "started_utc": "2026-12-11T01:08:35+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:08:37+00:00",
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "complete application submitted",
+            "pass": true
+        },
+        {
+            "name": "three required bicycle documents persisted",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "invalid submissions do not partially overwrite valid application",
+            "pass": true
+        }
+    ],
+    "checks": 8
+}

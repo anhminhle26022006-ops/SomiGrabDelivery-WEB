@@ -1,0 +1,36 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "complete application submitted",
+            "pass": true
+        },
+        {
+            "name": "three required bicycle documents persisted",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "invalid submissions do not partially overwrite valid application",
+            "pass": true
+        }
+    ]
+}

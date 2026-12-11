@@ -1,0 +1,28 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "enqueue idempotent",
+            "pass": true
+        },
+        {
+            "name": "two simultaneous workers have one claim",
+            "pass": true
+        },
+        {
+            "name": "transient failure scheduled for retry",
+            "pass": true
+        },
+        {
+            "name": "eighth failed attempt dead-letters job",
+            "pass": true
+        },
+        {
+            "name": "dead-letter is not claimed again",
+            "pass": true
+        }
+    ]
+}

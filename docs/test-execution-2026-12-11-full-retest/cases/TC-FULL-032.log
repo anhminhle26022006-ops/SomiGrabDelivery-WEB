@@ -1,0 +1,107 @@
+{
+  "result": {
+    "case_id": "TC-FULL-032",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 189,
+    "requirement": "SHP-01",
+    "module": "Shipper",
+    "title": "Nộp hồ sơ đăng ký shipper hợp lệ và thiếu dữ liệu",
+    "preconditions": "Ứng viên mới có/không đủ thông tin bắt buộc.",
+    "steps": "Nộp hồ sơ hợp lệ; sau đó gửi hồ sơ thiếu hoặc định dạng sai.",
+    "expected": "Hồ sơ hợp lệ vào trạng thái chờ xét; hồ sơ thiếu được báo validation và không ghi một phần.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:08:35+00:00",
+    "finished_utc": "2026-12-11T01:08:37+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "8 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "complete application submitted",
+        "pass": true
+      },
+      {
+        "name": "three required bicycle documents persisted",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "invalid submissions do not partially overwrite valid application",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-032.json",
+      "TC-FULL-032.stdout.log",
+      "TC-FULL-032.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-032",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:08:35+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:08:37+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "complete application submitted",
+        "pass": true
+      },
+      {
+        "name": "three required bicycle documents persisted",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      },
+      {
+        "name": "invalid submissions do not partially overwrite valid application",
+        "pass": true
+      }
+    ],
+    "checks": 8,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

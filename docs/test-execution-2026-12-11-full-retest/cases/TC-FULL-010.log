@@ -1,0 +1,108 @@
+{
+  "result": {
+    "case_id": "TC-FULL-010",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 167,
+    "requirement": "AUTH-02",
+    "module": "Account",
+    "title": "Tải avatar đúng định dạng và giới hạn kích thước",
+    "preconditions": "Có file ảnh hợp lệ, file giả MIME và file vượt giới hạn.",
+    "steps": "Tải từng file; kiểm tra response, storage và ảnh hiển thị.",
+    "expected": "Chỉ ảnh được phép lưu; file giả/quá lớn bị từ chối; không thực thi nội dung tải lên.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:46:50.602937+00:00",
+    "finished_utc": "2026-12-10T16:46:52.854881+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "6 assertions; 3 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "multipart account/avatar.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "avatar URL returned",
+        "pass_": true
+      },
+      {
+        "name": "multipart account/avatar.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "multipart account/avatar.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "invalid images do not overwrite avatar",
+        "pass_": true
+      },
+      {
+        "name": "authenticated avatar bytes match; nosniff",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-010.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-010",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-10T16:46:50.602937+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "multipart account/avatar.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "avatar URL returned",
+        "pass_": true
+      },
+      {
+        "name": "multipart account/avatar.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "multipart account/avatar.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "invalid images do not overwrite avatar",
+        "pass_": true
+      },
+      {
+        "name": "authenticated avatar bytes match; nosniff",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "account/avatar.php",
+        "status": 200,
+        "request_bytes": 68,
+        "response_sha256": "585d03cac57eea6214fa71fe18191eeb5a27318516cfe335f3a5d844f59f74f8"
+      },
+      {
+        "path": "account/avatar.php",
+        "status": 422,
+        "request_bytes": 29,
+        "response_sha256": "a02ee69fa56ab18fd2c6dfc140dc4558a1f6c6aba174df4dd295f6bcb37acb35"
+      },
+      {
+        "path": "account/avatar.php",
+        "status": 422,
+        "request_bytes": 1048644,
+        "response_sha256": "d1c3b6876d71804d2a2132c258fbd04a2a5bb10d9724c19515868d1be128ab63"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-10T16:46:52.854881+00:00"
+  }
+}

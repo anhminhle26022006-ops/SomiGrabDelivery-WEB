@@ -1,0 +1,11 @@
+{
+  "case_id": "TC-FULL-016",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:29:43.567438+00:00",
+  "status": "FAIL",
+  "assertions": [],
+  "http": [],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "error": "PHP Fatal error:  Uncaught PDOException: SQLSTATE[22P02]: Invalid text representation: 7 ERROR:  invalid input syntax for type boolean: \"\"\nCONTEXT:  unnamed portal parameter $4 = '' in D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\query.php:4\nStack trace:\n#0 D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\query.php(4): PDOStatement->execute(Array)\n#1 {main}\n  thrown in D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\query.php on line 4\n",
+  "finished_utc": "2026-12-11T01:29:47.389170+00:00"
+}

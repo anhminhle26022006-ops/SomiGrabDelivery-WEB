@@ -1,0 +1,130 @@
+{
+  "case_id": "TC-FULL-026",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:31:32.524584+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "orders POST expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/shipper-location.php?order_id=11: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "no fake location before GPS update",
+      "pass_": true
+    },
+    {
+      "name": "POST shipper/location.php: expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/shipper-location.php?order_id=11: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "owner sees actual new shipper GPS point",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/shipper-location.php?order_id=11: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET customer/shipper-location.php?order_id=11: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GPS not shared after order closes",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 201,
+      "code": null
+    },
+    {
+      "path": "customer/shipper-location.php?order_id=11",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "order_id",
+        "status",
+        "location",
+        "arrived_at"
+      ],
+      "response_sha256": "cfbd0a2c3e49c5e16ce5912f8c7bcea7bd8e1a84cc5c441b7e19e6f989f1c0e2"
+    },
+    {
+      "path": "shipper/location.php",
+      "method": "POST",
+      "status": 201,
+      "response_keys": [
+        "order_id",
+        "recorded_at",
+        "arrived_at"
+      ],
+      "response_sha256": "e726bf36a36cb1d87b4284111c3a91ced2ec1ab01ca8e1983396a51ead26f0e0"
+    },
+    {
+      "path": "customer/shipper-location.php?order_id=11",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "order_id",
+        "status",
+        "location",
+        "arrived_at"
+      ],
+      "response_sha256": "1c631c427272046b34a28feb6a67179501a2fa2600f63a2e064a69b978784764"
+    },
+    {
+      "path": "customer/shipper-location.php?order_id=11",
+      "method": "GET",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "7a7bcc5eb1993e3025a2a99bb224e4e69c28854c4b83c548ce10439887e8fdca"
+    },
+    {
+      "path": "customer/shipper-location.php?order_id=11",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "order_id",
+        "status",
+        "location"
+      ],
+      "response_sha256": "ee75f51f247f4a3dafbf03abd8eef2dfb563557b06ba903efc0ada1323314ce9"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:31:38.555281+00:00"
+}

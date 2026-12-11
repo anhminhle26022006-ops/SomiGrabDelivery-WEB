@@ -1,0 +1,121 @@
+{
+  "result": {
+    "case_id": "TC-FULL-019",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 176,
+    "requirement": "CUS-02",
+    "module": "Customer",
+    "title": "Giữ báo giá nhất quán khi thời tiết/provider lỗi",
+    "preconditions": "Weather/pricing provider mock trả lỗi, timeout và dữ liệu cũ.",
+    "steps": "Tạo quote khi provider lỗi; truy vấn thời tiết; kiểm tra cache và nguồn giá.",
+    "expected": "Lỗi provider không làm mất chính sách giá chuẩn; dữ liệu stale được phân biệt; không trả kết quả giả.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:32.864074+00:00",
+    "finished_utc": "2026-12-10T16:42:34.529233+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Provider lỗi/stale bị từ chối bằng mã lỗi; policy/order snapshot giữ nguyên. Weather cache bổ sung ở TC-FULL-068.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "PRICING_CONTEXT_UNAVAILABLE (actual PRICING_CONTEXT_UNAVAILABLE)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "PRICING_NOT_CONFIGURED (actual PRICING_NOT_CONFIGURED)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "PRICING_NOT_CONFIGURED (actual PRICING_NOT_CONFIGURED)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "policy edit before create does not reprice quote",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "policy edits do not change existing order",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "Vietnamese account can select the independent USD price policy",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "one approved policy per currency",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "new policy release audit",
+        "pass": true,
+        "source": "customer_orders"
+      }
+    ],
+    "evidence": [
+      "customer_orders.stdout.log",
+      "customer_orders.stderr.log",
+      "customer_orders.assertions.json",
+      "pricing_provider.stdout.log",
+      "pricing_provider.stderr.log",
+      "open_meteo.stdout.log",
+      "open_meteo.stderr.log",
+      "TC-FULL-068.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "customer_orders",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:32.864074+00:00",
+        "finished_utc": "2026-12-10T16:41:37.294388+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/customer_orders.php"
+        ],
+        "stdout": "customer_orders.stdout.log",
+        "stderr": "customer_orders.stderr.log"
+      },
+      {
+        "name": "pricing_provider",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:33.132947+00:00",
+        "finished_utc": "2026-12-10T16:42:33.979159+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/pricing_provider.php"
+        ],
+        "stdout": "pricing_provider.stdout.log",
+        "stderr": "pricing_provider.stderr.log"
+      },
+      {
+        "name": "open_meteo",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:33.979504+00:00",
+        "finished_utc": "2026-12-10T16:42:34.529233+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/open_meteo.php"
+        ],
+        "stdout": "open_meteo.stdout.log",
+        "stderr": "open_meteo.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

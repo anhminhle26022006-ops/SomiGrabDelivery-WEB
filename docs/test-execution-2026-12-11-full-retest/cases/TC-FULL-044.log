@@ -1,0 +1,200 @@
+{
+  "result": {
+    "case_id": "TC-FULL-044",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 201,
+    "requirement": "SHP-03",
+    "module": "Returns",
+    "title": "Quy trình giao thất bại, hủy và hoàn hàng",
+    "preconditions": "Đơn có lý do hủy/hoàn hợp lệ và không hợp lệ.",
+    "steps": "Khởi tạo cancellation/return; cập nhật tiến trình; thử hoàn tất sai trạng thái.",
+    "expected": "Trạng thái return nhất quán; chỉ người có quyền thao tác; không đánh dấu giao thành công nhầm.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:47.392761+00:00",
+    "finished_utc": "2026-12-10T16:49:45.275560+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Giao thất bại/return/cancellation đúng state, đúng actor; hai phía xác nhận và refund/policy không làm nhầm DELIVERED.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "failed delivery starts the return",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "OrderReturning published",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected RETURN_NOT_HANDED_OVER, got RETURN_NOT_HANDED_OVER",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "shipper confirmation alone does not close the return",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "OrderReturned waits for the customer",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "both confirmations close the return",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "OrderReturned published once",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "assignment closed as RETURNED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "TC-I-017 returned order cannot be rated",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "real return event notifies shipper once",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "self fault before pickup releases immediately",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "cancellation of assignment does not refund Customer",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected CANCELLATION_PENDING, got CANCELLATION_PENDING",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "external cancellation no penalty",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "Admin approves return rather than terminal cancellation",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "shipper remains responsible for returning goods",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "approved return earns exactly 10000 VND",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "return does not earn delivery recovery",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "verified fault after pickup deducts 20",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected FAULT_CONFIRMATION_REQUIRED, got FAULT_CONFIRMATION_REQUIRED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "fault return compensation held for finance review",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "review accepts a return already started without repeating transition",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "return-in-progress request can be resolved",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "missing policy rolls back cancellation",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "verified fault creates finance review",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      }
+    ],
+    "evidence": [
+      "shipper_delivery.stdout.log",
+      "shipper_delivery.stderr.log",
+      "shipper_delivery.assertions.json",
+      "shipper_policy_workflows.supplement.stdout.log",
+      "shipper_policy_workflows.supplement.stderr.log",
+      "shipper_policy_workflows.supplement.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "shipper_delivery",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:47.392761+00:00",
+        "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/shipper_delivery.php"
+        ],
+        "stdout": "shipper_delivery.stdout.log",
+        "stderr": "shipper_delivery.stderr.log"
+      },
+      {
+        "name": "shipper_policy_workflows.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:49:34.695643+00:00",
+        "finished_utc": "2026-12-10T16:49:45.275560+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\shipper_policy_workflows.fixture.php"
+        ],
+        "stdout": "shipper_policy_workflows.supplement.stdout.log",
+        "stderr": "shipper_policy_workflows.supplement.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

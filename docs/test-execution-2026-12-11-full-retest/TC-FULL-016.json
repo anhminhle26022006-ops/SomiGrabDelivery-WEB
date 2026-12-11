@@ -1,0 +1,41 @@
+{
+  "case_id": "TC-FULL-016",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:31:22.405326+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "GET customer/parcel-categories.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "customer categories include active, exclude disabled",
+      "pass_": true
+    },
+    {
+      "name": "disabled category rejected by actual quote service",
+      "pass_": true
+    },
+    {
+      "name": "active category accepted",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/parcel-categories.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items"
+      ],
+      "response_sha256": "eafdfede4bc2bf14223da9eb52001d3ec51b85cc8b49a7f68d4cf756b3bd4ad9"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:31:25.522025+00:00"
+}

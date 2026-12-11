@@ -1,0 +1,232 @@
+{
+    "checks": 56,
+    "details": [
+        {
+            "name": "eligible completed order",
+            "pass": true
+        },
+        {
+            "name": "unrated is null",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "SHIPPER_NOT_COMPLETED",
+            "pass": true
+        },
+        {
+            "name": "ineligible PENDING_PAYMENT",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible SEARCHING_SHIPPER",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible NO_SHIPPER_FOUND",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible SHIPPER_ASSIGNED",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible PICKED_UP",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible IN_DELIVERY",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible RETURNING",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible RETURNED",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "ineligible CANCELLED",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "INVALID_RATING",
+            "pass": true
+        },
+        {
+            "name": "INVALID_RATING",
+            "pass": true
+        },
+        {
+            "name": "INVALID_RATING",
+            "pass": true
+        },
+        {
+            "name": "INVALID_TAGS",
+            "pass": true
+        },
+        {
+            "name": "INVALID_TAGS",
+            "pass": true
+        },
+        {
+            "name": "INVALID_TAGS",
+            "pass": true
+        },
+        {
+            "name": "INVALID_TAGS",
+            "pass": true
+        },
+        {
+            "name": "INVALID_COMMENT",
+            "pass": true
+        },
+        {
+            "name": "TC-R-015 rating persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-015 tags persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-015 baseline restored",
+            "pass": true
+        },
+        {
+            "name": "TC-R-016 rating persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-016 tags persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-016 baseline restored",
+            "pass": true
+        },
+        {
+            "name": "TC-R-025 rating persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-025 tags persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-025 baseline restored",
+            "pass": true
+        },
+        {
+            "name": "TC-R-026 rating persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-026 tags persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-026 baseline restored",
+            "pass": true
+        },
+        {
+            "name": "TC-R-032 rating persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-032 tags persisted",
+            "pass": true
+        },
+        {
+            "name": "TC-R-032 Unicode length preserved",
+            "pass": true
+        },
+        {
+            "name": "TC-R-032 baseline restored",
+            "pass": true
+        },
+        {
+            "name": "TC-R-013 latest completed assignment chosen",
+            "pass": true
+        },
+        {
+            "name": "TC-R-013 latest shipper stored",
+            "pass": true
+        },
+        {
+            "name": "tags trimmed and deduplicated",
+            "pass": true
+        },
+        {
+            "name": "saved order ineligible",
+            "pass": true
+        },
+        {
+            "name": "REVIEW_ALREADY_EXISTS",
+            "pass": true
+        },
+        {
+            "name": "aggregate matches two orders",
+            "pass": true
+        },
+        {
+            "name": "rollback removes review",
+            "pass": true
+        },
+        {
+            "name": "rollback restores aggregate",
+            "pass": true
+        },
+        {
+            "name": "TC-R-038 rollback restores average",
+            "pass": true
+        }
+    ],
+    "result": "PASS",
+    "business_writes": "TEMP tables only, rollback",
+    "provider_requests": 0
+}

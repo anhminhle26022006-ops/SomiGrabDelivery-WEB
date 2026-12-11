@@ -1,0 +1,143 @@
+{
+  "case_id": "TC-FULL-067",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:14:29.392628+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "GET admin/jobs.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/jobs.php: expected 403, got 403",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/jobs.php: expected 202, got 202",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/jobs.php: expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "retry reset exactly once",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/email-logs.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "email logs exclude payload",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/person3-jobs.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/person3-jobs.php: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "admin/jobs.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items"
+      ],
+      "response_sha256": "ea6375d6463bd63304469028e5624a90e3372db7fba9cabb8f645a71b27d34a2"
+    },
+    {
+      "path": "admin/jobs.php",
+      "method": "POST",
+      "status": 403,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+    },
+    {
+      "path": "admin/jobs.php",
+      "method": "POST",
+      "status": 202,
+      "response_keys": [
+        "queued"
+      ],
+      "response_sha256": "88fd894d19a8cf385cfa33e038d4414bafd1e0b0f1e3e3ade753f94ef1fc83f9"
+    },
+    {
+      "path": "admin/jobs.php",
+      "method": "POST",
+      "status": 409,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "89a8cf747bf9164e3f6361cb4b382d41c0db20a8fbfd9d3ac3be6ac261f219bb"
+    },
+    {
+      "path": "admin/email-logs.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items"
+      ],
+      "response_sha256": "c86b8daef478bf230ee398baff018bef3c1bb61bf027a8d398cb26b11d7b4e6d"
+    },
+    {
+      "path": "admin/person3-jobs.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "next_cursor"
+      ],
+      "response_sha256": "ae8ea6a4df2e849709e194e6a6d81f6d381b7b33cee972a4aa892b6837b56082"
+    },
+    {
+      "path": "admin/person3-jobs.php",
+      "method": "POST",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "2627802189f2006054158c57b4a0ac3a8abddda2b63fd0ad6be49ef24eb1880d"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:14:31.102690+00:00"
+}

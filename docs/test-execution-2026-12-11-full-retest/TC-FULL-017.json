@@ -1,0 +1,101 @@
+{
+  "case_id": "TC-FULL-017",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:29:47.460794+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "category 8, weight 1: independent Decimal policy calculation",
+      "pass_": true
+    },
+    {
+      "name": "category 8, weight 3: independent Decimal policy calculation",
+      "pass_": true
+    },
+    {
+      "name": "category 8, weight 5: independent Decimal policy calculation",
+      "pass_": true
+    },
+    {
+      "name": "category 8, weight 3.5: independent Decimal policy calculation",
+      "pass_": true
+    },
+    {
+      "name": "category 9, weight 1: independent Decimal policy calculation",
+      "pass_": true
+    },
+    {
+      "name": "category 9, weight 3: independent Decimal policy calculation",
+      "pass_": true
+    },
+    {
+      "name": "category 9, weight 5: independent Decimal policy calculation",
+      "pass_": true
+    },
+    {
+      "name": "category 9, weight 3.5: independent Decimal policy calculation",
+      "pass_": true
+    }
+  ],
+  "http": [],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "quotes": [
+    {
+      "category": 8,
+      "weight": "1",
+      "currency": "VND",
+      "total_minor": "31200",
+      "expected": 31200
+    },
+    {
+      "category": 8,
+      "weight": "3",
+      "currency": "VND",
+      "total_minor": "31200",
+      "expected": 31200
+    },
+    {
+      "category": 8,
+      "weight": "5",
+      "currency": "VND",
+      "total_minor": "37200",
+      "expected": 37200
+    },
+    {
+      "category": 8,
+      "weight": "3.5",
+      "currency": "VND",
+      "total_minor": "32700",
+      "expected": 32700
+    },
+    {
+      "category": 9,
+      "weight": "1",
+      "currency": "VND",
+      "total_minor": "31200",
+      "expected": 31200
+    },
+    {
+      "category": 9,
+      "weight": "3",
+      "currency": "VND",
+      "total_minor": "31200",
+      "expected": 31200
+    },
+    {
+      "category": 9,
+      "weight": "5",
+      "currency": "VND",
+      "total_minor": "37200",
+      "expected": 37200
+    },
+    {
+      "category": 9,
+      "weight": "3.5",
+      "currency": "VND",
+      "total_minor": "32700",
+      "expected": 32700
+    }
+  ],
+  "finished_utc": "2026-12-11T01:30:03.639254+00:00"
+}

@@ -1,0 +1,214 @@
+{
+  "result": {
+    "case_id": "TC-FULL-045",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 202,
+    "requirement": "SHP-03",
+    "module": "Delivery",
+    "title": "Đơn đã hoàn hàng không được đánh giá như đơn giao thành công",
+    "preconditions": "Có đơn RETURNED và đơn DELIVERED.",
+    "steps": "Mở danh sách review eligible và thử gửi review cho cả hai đơn.",
+    "expected": "Chỉ đơn thỏa chính sách giao thành công đủ điều kiện; không tạo review sai.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:47.392761+00:00",
+    "finished_utc": "2026-12-10T16:42:22.061369+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "RETURNED không đủ điều kiện đánh giá; DELIVERED hợp lệ được tạo review và cập nhật aggregate.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "assignment completed",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "OrderReturned waits for the customer",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "OrderReturned published once",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "assignment closed as RETURNED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "TC-I-017 returned order cannot be rated",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected REVIEW_NOT_ALLOWED, got REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "completed paid delivery accrues earning through actual assignment",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "manual evidence reconciliation marks completed payout",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "eligible completed order",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "SHIPPER_NOT_COMPLETED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible PENDING_PAYMENT",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible SEARCHING_SHIPPER",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible NO_SHIPPER_FOUND",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible SHIPPER_ASSIGNED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible PICKED_UP",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible IN_DELIVERY",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible RETURNING",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible RETURNED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "ineligible CANCELLED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "REVIEW_NOT_ALLOWED",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "TC-R-013 latest completed assignment chosen",
+        "pass": true,
+        "source": "customer_reviews"
+      },
+      {
+        "name": "saved order ineligible",
+        "pass": true,
+        "source": "customer_reviews"
+      }
+    ],
+    "evidence": [
+      "shipper_delivery.stdout.log",
+      "shipper_delivery.stderr.log",
+      "shipper_delivery.assertions.json",
+      "customer_reviews.stdout.log",
+      "customer_reviews.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "shipper_delivery",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:47.392761+00:00",
+        "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/shipper_delivery.php"
+        ],
+        "stdout": "shipper_delivery.stdout.log",
+        "stderr": "shipper_delivery.stderr.log"
+      },
+      {
+        "name": "customer_reviews",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:20.829209+00:00",
+        "finished_utc": "2026-12-10T16:42:22.061369+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/customer_reviews.php"
+        ],
+        "stdout": "customer_reviews.stdout.log",
+        "stderr": "customer_reviews.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

@@ -1,0 +1,164 @@
+{
+  "result": {
+    "case_id": "TC-FULL-080",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 237,
+    "requirement": "SYS-03",
+    "module": "Full system privacy",
+    "title": "Rà soát truy cập chéo customer, shipper và admin",
+    "preconditions": "Staging chỉ có dữ liệu giả của ít nhất hai người dùng mỗi vai trò.",
+    "steps": "Thử list/detail/file/action chéo owner ở các API và giao diện chính.",
+    "expected": "Không đọc hoặc sửa được dữ liệu ngoài quyền; mọi truy cập bị từ chối không làm thay đổi dữ liệu.",
+    "priority": "Critical",
+    "status": "PARTIAL",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:26:37+00:00",
+    "finished_utc": "2026-12-11T01:26:43+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "Local service scenario PASS: 15 assertions. Two synthetic users per role; real SQL/service ownership guards. HTTP guards additionally covered elsewhere; staging UI privacy matrix not executed.",
+    "remaining": "Local service ownership matrix với hai người dùng mỗi vai trò đã đạt, cùng HTTP owner/RBAC ở các ca khác. Chưa chạy toàn bộ UI/API matrix trên staging riêng.",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "two customers list only their own orders",
+        "pass": true
+      },
+      {
+        "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "rejected cross-customer actions leave target unchanged",
+        "pass": true
+      },
+      {
+        "name": "expected OFFER_NOT_FOUND, got OFFER_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "foreign shipper accept creates no assignment",
+        "pass": true
+      },
+      {
+        "name": "own shipper may sign KYC",
+        "pass": true
+      },
+      {
+        "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "two admins see only own notifications",
+        "pass": true
+      },
+      {
+        "name": "expected NOTIFICATION_NOT_FOUND, got NOTIFICATION_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "foreign admin notification unchanged",
+        "pass": true
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-080.json",
+      "TC-FULL-080.stdout.log",
+      "TC-FULL-080.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-080",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:26:37+00:00",
+    "coverage_limit": "Two synthetic users per role; real SQL/service ownership guards. HTTP guards additionally covered elsewhere; staging UI privacy matrix not executed.",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:26:43+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "two customers list only their own orders",
+        "pass": true
+      },
+      {
+        "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "rejected cross-customer actions leave target unchanged",
+        "pass": true
+      },
+      {
+        "name": "expected OFFER_NOT_FOUND, got OFFER_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "foreign shipper accept creates no assignment",
+        "pass": true
+      },
+      {
+        "name": "own shipper may sign KYC",
+        "pass": true
+      },
+      {
+        "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "two admins see only own notifications",
+        "pass": true
+      },
+      {
+        "name": "expected NOTIFICATION_NOT_FOUND, got NOTIFICATION_NOT_FOUND",
+        "pass": true
+      },
+      {
+        "name": "foreign admin notification unchanged",
+        "pass": true
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true
+      }
+    ],
+    "checks": 15,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

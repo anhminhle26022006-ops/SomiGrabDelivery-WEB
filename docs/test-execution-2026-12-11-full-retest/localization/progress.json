@@ -1,0 +1,326 @@
+{
+  "rows": [
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-1440-empty.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-1440-empty.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-1440-empty.png"
+    }
+  ],
+  "languageRows": [
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "language": "en",
+      "before": "en",
+      "after": "en",
+      "pass": true
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "language": "vi",
+      "before": "vi",
+      "after": "vi",
+      "pass": true
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "language": "en",
+      "before": "en",
+      "after": "en",
+      "pass": true
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "language": "vi",
+      "before": "vi",
+      "after": "vi",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "language": "en",
+      "before": "en",
+      "after": "en",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "language": "vi",
+      "before": "vi",
+      "after": "vi",
+      "pass": true
+    }
+  ],
+  "accessibility": [
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "fields": [
+        {
+          "name": "",
+          "id": "",
+          "label": true,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMIDELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Chat với Shipper"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Hỗ trợ"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trợ lý AI"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          \n                \n                \n              "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n                0\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          CF\n          Shipper Customer Fixture\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng mới"
+        },
+        {
+          "tag": "SELECT",
+          "name": null,
+          "text": "Trung tâm TP.HCMKhu vực Thủ ĐứcKhu vực Quận 7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "fields": [
+        {
+          "name": "",
+          "id": "offerSort",
+          "label": false,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn giao phù hợp"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn đang giao"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Lịch sử giao hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Thu nhập"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trung tâm hỗ trợ"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "VI⌄"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "0"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n        F\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": ""
+        },
+        {
+          "tag": "SELECT",
+          "name": null,
+          "text": "Đề xuất phù hợpThu nhập cao nhấtGần nhất"
+        },
+        {
+          "tag": "BODY",
+          "name": null,
+          "text": "\n{\"release\":\"20261105_distance_weight_pricing\",\"rule\":\"BASE_"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "fields": [
+        {
+          "name": "q",
+          "id": "",
+          "label": true,
+          "error_association": null
+        },
+        {
+          "name": "status",
+          "id": "",
+          "label": true,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "BODY",
+          "name": null,
+          "text": "\n\n\n\n  \n    \n      SOMI DELIVERY\n    \n\n    ADMIN CONSOLE\n\n   "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMI DELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Tổng quan\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Tài khoản\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Khách hàng\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Shipper & KYC\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Đơn hàng\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Tiền theo đơn\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Duyệt ngân hàng\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Ticket hỗ trợ\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Đánh giá\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Danh mục kiện hàng\n          0\n       "
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

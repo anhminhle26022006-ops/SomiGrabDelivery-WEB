@@ -1,0 +1,18 @@
+--- tests/shipper_policy_workflows.php
++++ adapted-fixture/shipper_policy_workflows.php
+@@ -10,6 +10,7 @@
+ require_once __DIR__.'/../app/Services/DeliveryCompletionService.php';
+ require_once __DIR__.'/../app/Services/DeliveryReturnService.php';
+ require_once __DIR__.'/../app/Services/Person1Worker.php';
++require_once __DIR__.'/../app/Services/ShipperLocationService.php';
+ require_once __DIR__.'/../app/Services/Person3Worker.php';
+ require_once __DIR__.'/../app/Services/ShipperBankService.php';
+ require_once __DIR__.'/../app/Services/AdminFinanceService.php';
+@@ -20,6 +21,7 @@
+ }
+ function begin_delivery(PDO $db,int $id):void {tx($db,fn()=>(new DeliveryService($db))->pickup(SHIPPER_A,$id));tx($db,fn()=>(new DeliveryService($db))->startDelivery(SHIPPER_A,$id));}
+ function deliver(PDO $db,int $id):array {
++    $db->exec('DELETE FROM shipper_locations');tx($db,fn()=>(new ShipperLocationService($db))->record(SHIPPER_A,'10.7760000','106.6880000',8));
+     $file=storage_file($db,SHIPPER_A,'EVIDENCE',$id);$service=new DeliveryCompletionService($db);
+     tx($db,fn()=>$service->addEvidence(SHIPPER_A,$id,'DELIVERY_PHOTO',$file,null,null,null));return tx($db,fn()=>$service->delivered(SHIPPER_A,$id));
+ }

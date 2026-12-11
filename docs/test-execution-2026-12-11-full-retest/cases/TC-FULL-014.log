@@ -1,0 +1,67 @@
+{
+  "result": {
+    "case_id": "TC-FULL-014",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 171,
+    "requirement": "CUS-01",
+    "module": "Customer",
+    "title": "Tra cứu địa chỉ qua bản đồ với kết quả và kết quả rỗng",
+    "preconditions": "Geo provider mock trả kết quả, rỗng và lỗi.",
+    "steps": "Tra cứu địa điểm hợp lệ; truy vấn không có kết quả; giả lập timeout.",
+    "expected": "Kết quả được chuẩn hóa; trạng thái rỗng/lỗi rõ; không trả vị trí giả.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:08:20+00:00",
+    "finished_utc": "2026-12-11T01:08:20+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "3 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "normalize geocode result",
+        "pass": true
+      },
+      {
+        "name": "provider empty stays empty",
+        "pass": true
+      },
+      {
+        "name": "expected PLACES_UNAVAILABLE, got PLACES_UNAVAILABLE",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-014.json",
+      "TC-FULL-014.stdout.log",
+      "TC-FULL-014.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-014",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:08:20+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:08:20+00:00",
+    "assertions": [
+      {
+        "name": "normalize geocode result",
+        "pass": true
+      },
+      {
+        "name": "provider empty stays empty",
+        "pass": true
+      },
+      {
+        "name": "expected PLACES_UNAVAILABLE, got PLACES_UNAVAILABLE",
+        "pass": true
+      }
+    ],
+    "checks": 3,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "result": {
+    "case_id": "TC-FULL-069",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 226,
+    "requirement": "SYS-01",
+    "module": "Private storage",
+    "title": "Chặn đọc file riêng tư khi không có quyền",
+    "preconditions": "Có tệp KYC/proof riêng tư và user khác chủ.",
+    "steps": "Đọc bằng URL hợp lệ, URL hết hạn, session sai và path traversal.",
+    "expected": "Chỉ chủ thể/role được phép truy cập; traversal và link sai bị chặn.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:51:02.425269+00:00",
+    "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "File riêng tư owner/role đúng mới đọc/ký link; sai owner/signature/hết hạn/integrity/traversal bị chặn. Multipart dùng volume tạm.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "assigned shipper reads chat",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "foreign earnings hidden",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "signed owner download",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "direct authenticated owner download",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "FILE_NOT_FOUND got FILE_NOT_FOUND",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "admin signed ticket file audited",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "FILE_NOT_FOUND got FILE_NOT_FOUND",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "LINK_EXPIRED got LINK_EXPIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "LINK_EXPIRED got LINK_EXPIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "LINK_EXPIRED got LINK_EXPIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "private file listing owner only",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "expired private object removed",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "FILE_NOT_FOUND got FILE_NOT_FOUND",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "order chooser excludes foreign orders",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "FILE_NOT_FOUND got FILE_NOT_FOUND",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "FILE_NOT_FOUND got FILE_NOT_FOUND",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "LINK_EXPIRED got LINK_EXPIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "foreign signed request never reaches Supabase",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "FILE_INTEGRITY_ERROR got FILE_INTEGRITY_ERROR",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      }
+    ],
+    "evidence": [
+      "person3_backend.supplement.stdout.log",
+      "person3_backend.supplement.stderr.log",
+      "person3_backend.supplement.assertions.json.jsonl",
+      "upload-adapted.stdout.log",
+      "upload-adapted.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "person3_backend.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:51:02.425269+00:00",
+        "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+        ],
+        "stdout": "person3_backend.supplement.stdout.log",
+        "stderr": "person3_backend.supplement.stderr.log"
+      },
+      {
+        "name": "upload-adapted",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-11T01:19:15.559949+00:00",
+        "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "C:\\Users\\My PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\upload-adapted.py"
+        ],
+        "stdout": "upload-adapted.stdout.log",
+        "stderr": "upload-adapted.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

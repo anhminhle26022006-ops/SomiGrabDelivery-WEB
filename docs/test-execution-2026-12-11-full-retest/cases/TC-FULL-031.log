@@ -1,0 +1,160 @@
+{
+  "result": {
+    "case_id": "TC-FULL-031",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 188,
+    "requirement": "PAY-01",
+    "module": "Payments",
+    "title": "Hoàn tiền đúng số tiền khi hủy và không hoàn hai lần",
+    "preconditions": "Đơn đã thanh toán đủ/một phần và refund fixture.",
+    "steps": "Hủy đơn theo trạng thái; xử lý refund; gửi request thực hiện lại.",
+    "expected": "Refund đúng số tiền/nguyên nhân; không vượt số đã trả; retry không tạo refund kép.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:37.297612+00:00",
+    "finished_utc": "2026-12-10T16:42:14.395571+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Refund đúng số tiền gốc/phí snapshot; hoàn một phần và replay không ghi kép; manual transfer không giả lập tiền đã chuyển.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "cancel refund amount",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "REFUND_ALREADY_RESERVED got REFUND_ALREADY_RESERVED",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "refund is confirmed once",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "late payment cannot reopen cancellation",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "late payment requests refund",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "event consumer reserves late-payment refund",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "SEPAY_REFUND_REVIEW_REQUIRED got SEPAY_REFUND_REVIEW_REQUIRED",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "SePay refund awaits real operator confirmation",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "operator proof confirms original-method refund",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "operator refund replay",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "return refund deducts snapshot fee",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "return deduction preserves partial refund status",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "cancellation uses snapshotted state fee",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "bilingual template OrderCancelled",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "bilingual template RefundSucceeded",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "no shipper refunds full amount",
+        "pass": true,
+        "source": "manual_escrow"
+      },
+      {
+        "name": "expected REFUND_MISMATCH, got REFUND_MISMATCH",
+        "pass": true,
+        "source": "manual_escrow"
+      },
+      {
+        "name": "refund completed only after evidence",
+        "pass": true,
+        "source": "manual_escrow"
+      },
+      {
+        "name": "refund retry does not duplicate transfer",
+        "pass": true,
+        "source": "manual_escrow"
+      }
+    ],
+    "evidence": [
+      "person1_backend.stdout.log",
+      "person1_backend.stderr.log",
+      "person1_backend.assertions.json",
+      "manual_escrow.stdout.log",
+      "manual_escrow.stderr.log",
+      "manual_escrow.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "person1_backend",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:37.297612+00:00",
+        "finished_utc": "2026-12-10T16:41:43.302565+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/person1_backend.php"
+        ],
+        "stdout": "person1_backend.stdout.log",
+        "stderr": "person1_backend.stderr.log"
+      },
+      {
+        "name": "manual_escrow",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:10.824469+00:00",
+        "finished_utc": "2026-12-10T16:42:14.395571+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/manual_escrow.php"
+        ],
+        "stdout": "manual_escrow.stdout.log",
+        "stderr": "manual_escrow.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

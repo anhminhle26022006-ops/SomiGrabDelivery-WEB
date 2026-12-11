@@ -1,0 +1,57 @@
+{
+  "case_id": "TC-FULL-001",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:46:29.771917+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST auth/register.php: expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "exactly one account",
+      "pass_": true
+    },
+    {
+      "name": "hashed password, unverified channels",
+      "pass_": true
+    },
+    {
+      "name": "GET account/profile.php: expected 401, got 401",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "auth/register.php",
+      "method": "POST",
+      "status": 201,
+      "response_keys": [
+        "status",
+        "delivery_mode",
+        "demo_code"
+      ],
+      "response_sha256": "8418b0996888a93d63ad499603a7608420f4d946d7f6bbe24ab4ea23311364f6"
+    },
+    {
+      "path": "account/profile.php",
+      "method": "GET",
+      "status": 401,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:46:32.114577+00:00"
+}

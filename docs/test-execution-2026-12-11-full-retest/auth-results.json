@@ -1,0 +1,1579 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "cases": [
+    {
+      "case_id": "TC-FULL-001",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:29.771917+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/register.php: expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "exactly one account",
+          "pass_": true
+        },
+        {
+          "name": "hashed password, unverified channels",
+          "pass_": true
+        },
+        {
+          "name": "GET account/profile.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 201,
+          "response_keys": [
+            "status",
+            "delivery_mode",
+            "demo_code"
+          ],
+          "response_sha256": "8418b0996888a93d63ad499603a7608420f4d946d7f6bbe24ab4ea23311364f6"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "GET",
+          "status": 401,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:32.114577+00:00"
+    },
+    {
+      "case_id": "TC-FULL-002",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:32.116905+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/register.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/register.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/register.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/register.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/register.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "invalid requests create no account/job",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "ac0af4a8534d1e5b326c2bbcd65f5c0884d0b79360c06e52502a724b08054c63"
+        },
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "9f9e0a1f96a04f9387ea25d3ae9778af522b8d47637721770c1fb90b8580f42e"
+        },
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "be5dbb25892b5b2669a64a64a51e345b0e636d1c985287a038824214bee06f35"
+        },
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "7b9f200a2b076b94cb0da5bfe53f68ddb7c561133173a43c817094f799b3a535"
+        },
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "51869c019d98ec47eaeaf15578887f04c753862fe26864b4ee981611d9389acc"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:35.007140+00:00"
+    },
+    {
+      "case_id": "TC-FULL-003",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:35.008960+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/register.php: expected 409, got 409",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/register.php: expected 409, got 409",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/register.php: expected 409, got 409",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "duplicate identity creates no account",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 409,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "12f1a5b66f438ed6807462a4e7edc247fd524a072d7947596a55248e61dab85c"
+        },
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 409,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "12f1a5b66f438ed6807462a4e7edc247fd524a072d7947596a55248e61dab85c"
+        },
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 409,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "12f1a5b66f438ed6807462a4e7edc247fd524a072d7947596a55248e61dab85c"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:37.454185+00:00"
+    },
+    {
+      "case_id": "TC-FULL-004",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:37.456077+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/login.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/verify-phone.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/send-email-code.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/verify-email-code.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "both verification timestamps and ACTIVE persisted",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role",
+            "demo_code",
+            "notice"
+          ],
+          "response_sha256": "834c7802632fbc6cedc5f365ab75af1b14cd30feb59623452bf969844794bf70"
+        },
+        {
+          "path": "auth/verify-phone.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status"
+          ],
+          "response_sha256": "bac9339829d46261fd158a0d0dce446db2d4efc960d956d3cd3dc0bb303501a5"
+        },
+        {
+          "path": "auth/send-email-code.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status"
+          ],
+          "response_sha256": "9182f56e63f08442930c2eb9de1c5f29540e7f5b3cc61356b2eeed5a2fd49a1f"
+        },
+        {
+          "path": "auth/verify-email-code.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role"
+          ],
+          "response_sha256": "afa83e8fcb9a826ffa68c15377878c935099fd24010de1e57e57c33dcee29206"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:39.440656+00:00"
+    },
+    {
+      "case_id": "TC-FULL-005",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:39.442239+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/verify-phone.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/verify-email-code.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/register.php: expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/verify-phone.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/verify-phone.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "wrong/expired phone cannot verify",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/verify-phone.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "6d23a392b966d064b3b900740c72a990e0d4c41f809f14151ad8b64b9e01c195"
+        },
+        {
+          "path": "auth/verify-email-code.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "9550c65abd2cf26d6727134edc4385d23db5694ec77df7b62985fcdafe7f0909"
+        },
+        {
+          "path": "auth/register.php",
+          "method": "POST",
+          "status": 201,
+          "response_keys": [
+            "status",
+            "delivery_mode",
+            "demo_code"
+          ],
+          "response_sha256": "aba1dd5ba92f396900fedb5bf1f4e3b2f9a0e86b89eaca29a60d333bdd6e9cba"
+        },
+        {
+          "path": "auth/verify-phone.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "4a6994033f804e8a8a833e6c4baba915630799484986363d5dd11b3dbfec47b4"
+        },
+        {
+          "path": "auth/verify-phone.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "8e8abccbfb340198068b2541d1880e38e87f27497ebaf132d30a1ebb61226656"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:42.373735+00:00"
+    },
+    {
+      "case_id": "TC-FULL-006",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:42.375389+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/logout.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET account/profile.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/login.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/login.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET account/profile.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/login.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/logout.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET account/profile.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/logout.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status"
+          ],
+          "response_sha256": "dfffdab7f038fcdbafd916e69ebcf553532ca352c9c266ea91cbace4429b1080"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "GET",
+          "status": 401,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+        },
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 401,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "04f80a51c0dc556e58bf03f4e8db614868b993d2656759303960d5a0d4ad648c"
+        },
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role"
+          ],
+          "response_sha256": "4e97942949cf1b2634e58285f576a472afeebc4528fc973a9da24e7bef8ecafd"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "profile"
+          ],
+          "response_sha256": "8dfdcc60190572441ac8cdf1e5cbbace236ee91d2fef9a281e9e96e8be8ad189"
+        },
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 401,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "df6bbd9d1f463134935d11e93c36f53ef98ed68bd282ca4296f0ec748c30c969"
+        },
+        {
+          "path": "auth/logout.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status"
+          ],
+          "response_sha256": "dfffdab7f038fcdbafd916e69ebcf553532ca352c9c266ea91cbace4429b1080"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "GET",
+          "status": 401,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:44.829630+00:00"
+    },
+    {
+      "case_id": "TC-FULL-007",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:44.831267+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/request-password-reset.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/complete-password-reset.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/complete-password-reset.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/login.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/complete-password-reset.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/request-password-reset.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status"
+          ],
+          "response_sha256": "5a119971c433330e2de45f23792012064f72bb2344042003901b0413cfc35279"
+        },
+        {
+          "path": "auth/complete-password-reset.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status"
+          ],
+          "response_sha256": "43ff89784ef69f4dfd94d68630518c1bed7634ea74d16d76618aaff70ae529c3"
+        },
+        {
+          "path": "auth/complete-password-reset.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "2bb7320e7f94b82423357db9aa5a1e29a8d3eba9753bd30a1522079faaa06492"
+        },
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role"
+          ],
+          "response_sha256": "4e97942949cf1b2634e58285f576a472afeebc4528fc973a9da24e7bef8ecafd"
+        },
+        {
+          "path": "auth/complete-password-reset.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "2bb7320e7f94b82423357db9aa5a1e29a8d3eba9753bd30a1522079faaa06492"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:46.777572+00:00"
+    },
+    {
+      "case_id": "TC-FULL-008",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:46.779237+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/login.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST account/change-password.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST account/change-password.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET account/profile.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/login.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/login.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role"
+          ],
+          "response_sha256": "4e97942949cf1b2634e58285f576a472afeebc4528fc973a9da24e7bef8ecafd"
+        },
+        {
+          "path": "account/change-password.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "8b3a949fcaf92cc95f64de5a58abf46de717d1c9b86ce8dbd6a883247633b707"
+        },
+        {
+          "path": "account/change-password.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "reauthenticate"
+          ],
+          "response_sha256": "459fd9773651add56b089d768e60a9d032c631308fd69a7a09cea4a919dbe376"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "GET",
+          "status": 401,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+        },
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 401,
+          "response_keys": [
+            "error"
+          ],
+          "response_sha256": "04f80a51c0dc556e58bf03f4e8db614868b993d2656759303960d5a0d4ad648c"
+        },
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role"
+          ],
+          "response_sha256": "4e97942949cf1b2634e58285f576a472afeebc4528fc973a9da24e7bef8ecafd"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:49.184670+00:00"
+    },
+    {
+      "case_id": "TC-FULL-009",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:49.186926+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "PUT account/profile.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "PUT account/profile.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "other profile unchanged",
+          "pass_": true
+        },
+        {
+          "name": "GET account/profile.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "read back own updated profile",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "account/profile.php",
+          "method": "PUT",
+          "status": 200,
+          "response_keys": [
+            "profile"
+          ],
+          "response_sha256": "04923f94bebfdae24fa297ee7b374d36ae2488dcd500d98fc5a6474a5e033eba"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "PUT",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "bd1b960c59ae75936d098bc51f54e1964df7799ca95b544ed9f6f8e26447129c"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "profile"
+          ],
+          "response_sha256": "04923f94bebfdae24fa297ee7b374d36ae2488dcd500d98fc5a6474a5e033eba"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:50.600990+00:00"
+    },
+    {
+      "case_id": "TC-FULL-010",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:50.602937+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "multipart account/avatar.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "avatar URL returned",
+          "pass_": true
+        },
+        {
+          "name": "multipart account/avatar.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "multipart account/avatar.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "invalid images do not overwrite avatar",
+          "pass_": true
+        },
+        {
+          "name": "authenticated avatar bytes match; nosniff",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "account/avatar.php",
+          "status": 200,
+          "request_bytes": 68,
+          "response_sha256": "585d03cac57eea6214fa71fe18191eeb5a27318516cfe335f3a5d844f59f74f8"
+        },
+        {
+          "path": "account/avatar.php",
+          "status": 422,
+          "request_bytes": 29,
+          "response_sha256": "a02ee69fa56ab18fd2c6dfc140dc4558a1f6c6aba174df4dd295f6bcb37acb35"
+        },
+        {
+          "path": "account/avatar.php",
+          "status": 422,
+          "request_bytes": 1048644,
+          "response_sha256": "d1c3b6876d71804d2a2132c258fbd04a2a5bb10d9724c19515868d1be128ab63"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:52.854881+00:00"
+    },
+    {
+      "case_id": "TC-FULL-011",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:52.856926+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST auth/login.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST account/nationality-request.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST account/nationality-request.php: expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST admin/nationality-requests.php: expected 403, got 403",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST admin/nationality-requests.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "approval and actor persisted",
+          "pass_": true
+        },
+        {
+          "name": "POST account/nationality-request.php: expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST admin/nationality-requests.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "rejected request preserves nationality",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role"
+          ],
+          "response_sha256": "ef0498946f1ee5c644cc3e6e885ccc469a4a3648390979ffb96917a1d6ce7648"
+        },
+        {
+          "path": "account/nationality-request.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "58df584880fafa6a0c145f3d98f05de80075aba8dde55444c6a0253e5f1d7b41"
+        },
+        {
+          "path": "account/nationality-request.php",
+          "method": "POST",
+          "status": 201,
+          "response_keys": [
+            "request"
+          ],
+          "response_sha256": "6e738611138faf9e03c1129cb3c0463d0ca8d776d5e34c4310b6bd0fdbfc6531"
+        },
+        {
+          "path": "admin/nationality-requests.php",
+          "method": "POST",
+          "status": 403,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+        },
+        {
+          "path": "admin/nationality-requests.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "request_id",
+            "status"
+          ],
+          "response_sha256": "9b1376542415e59c9da0b9042140d88dbcc3dfd0395850cf655e8add58ba3be7"
+        },
+        {
+          "path": "account/nationality-request.php",
+          "method": "POST",
+          "status": 201,
+          "response_keys": [
+            "request"
+          ],
+          "response_sha256": "4be97f2add6a0741a9b4c2323dfb983c39ebb7c4205f8d23f5fc64d14f4a42fe"
+        },
+        {
+          "path": "admin/nationality-requests.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "request_id",
+            "status"
+          ],
+          "response_sha256": "1b03dc58510154288a64fc347a108c8b589a24744453f9e77ae82a1b67cb5e1c"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:56.577925+00:00"
+    },
+    {
+      "case_id": "TC-FULL-012",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:56.579589+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST customer/addresses.php: expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST customer/addresses.php: expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/addresses.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "only newest default",
+          "pass_": true
+        },
+        {
+          "name": "PUT customer/addresses.php?id=1: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/addresses.php?id=1: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "updated address persisted",
+          "pass_": true
+        },
+        {
+          "name": "DELETE customer/addresses.php?id=1: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/addresses.php?id=1: expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 201,
+          "response_keys": [
+            "address"
+          ],
+          "response_sha256": "424bf2488d932227c97ea9b57842319c091fd10c177fcf90163f8ec259fb85db"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 201,
+          "response_keys": [
+            "address"
+          ],
+          "response_sha256": "168fc17df284779738e8537cc6899eee4d4daa7b304ac4112160168fdf956aa3"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "items"
+          ],
+          "response_sha256": "b29128f33c34c5908a968d331449344778e7981cb7132fc2fd352a8de4955c75"
+        },
+        {
+          "path": "customer/addresses.php?id=1",
+          "method": "PUT",
+          "status": 200,
+          "response_keys": [
+            "address"
+          ],
+          "response_sha256": "9c6d2dd282a8dd19ad4f8c109cfea97051d1df08789bc22da5d6dc8a404fbce4"
+        },
+        {
+          "path": "customer/addresses.php?id=1",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "address"
+          ],
+          "response_sha256": "9c6d2dd282a8dd19ad4f8c109cfea97051d1df08789bc22da5d6dc8a404fbce4"
+        },
+        {
+          "path": "customer/addresses.php?id=1",
+          "method": "DELETE",
+          "status": 200,
+          "response_keys": [
+            "archived"
+          ],
+          "response_sha256": "4fadf489c911d3fa6d127fe6d72e43edba5d0bcd327cfc06aa819fdaa6268caa"
+        },
+        {
+          "path": "customer/addresses.php?id=1",
+          "method": "GET",
+          "status": 404,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:57.913424+00:00"
+    },
+    {
+      "case_id": "TC-FULL-013",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:57.915151+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "GET customer/addresses.php?id=3: expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "PUT customer/addresses.php?id=3: expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "DELETE customer/addresses.php?id=3: expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "other address unchanged across GET/PUT/DELETE",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "customer/addresses.php?id=3",
+          "method": "GET",
+          "status": 404,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+        },
+        {
+          "path": "customer/addresses.php?id=3",
+          "method": "PUT",
+          "status": 404,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+        },
+        {
+          "path": "customer/addresses.php?id=3",
+          "method": "DELETE",
+          "status": 404,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:46:59.921317+00:00"
+    },
+    {
+      "case_id": "TC-FULL-015",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:46:59.922751+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST customer/addresses.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST customer/addresses.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST customer/addresses.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST customer/addresses.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST customer/addresses.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST customer/addresses.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST customer/addresses.php: expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "invalid coordinates never persisted",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "fe9a61d3ec6c835bf5fa54877958af7e67563695994655d50c3b82a33892785b"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "fe9a61d3ec6c835bf5fa54877958af7e67563695994655d50c3b82a33892785b"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "fe9a61d3ec6c835bf5fa54877958af7e67563695994655d50c3b82a33892785b"
+        },
+        {
+          "path": "customer/addresses.php",
+          "method": "POST",
+          "status": 422,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:47:01.856319+00:00"
+    },
+    {
+      "case_id": "TC-FULL-049",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:47:01.857814+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "GET admin/accounts.php: expected 403, got 403",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET admin/accounts.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET admin/accounts.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET admin/accounts.php: expected 403, got 403",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "admin/accounts.php",
+          "method": "GET",
+          "status": 403,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+        },
+        {
+          "path": "admin/accounts.php",
+          "method": "GET",
+          "status": 401,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+        },
+        {
+          "path": "admin/accounts.php",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "items"
+          ],
+          "response_sha256": "bdce361f8aadd7fc66154c2e75635b937ac2e7cf476d8f66e3f6f0699404e6f4"
+        },
+        {
+          "path": "admin/accounts.php",
+          "method": "GET",
+          "status": 403,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "495a2a7e4de9f8fadd0a63838beb130b9e6fe2b59194f60e8fe79948c5fadf19"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:47:03.619133+00:00"
+    },
+    {
+      "case_id": "TC-FULL-051",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:47:03.621952+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "POST admin/accounts.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET account/profile.php: expected 401, got 401",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST admin/accounts.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "POST auth/login.php: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "suspend/restore history persisted",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "admin/accounts.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "account"
+          ],
+          "response_sha256": "74d965384fa5c13f4cad13984ab60b9b8c79ebceca965bbc433f33c1ed86ec13"
+        },
+        {
+          "path": "account/profile.php",
+          "method": "GET",
+          "status": 401,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+        },
+        {
+          "path": "admin/accounts.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "account"
+          ],
+          "response_sha256": "310452e09b2ab4f7983f837493a20f62ce746707661b158eb6a9f340976108e6"
+        },
+        {
+          "path": "auth/login.php",
+          "method": "POST",
+          "status": 200,
+          "response_keys": [
+            "status",
+            "role"
+          ],
+          "response_sha256": "4e97942949cf1b2634e58285f576a472afeebc4528fc973a9da24e7bef8ecafd"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-10T16:47:05.352032+00:00"
+    }
+  ]
+}

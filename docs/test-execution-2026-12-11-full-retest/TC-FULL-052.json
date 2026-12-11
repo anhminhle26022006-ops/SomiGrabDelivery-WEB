@@ -1,0 +1,161 @@
+{
+  "case_id": "TC-FULL-052",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:14:16.537365+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST account/nationality-request.php: expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/nationality-requests.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/nationality-requests.php: expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "second decision never overwrites",
+      "pass_": true
+    },
+    {
+      "name": "POST account/nationality-request.php: expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/nationality-requests.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/nationality-requests.php: expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "second decision never overwrites",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/nationality-requests.php: expected 403, got 403",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/nationality-requests.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "account/nationality-request.php",
+      "method": "POST",
+      "status": 201,
+      "response_keys": [
+        "request"
+      ],
+      "response_sha256": "95915b057d19ca62a2c92090f1e4cc3613ca415ae28c9705eab2352c199444db"
+    },
+    {
+      "path": "admin/nationality-requests.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "request_id",
+        "status"
+      ],
+      "response_sha256": "4e1bd1efedf55462bc4b52551d180db38321067656915db7ab3e256e4c4340b3"
+    },
+    {
+      "path": "admin/nationality-requests.php",
+      "method": "POST",
+      "status": 409,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "3ef098f9ae370a1d2fc4f9c01c9d35934ad2e04eee60553aa062d16015a59d61"
+    },
+    {
+      "path": "account/nationality-request.php",
+      "method": "POST",
+      "status": 201,
+      "response_keys": [
+        "request"
+      ],
+      "response_sha256": "e821145139e4ff73eab346d04941300ba1a8459acb0675712bd4802242e559c1"
+    },
+    {
+      "path": "admin/nationality-requests.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "request_id",
+        "status"
+      ],
+      "response_sha256": "c967bda6752dbcc2d2bf7c28ee5c3bf39a07f95cd8346cd669de5e80eb38e756"
+    },
+    {
+      "path": "admin/nationality-requests.php",
+      "method": "POST",
+      "status": 409,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "3ef098f9ae370a1d2fc4f9c01c9d35934ad2e04eee60553aa062d16015a59d61"
+    },
+    {
+      "path": "admin/nationality-requests.php",
+      "method": "GET",
+      "status": 403,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+    },
+    {
+      "path": "admin/nationality-requests.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items"
+      ],
+      "response_sha256": "f5c758465b1ef3b9405ef12c90e43400e546c8e7ede0e01f97899002614d146a"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:14:18.950815+00:00"
+}

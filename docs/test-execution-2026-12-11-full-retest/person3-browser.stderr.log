@@ -1,0 +1,10 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Fixture bank · Fixture · ••••6543', { exact: true }) to be visible[22m
+
+    at D:\Documents\SOMI-Grab-Delivery-Web\tests\.runtime\system-person3_browser.cjs:38:1489 {
+  log: [
+    "  - waiting for getByText('Fixture bank · Fixture · ••••6543', { exact: true }) to be visible"
+  ],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,83 @@
+{
+  "case_id": "TC-FULL-049",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:47:01.857814+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "GET admin/accounts.php: expected 403, got 403",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/accounts.php: expected 401, got 401",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/accounts.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/accounts.php: expected 403, got 403",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "admin/accounts.php",
+      "method": "GET",
+      "status": 403,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+    },
+    {
+      "path": "admin/accounts.php",
+      "method": "GET",
+      "status": 401,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+    },
+    {
+      "path": "admin/accounts.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items"
+      ],
+      "response_sha256": "bdce361f8aadd7fc66154c2e75635b937ac2e7cf476d8f66e3f6f0699404e6f4"
+    },
+    {
+      "path": "admin/accounts.php",
+      "method": "GET",
+      "status": 403,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "495a2a7e4de9f8fadd0a63838beb130b9e6fe2b59194f60e8fe79948c5fadf19"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:47:03.619133+00:00"
+}

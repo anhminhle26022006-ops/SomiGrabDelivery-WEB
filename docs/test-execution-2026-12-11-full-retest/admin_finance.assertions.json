@@ -1,0 +1,60 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "admin bank list retains leading zeros",
+            "pass": true
+        },
+        {
+            "name": "bank list excludes ciphertext",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "order finance search",
+            "pass": true
+        },
+        {
+            "name": "payment linked to correct order",
+            "pass": true
+        },
+        {
+            "name": "customer bank visible before a refund exists",
+            "pass": true
+        },
+        {
+            "name": "admin receiving bank is included",
+            "pass": true
+        },
+        {
+            "name": "assigned shipper bank visible before payout creation",
+            "pass": true
+        },
+        {
+            "name": "bank review persisted",
+            "pass": true
+        },
+        {
+            "name": "expected RECEIPT_REQUIRED, got RECEIPT_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "missing evidence does not change ledger",
+            "pass": true
+        },
+        {
+            "name": "one unreadable legacy bank does not break bank list",
+            "pass": true
+        },
+        {
+            "name": "expected BANK_REENTRY_REQUIRED, got BANK_REENTRY_REQUIRED",
+            "pass": true
+        }
+    ]
+}

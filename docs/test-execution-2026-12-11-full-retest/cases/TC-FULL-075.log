@@ -1,0 +1,63 @@
+{
+  "result": {
+    "case_id": "TC-FULL-075",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 232,
+    "requirement": "SYS-02",
+    "module": "Notifications",
+    "title": "Thông báo đọc/chưa đọc đúng owner ở ba workspace",
+    "preconditions": "Customer, shipper và admin có thông báo riêng biệt.",
+    "steps": "Đọc, lọc, đánh dấu và mở target từ notification; thử ID của người khác.",
+    "expected": "Counter/read state chính xác; deep link không vượt quyền; dữ liệu riêng tư không lộ.",
+    "priority": "High",
+    "status": "FAIL",
+    "local_execution_result": "FAIL",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:40:19.388Z",
+    "finished_utc": "2026-12-11T01:40:31.802Z",
+    "scope": "Actual Shipper notification widget/template with mock order-linked notification; backend three-role owner/read checks separately passed in TC-FULL-075-backend.json",
+    "actual_result": "notification provides or opens its order target",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "order-linked notification renders",
+        "pass": true
+      },
+      {
+        "name": "notification provides or opens its order target",
+        "pass": false
+      }
+    ],
+    "evidence": [
+      "TC-FULL-075.json",
+      "TC-FULL-075-backend.json",
+      "TC-FULL-075-target.png"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-075",
+    "started_utc": "2026-12-11T01:40:19.388Z",
+    "scope": "Actual Shipper notification widget/template with mock order-linked notification; backend three-role owner/read checks separately passed in TC-FULL-075-backend.json",
+    "assertions": [
+      {
+        "name": "order-linked notification renders",
+        "pass": true
+      },
+      {
+        "name": "notification provides or opens its order target",
+        "pass": false
+      }
+    ],
+    "target_link_controls": 0,
+    "before": "http://notification.test/?page=shipper&view=offers",
+    "after": "http://notification.test/?page=shipper&view=offers",
+    "shipper_view": "offers",
+    "notification_html": "<article class=\"notification-popup-item is-unread\"><span class=\"notification-item-icon\" aria-hidden=\"true\">↗</span><div><strong>QA đơn 123</strong><p>Đơn cần theo dõi</p><time datetime=\"2026-12-11T01:00:00Z\">08:00 11-12</time><button type=\"button\" data-notification-read=\"88\">Đánh dấu đã đọc</button></div></article>",
+    "status": "FAIL",
+    "error": "notification provides or opens its order target",
+    "finished_utc": "2026-12-11T01:40:31.802Z"
+  }
+}

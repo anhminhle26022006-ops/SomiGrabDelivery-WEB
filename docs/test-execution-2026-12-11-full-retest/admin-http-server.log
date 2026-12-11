@@ -1,0 +1,250 @@
+[Fri Dec 11 08:14:12 2026] PHP 8.3.37 Development Server (http://127.0.0.1:3089) started
+[Fri Dec 11 08:14:13 2026] 127.0.0.1:62825 Accepted
+[Fri Dec 11 08:14:13 2026] 127.0.0.1:62825 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:14:13 2026] 127.0.0.1:62825 Closing
+[Fri Dec 11 08:14:13 2026] 127.0.0.1:62827 Accepted
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62827 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62827 Closing
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62829 Accepted
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62829 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62829 Closing
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62831 Accepted
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62831 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:14:14 2026] 127.0.0.1:62831 Closing
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62835 Accepted
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62835 [200]: GET /public/api/admin/console.php?section=accounts&q=FullPaged
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62835 Closing
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62837 Accepted
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62837 [200]: GET /public/api/admin/console.php?section=accounts&q=FullPaged&before_id=18&before_priority=1
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62837 Closing
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62839 Accepted
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62839 [200]: GET /public/api/admin/console.php?section=accounts&q=FullPaged&role=CUSTOMER&status=ACTIVE
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62839 Closing
+[Fri Dec 11 08:14:15 2026] 127.0.0.1:62841 Accepted
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62841 [422]: GET /public/api/admin/console.php?section=accounts&before_id=0
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62841 Closing
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62843 Accepted
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62843 [422]: GET /public/api/admin/console.php?section=accounts&before_priority=99&before_id=1
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62843 Closing
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62845 Accepted
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62845 [422]: GET /public/api/admin/console.php?section=accounts&role=BOGUS
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62845 Closing
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62847 Accepted
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62847 [422]: GET /public/api/admin/console.php?section=accounts&status=BOGUS
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62847 Closing
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62849 Accepted
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62849 [201]: POST /public/api/account/nationality-request.php
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62849 Closing
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62851 Accepted
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62851 [200]: POST /public/api/admin/nationality-requests.php
+[Fri Dec 11 08:14:16 2026] 127.0.0.1:62851 Closing
+[Fri Dec 11 08:14:17 2026] 127.0.0.1:62854 Accepted
+[Fri Dec 11 08:14:17 2026] 127.0.0.1:62854 [409]: POST /public/api/admin/nationality-requests.php
+[Fri Dec 11 08:14:17 2026] 127.0.0.1:62854 Closing
+[Fri Dec 11 08:14:17 2026] 127.0.0.1:55109 Accepted
+[Fri Dec 11 08:14:17 2026] 127.0.0.1:55109 [201]: POST /public/api/account/nationality-request.php
+[Fri Dec 11 08:14:17 2026] 127.0.0.1:55109 Closing
+[Fri Dec 11 08:14:17 2026] 127.0.0.1:55111 Accepted
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55111 [200]: POST /public/api/admin/nationality-requests.php
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55111 Closing
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55114 Accepted
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55114 [409]: POST /public/api/admin/nationality-requests.php
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55114 Closing
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55117 Accepted
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55117 [403]: GET /public/api/admin/nationality-requests.php
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55117 Closing
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55119 Accepted
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55119 [200]: GET /public/api/admin/nationality-requests.php
+[Fri Dec 11 08:14:18 2026] 127.0.0.1:55119 Closing
+[Fri Dec 11 08:14:19 2026] 127.0.0.1:55123 Accepted
+[Fri Dec 11 08:14:19 2026] 127.0.0.1:55123 [200]: GET /public/api/admin/orders.php?id=1
+[Fri Dec 11 08:14:19 2026] 127.0.0.1:55123 Closing
+[Fri Dec 11 08:14:19 2026] 127.0.0.1:55125 Accepted
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55125 [200]: GET /public/api/admin/orders.php?status=PENDING_PAYMENT
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55125 Closing
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55127 Accepted
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55127 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55127 Closing
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55129 Accepted
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55129 [200]: GET /public/api/admin/orders.php?id=1
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55129 Closing
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55131 Accepted
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55131 [403]: GET /public/api/admin/orders.php?id=1
+[Fri Dec 11 08:14:20 2026] 127.0.0.1:55131 Closing
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55135 Accepted
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55135 [409]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55135 Closing
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55137 Accepted
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55137 [201]: POST /public/api/admin/parcel-categories.php
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55137 Closing
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55140 Accepted
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55140 [200]: PUT /public/api/admin/parcel-categories.php?id=7
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55140 Closing
+[Fri Dec 11 08:14:21 2026] 127.0.0.1:55142 Accepted
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55142 [200]: GET /public/api/admin/parcel-categories.php
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55142 Closing
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55144 Accepted
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55144 [405]: DELETE /public/api/admin/parcel-categories.php?id=7
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55144 Closing
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55146 Accepted
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55146 [422]: POST /public/api/admin/parcel-categories.php
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55146 Closing
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55148 Accepted
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55148 [403]: POST /public/api/admin/parcel-categories.php
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:55148 Closing
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:57571 Accepted
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:57571 [200]: GET /public/api/admin/console.php?section=work-counts
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:57571 Closing
+[Fri Dec 11 08:14:22 2026] 127.0.0.1:63688 Accepted
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:63688 [200]: POST /public/api/interactions.php?resource=tickets
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:63688 Closing
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:63691 Accepted
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:63691 [200]: GET /public/api/admin/console.php?section=work-counts
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:63691 Closing
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:58794 Accepted
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:58794 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:58794 Closing
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:53208 Accepted
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:53208 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:53208 Closing
+[Fri Dec 11 08:14:23 2026] 127.0.0.1:53210 Accepted
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53210 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53210 Closing
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53212 Accepted
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53212 [200]: GET /public/api/admin/console.php?section=work-counts
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53212 Closing
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53214 Accepted
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53214 [200]: GET /public/api/admin/console.php?section=overview
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53214 Closing
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53216 Accepted
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53216 [200]: POST /public/api/interactions.php?resource=tickets
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:53216 Closing
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:54928 Accepted
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:54928 [200]: POST /public/api/support/replies.php
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:54928 Closing
+[Fri Dec 11 08:14:24 2026] 127.0.0.1:54930 Accepted
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54930 [200]: POST /public/api/support/replies.php
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54930 Closing
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54932 Accepted
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54932 [200]: GET /public/api/support/replies.php?ticket_id=2
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54932 Closing
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54934 Accepted
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54934 [404]: GET /public/api/support/replies.php?ticket_id=2
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54934 Closing
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54936 Accepted
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54936 [200]: GET /public/api/admin/console.php?section=tickets&status=NEW
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54936 Closing
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54938 Accepted
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54938 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54938 Closing
+[Fri Dec 11 08:14:25 2026] 127.0.0.1:54940 Accepted
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54940 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54940 Closing
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54942 Accepted
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54942 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54942 Closing
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54944 Accepted
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54944 [409]: POST /public/api/support/replies.php
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54944 Closing
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54946 Accepted
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54946 [409]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:26 2026] 127.0.0.1:54946 Closing
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54951 Accepted
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54951 [200]: GET /public/api/admin/console.php?section=reviews&rating=4
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54951 Closing
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54953 Accepted
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54953 [403]: GET /public/api/admin/console.php?section=reviews
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54953 Closing
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54956 Accepted
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54956 [405]: POST /public/api/admin/console.php?section=reviews
+[Fri Dec 11 08:14:27 2026] 127.0.0.1:54956 Closing
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54958 Accepted
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54958 [200]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54958 Closing
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54960 Accepted
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54960 [200]: GET /public/api/admin/audit-logs.php
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54960 Closing
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54963 Accepted
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54963 [405]: POST /public/api/admin/audit-logs.php
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54963 Closing
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54964 Accepted
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54964 [403]: GET /public/api/admin/audit-logs.php
+[Fri Dec 11 08:14:28 2026] 127.0.0.1:54964 Closing
+[Fri Dec 11 08:14:29 2026] 127.0.0.1:54968 Accepted
+[Fri Dec 11 08:14:29 2026] 127.0.0.1:54968 [200]: GET /public/api/admin/jobs.php
+[Fri Dec 11 08:14:29 2026] 127.0.0.1:54968 Closing
+[Fri Dec 11 08:14:29 2026] 127.0.0.1:54970 Accepted
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54970 [403]: POST /public/api/admin/jobs.php
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54970 Closing
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54972 Accepted
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54972 [202]: POST /public/api/admin/jobs.php
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54972 Closing
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54974 Accepted
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54974 [409]: POST /public/api/admin/jobs.php
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54974 Closing
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54977 Accepted
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54977 [200]: GET /public/api/admin/email-logs.php
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54977 Closing
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54979 Accepted
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54979 [200]: GET /public/api/admin/person3-jobs.php
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54979 Closing
+[Fri Dec 11 08:14:30 2026] 127.0.0.1:54981 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54981 [404]: POST /public/api/admin/person3-jobs.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54981 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54983 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54983 [403]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54983 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54984 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54984 [403]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54984 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54985 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54985 [400]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54985 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54987 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54987 [400]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54987 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54990 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54990 [415]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54990 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54992 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54992 [413]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54992 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54994 Accepted
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54994 [405]: PATCH /public/api/account/profile.php
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54994 Closing
+[Fri Dec 11 08:14:31 2026] 127.0.0.1:54995 Accepted
+[Fri Dec 11 08:14:32 2026] 127.0.0.1:54995 [200]: PUT /public/api/account/profile.php
+[Fri Dec 11 08:14:32 2026] 127.0.0.1:54995 Closing
+[Fri Dec 11 08:14:32 2026] 127.0.0.1:49287 Accepted
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49287 [200]: GET /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49287 Closing
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49289 Accepted
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49289 [200]: POST /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49289 Closing
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49291 Accepted
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49291 [200]: POST /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49291 Closing
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49293 Accepted
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49293 [404]: POST /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49293 Closing
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49295 Accepted
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49295 [200]: GET /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49295 Closing
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49297 Accepted
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49297 [200]: POST /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:49297 Closing
+[Fri Dec 11 08:14:33 2026] 127.0.0.1:63523 Accepted
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63523 [200]: POST /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63523 Closing
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63525 Accepted
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63525 [404]: POST /public/api/interactions.php?resource=notifications
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63525 Closing
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63527 Accepted
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63527 [200]: GET /public/api/admin/console.php?section=notifications
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63527 Closing
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63529 Accepted
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63529 [200]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63529 Closing
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63531 Accepted
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63531 [404]: POST /public/api/admin/actions.php
+[Fri Dec 11 08:14:34 2026] 127.0.0.1:63531 Closing

@@ -1,0 +1,63 @@
+{
+  "case_id": "TC-FULL-065",
+  "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+  "started_utc": "2026-12-11T01:17:35+00:00",
+  "status": "PASS",
+  "finished_utc": "2026-12-11T01:17:37+00:00",
+  "assertions": [
+    {
+      "name": "all writes use isolated test tables",
+      "pass": true
+    },
+    {
+      "name": "provider timeout fails VERIFY_EMAIL",
+      "pass": true
+    },
+    {
+      "name": "send failure never verifies account",
+      "pass": true
+    },
+    {
+      "name": "email attempt stores class, not provider secret",
+      "pass": true
+    },
+    {
+      "name": "retry accepts VERIFY_EMAIL",
+      "pass": true
+    },
+    {
+      "name": "accepted email payload purged",
+      "pass": true
+    },
+    {
+      "name": "accepted email replay sends nothing",
+      "pass": true
+    },
+    {
+      "name": "provider timeout fails RESET_PASSWORD",
+      "pass": true
+    },
+    {
+      "name": "send failure never verifies account",
+      "pass": true
+    },
+    {
+      "name": "email attempt stores class, not provider secret",
+      "pass": true
+    },
+    {
+      "name": "retry accepts RESET_PASSWORD",
+      "pass": true
+    },
+    {
+      "name": "accepted email payload purged",
+      "pass": true
+    },
+    {
+      "name": "accepted email replay sends nothing",
+      "pass": true
+    }
+  ],
+  "checks": 13,
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+}

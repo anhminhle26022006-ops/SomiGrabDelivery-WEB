@@ -1,0 +1,20 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "note": "Supplementary fixture adaptations only; original suite FAILs retained. See .fixture.patch.",
+  "suites": [
+    {
+      "name": "person3_backend.supplement",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:51:02.425269+00:00",
+      "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+      ],
+      "stdout": "person3_backend.supplement.stdout.log",
+      "stderr": "person3_backend.supplement.stderr.log"
+    }
+  ]
+}

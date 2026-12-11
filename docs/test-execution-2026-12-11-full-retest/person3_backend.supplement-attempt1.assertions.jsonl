@@ -1,0 +1,68 @@
+{"name":"isolated schema","pass":true}
+{"name":"all writes use temporary tables","pass":true}
+{"name":"shared RBAC","pass":true}
+{"name":"PERMISSION_DENIED got PERMISSION_DENIED","pass":true}
+{"name":"chat retry dedup","pass":true}
+{"name":"IDEMPOTENCY_CONFLICT got IDEMPOTENCY_CONFLICT","pass":true}
+{"name":"ORDER_NOT_FOUND got ORDER_NOT_FOUND","pass":true}
+{"name":"assigned shipper reads chat","pass":true}
+{"name":"peer read receipt","pass":true}
+{"name":"chat notification one time","pass":true}
+{"name":"NOTIFICATION_NOT_FOUND got NOTIFICATION_NOT_FOUND","pass":true}
+{"name":"mark read","pass":true}
+{"name":"mark unread","pass":true}
+{"name":"ticket retry dedup","pass":true}
+{"name":"TICKET_NOT_FOUND got TICKET_NOT_FOUND","pass":true}
+{"name":"ticket creation history","pass":true}
+{"name":"account ticket","pass":true}
+{"name":"no earnings before delivery","pass":true}
+{"name":"completed shipper retains chat history","pass":true}
+{"name":"CHAT_CLOSED got CHAT_CLOSED","pass":true}
+{"name":"unpaid delivery cannot earn","pass":true}
+{"name":"missing policy cannot invent percentage","pass":true}
+{"name":"policy-based earnings","pass":true}
+{"name":"one earning per order","pass":true}
+{"name":"foreign earnings hidden","pass":true}
+{"name":"no payout without verified bank","pass":true}
+{"name":"manual reservation does not claim transfer","pass":true}
+{"name":"audited bank destination decrypts encrypted envelope","pass":true}
+{"name":"PERMISSION_DENIED got PERMISSION_DENIED","pass":true}
+{"name":"bank access audited without logging account number","pass":true}
+{"name":"reservation retry no duplicate transfer","pass":true}
+{"name":"PERMISSION_DENIED got PERMISSION_DENIED","pass":true}
+{"name":"VALIDATION_ERROR got VALIDATION_ERROR","pass":true}
+{"name":"proof reconciles exactly once","pass":true}
+{"name":"PAYOUT_CONFLICT got PAYOUT_CONFLICT","pass":true}
+{"name":"payout audit once","pass":true}
+{"name":"event consumed","pass":true}
+{"name":"event receipt prevents replay","pass":true}
+{"name":"event notifies both parties","pass":true}
+{"name":"chat purged after retention","pass":true}
+{"name":"STORAGE_NOT_CONFIGURED got STORAGE_NOT_CONFIGURED","pass":true}
+{"name":"signed owner download","pass":true}
+{"name":"direct authenticated owner download","pass":true}
+{"name":"FILE_NOT_FOUND got FILE_NOT_FOUND","pass":true}
+{"name":"direct admin read requires permissions and audit","pass":true}
+{"name":"admin lists related support files","pass":true}
+{"name":"admin signed ticket file audited","pass":true}
+{"name":"TICKET_NOT_FOUND got TICKET_NOT_FOUND","pass":true}
+{"name":"FILE_NOT_FOUND got FILE_NOT_FOUND","pass":true}
+{"name":"LINK_EXPIRED got LINK_EXPIRED","pass":true}
+{"name":"LINK_EXPIRED got LINK_EXPIRED","pass":true}
+{"name":"LINK_EXPIRED got LINK_EXPIRED","pass":true}
+{"name":"private file listing owner only","pass":true}
+{"name":"expired private object removed","pass":true}
+{"name":"FILE_NOT_FOUND got FILE_NOT_FOUND","pass":true}
+{"name":"order chooser excludes foreign orders","pass":true}
+{"name":"shipper chooser includes completed assignments for tickets","pass":true}
+{"name":"completed shipper may open support ticket","pass":true}
+{"name":"incomplete order waits","pass":true}
+{"name":"cursor moves past blocked order","pass":true}
+{"name":"fractional earnings ceil once","pass":true}
+{"name":"manual worker reserves payout","pass":true}
+{"name":"REFUND_REVIEW_REQUIRED got REFUND_REVIEW_REQUIRED","pass":true}
+{"name":"refund records finance review without inventing debit","pass":true}
+{"name":"returned earning waits for refund completion","pass":true}
+{"name":"configured return compensation after expected refund","pass":true}
+{"name":"returned payout only after refund settled","pass":true}
+{"name":"FILE_NOT_FOUND got FILE_NOT_FOUND","pass":true}

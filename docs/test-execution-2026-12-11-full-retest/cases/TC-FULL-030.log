@@ -1,0 +1,73 @@
+{
+  "result": {
+    "case_id": "TC-FULL-030",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 187,
+    "requirement": "PAY-01",
+    "module": "Payments",
+    "title": "Đơn miễn phí không gọi cổng thanh toán",
+    "preconditions": "Quote/đơn có tổng bằng 0 do chính sách hợp lệ.",
+    "steps": "Tạo đơn miễn phí; kiểm tra trạng thái và outbound provider mock.",
+    "expected": "Đơn đi nhánh NO_CHARGE; không tạo checkout/callback giả; trạng thái nhất quán.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:42:22.067529+00:00",
+    "finished_utc": "2026-12-10T16:42:32.417603+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Đơn tổng 0 đi nhánh NO_CHARGE; provider checkout/refund không được gọi; replay không ghi kép.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "zero charge completes without gateway",
+        "pass": true,
+        "source": "three_module_integration"
+      },
+      {
+        "name": "payment leads to matching state",
+        "pass": true,
+        "source": "three_module_integration"
+      }
+    ],
+    "evidence": [
+      "zero_amount_payment.stdout.log",
+      "zero_amount_payment.stderr.log",
+      "three_module_integration.stdout.log",
+      "three_module_integration.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "zero_amount_payment",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:22.067529+00:00",
+        "finished_utc": "2026-12-10T16:42:25.067484+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/zero_amount_payment.php"
+        ],
+        "stdout": "zero_amount_payment.stdout.log",
+        "stderr": "zero_amount_payment.stderr.log"
+      },
+      {
+        "name": "three_module_integration",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:29.174083+00:00",
+        "finished_utc": "2026-12-10T16:42:32.417603+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/three_module_integration.php"
+        ],
+        "stdout": "three_module_integration.stdout.log",
+        "stderr": "three_module_integration.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

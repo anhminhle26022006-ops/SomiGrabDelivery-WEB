@@ -1,0 +1,107 @@
+{
+  "result": {
+    "case_id": "TC-FULL-058",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 215,
+    "requirement": "ADM-03",
+    "module": "Admin finance",
+    "title": "Xem payment và đối chiếu tổng giao dịch",
+    "preconditions": "Payment fixture gồm pending, paid, failed và duplicate callback.",
+    "steps": "Lọc payment; đối chiếu amount/currency/order; xuất hoặc mở báo cáo được phép.",
+    "expected": "Tổng khớp giao dịch; phân biệt trạng thái; chỉ role tài chính truy cập chi tiết nhạy cảm.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:24:06+00:00",
+    "finished_utc": "2026-12-11T01:24:08+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "8 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "aggregate includes paid money only, excludes pending/failed",
+        "pass": true
+      },
+      {
+        "name": "all three statuses listed",
+        "pass": true
+      },
+      {
+        "name": "finance filters pending order state",
+        "pass": true
+      },
+      {
+        "name": "finance rows preserve order/payment/currency linkage",
+        "pass": true
+      },
+      {
+        "name": "finance rows preserve order/payment/currency linkage",
+        "pass": true
+      },
+      {
+        "name": "finance rows preserve order/payment/currency linkage",
+        "pass": true
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-058.json",
+      "TC-FULL-058.stdout.log",
+      "TC-FULL-058.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-058",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:24:06+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:24:08+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "aggregate includes paid money only, excludes pending/failed",
+        "pass": true
+      },
+      {
+        "name": "all three statuses listed",
+        "pass": true
+      },
+      {
+        "name": "finance filters pending order state",
+        "pass": true
+      },
+      {
+        "name": "finance rows preserve order/payment/currency linkage",
+        "pass": true
+      },
+      {
+        "name": "finance rows preserve order/payment/currency linkage",
+        "pass": true
+      },
+      {
+        "name": "finance rows preserve order/payment/currency linkage",
+        "pass": true
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true
+      }
+    ],
+    "checks": 8,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

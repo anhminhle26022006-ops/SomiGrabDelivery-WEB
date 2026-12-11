@@ -1,0 +1,82 @@
+{
+  "result": {
+    "case_id": "TC-FULL-078",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 235,
+    "requirement": "SYS-03",
+    "module": "Deployment compatibility",
+    "title": "Kiểm tra route và migration sau triển khai trên staging an toàn",
+    "preconditions": "Bản triển khai staging có dữ liệu giả và commit được ghi nhận.",
+    "steps": "Mở health, login, tạo quote/đơn fixture, chạy smoke các vai trò; đối chiếu commit.",
+    "expected": "Ứng dụng phục vụ đúng commit; migration thành công; smoke chức năng trọng yếu đạt.",
+    "priority": "High",
+    "status": "PARTIAL",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:30:32.656162+00:00",
+    "finished_utc": "2026-12-11T01:30:35.165668+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "3 assertions; 3 HTTP records.",
+    "remaining": "Chỉ smoke ứng dụng local đúng checkout; chưa có remote staging deployment/commit endpoint và provider sandbox được triển khai.",
+    "assertions": [
+      {
+        "name": "local authenticated customer route smoke",
+        "pass_": true
+      },
+      {
+        "name": "local authenticated shipper route smoke",
+        "pass_": true
+      },
+      {
+        "name": "local authenticated admin route smoke",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-078.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-078",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:30:32.656162+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "local authenticated customer route smoke",
+        "pass_": true
+      },
+      {
+        "name": "local authenticated shipper route smoke",
+        "pass_": true
+      },
+      {
+        "name": "local authenticated admin route smoke",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "/?page=customer&view=dashboard",
+        "status": 200,
+        "response_sha256": "7d3e39822600c8f7aa7be9dc790ccef071ef78ccbf3f5d903987ee01c34858cb"
+      },
+      {
+        "path": "/?page=shipper&view=offers",
+        "status": 200,
+        "response_sha256": "fd2df5c922953966fcd433d07f626bff00d38dcb5dcf02012262d2b85245d7a8"
+      },
+      {
+        "path": "/?page=admin&view=payments",
+        "status": 200,
+        "response_sha256": "51945c5672981d38b74abcb1b1b16193a86acb0f5338bfd437ebc0d52d387a1a"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "coverage_limit": "Local checkout smoke only; no remote staging deployment or provider sandbox deployment proof.",
+    "finished_utc": "2026-12-11T01:30:35.165668+00:00"
+  }
+}

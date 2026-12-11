@@ -1,0 +1,125 @@
+{
+  "result": {
+    "case_id": "TC-FULL-003",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 160,
+    "requirement": "AUTH-01",
+    "module": "Authentication",
+    "title": "Từ chối đăng ký trùng định danh",
+    "preconditions": "Email hoặc số điện thoại đã tồn tại.",
+    "steps": "Đăng ký lại với email trùng, số điện thoại trùng và cả hai trùng.",
+    "expected": "Từ chối nhất quán; không tạo bản ghi kép; response không tiết lộ dữ liệu nhạy cảm ngoài chính sách.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:46:35.008960+00:00",
+    "finished_utc": "2026-12-10T16:46:37.454185+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "7 assertions; 3 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "POST auth/register.php: expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/register.php: expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/register.php: expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "duplicate identity creates no account",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-003.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-003",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-10T16:46:35.008960+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "POST auth/register.php: expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/register.php: expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST auth/register.php: expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "duplicate identity creates no account",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "auth/register.php",
+        "method": "POST",
+        "status": 409,
+        "response_keys": [
+          "error"
+        ],
+        "response_sha256": "12f1a5b66f438ed6807462a4e7edc247fd524a072d7947596a55248e61dab85c"
+      },
+      {
+        "path": "auth/register.php",
+        "method": "POST",
+        "status": 409,
+        "response_keys": [
+          "error"
+        ],
+        "response_sha256": "12f1a5b66f438ed6807462a4e7edc247fd524a072d7947596a55248e61dab85c"
+      },
+      {
+        "path": "auth/register.php",
+        "method": "POST",
+        "status": 409,
+        "response_keys": [
+          "error"
+        ],
+        "response_sha256": "12f1a5b66f438ed6807462a4e7edc247fd524a072d7947596a55248e61dab85c"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-10T16:46:37.454185+00:00"
+  }
+}

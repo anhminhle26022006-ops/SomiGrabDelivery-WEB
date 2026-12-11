@@ -1,0 +1,7 @@
+[Fri Dec 11 08:24:12 2026] PHP 8.3.37 Development Server (http://127.0.0.1:3093) started
+[Fri Dec 11 08:24:13 2026] 127.0.0.1:63205 Accepted
+[Fri Dec 11 08:24:13 2026] 127.0.0.1:63205 Closing
+[Fri Dec 11 08:24:13 2026] 127.0.0.1:63206 Accepted
+[Fri Dec 11 08:24:13 2026] [SOMI API ERROR] RuntimeException sqlstate=unknown category=unclassified
+[Fri Dec 11 08:24:13 2026] 127.0.0.1:63206 [500]: POST /public/api/auth/login.php
+[Fri Dec 11 08:24:13 2026] 127.0.0.1:63206 Closing

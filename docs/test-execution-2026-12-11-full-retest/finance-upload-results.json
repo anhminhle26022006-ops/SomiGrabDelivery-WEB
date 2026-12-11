@@ -1,0 +1,19 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "suites": [
+    {
+      "name": "finance-upload",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:21:12.886372+00:00",
+      "finished_utc": "2026-12-11T01:21:16.441893+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "node",
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\finance-upload.cjs"
+      ],
+      "stdout": "finance-upload.stdout.log",
+      "stderr": "finance-upload.stderr.log"
+    }
+  ]
+}

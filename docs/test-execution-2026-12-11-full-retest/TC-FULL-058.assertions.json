@@ -1,0 +1,36 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "aggregate includes paid money only, excludes pending\/failed",
+            "pass": true
+        },
+        {
+            "name": "all three statuses listed",
+            "pass": true
+        },
+        {
+            "name": "finance filters pending order state",
+            "pass": true
+        },
+        {
+            "name": "finance rows preserve order\/payment\/currency linkage",
+            "pass": true
+        },
+        {
+            "name": "finance rows preserve order\/payment\/currency linkage",
+            "pass": true
+        },
+        {
+            "name": "finance rows preserve order\/payment\/currency linkage",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        }
+    ]
+}

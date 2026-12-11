@@ -1,0 +1,155 @@
+{
+  "result": {
+    "case_id": "TC-FULL-054",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 211,
+    "requirement": "ADM-02",
+    "module": "Admin policies",
+    "title": "Sửa chính sách giá và kiểm tra hiệu lực",
+    "preconditions": "Có policy hiện hành và policy mới trong fixture.",
+    "steps": "Đọc policy; cập nhật giá trị hợp lệ/sai; tạo quote trước/sau cập nhật.",
+    "expected": "Policy sai bị từ chối; quote dùng đúng phiên bản; giữ lại lịch sử cấu hình.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:32.864074+00:00",
+    "finished_utc": "2026-12-10T16:41:43.302565+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Policy validation/activation/revision có lịch sử; quote/order dùng policy tương ứng và không sửa giá snapshot của đơn cũ.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "earning revisions do not overlap",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "score revisions do not overlap",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "new policy requires activation",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "one active pricing policy",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PRICING_CONTEXT_UNAVAILABLE (actual PRICING_CONTEXT_UNAVAILABLE)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "PRICING_NOT_CONFIGURED (actual PRICING_NOT_CONFIGURED)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "PRICING_NOT_CONFIGURED (actual PRICING_NOT_CONFIGURED)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "policy edit before create does not reprice quote",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "policy edits do not change existing order",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "Vietnamese account can select the independent USD price policy",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "new currency selection preserves existing order currency",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "one approved policy per currency",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "pricing release audited",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "pricing release preserves historical order snapshot",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "new rule active in both currencies",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "new order persists unit rates",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "old paid order unchanged by new rule",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "new policy release audit",
+        "pass": true,
+        "source": "customer_orders"
+      }
+    ],
+    "evidence": [
+      "person1_backend.stdout.log",
+      "person1_backend.stderr.log",
+      "person1_backend.assertions.json",
+      "customer_orders.stdout.log",
+      "customer_orders.stderr.log",
+      "customer_orders.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "person1_backend",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:37.297612+00:00",
+        "finished_utc": "2026-12-10T16:41:43.302565+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/person1_backend.php"
+        ],
+        "stdout": "person1_backend.stdout.log",
+        "stderr": "person1_backend.stderr.log"
+      },
+      {
+        "name": "customer_orders",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:32.864074+00:00",
+        "finished_utc": "2026-12-10T16:41:37.294388+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/customer_orders.php"
+        ],
+        "stdout": "customer_orders.stdout.log",
+        "stderr": "customer_orders.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

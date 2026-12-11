@@ -1,0 +1,232 @@
+{
+  "result": {
+    "case_id": "TC-FULL-015",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 172,
+    "requirement": "CUS-01",
+    "module": "Customer",
+    "title": "Từ chối tọa độ và địa chỉ vượt biên",
+    "preconditions": "Payload có latitude/longitude thiếu, sai kiểu hoặc ngoài giới hạn.",
+    "steps": "Gửi từng payload tới API địa chỉ/quote.",
+    "expected": "Validation từ chối payload; không ghi tọa độ sai vào hồ sơ/đơn.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:46:59.922751+00:00",
+    "finished_utc": "2026-12-10T16:47:01.856319+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "15 assertions; 7 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "invalid coordinates never persisted",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-015.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-015",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-10T16:46:59.922751+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST customer/addresses.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "invalid coordinates never persisted",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "customer/addresses.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+      },
+      {
+        "path": "customer/addresses.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "fe9a61d3ec6c835bf5fa54877958af7e67563695994655d50c3b82a33892785b"
+      },
+      {
+        "path": "customer/addresses.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+      },
+      {
+        "path": "customer/addresses.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+      },
+      {
+        "path": "customer/addresses.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "fe9a61d3ec6c835bf5fa54877958af7e67563695994655d50c3b82a33892785b"
+      },
+      {
+        "path": "customer/addresses.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "fe9a61d3ec6c835bf5fa54877958af7e67563695994655d50c3b82a33892785b"
+      },
+      {
+        "path": "customer/addresses.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "da8d1663d6006e87a7b351412afdf3111880599766d111fd2b077143ed1d0c67"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-10T16:47:01.856319+00:00"
+  }
+}

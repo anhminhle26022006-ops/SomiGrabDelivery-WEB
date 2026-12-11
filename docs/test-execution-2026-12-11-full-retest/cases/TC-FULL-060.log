@@ -1,0 +1,323 @@
+{
+  "result": {
+    "case_id": "TC-FULL-060",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 217,
+    "requirement": "ADM-03",
+    "module": "Admin bank",
+    "title": "Duyệt tài khoản ngân hàng và đối soát payout",
+    "preconditions": "Tài khoản bank pending/invalid; payout với số liệu fixture.",
+    "steps": "Duyệt/từ chối; đối soát; thử cập nhật bởi role không hợp lệ.",
+    "expected": "Thông tin bank được mask; quyết định có actor; số dư và trạng thái payout khớp.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:42:02.975206+00:00",
+    "finished_utc": "2026-12-11T01:21:16.441893+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Bank approval, OTP/masking/owner guards; payout cần đúng amount/currency/evidence và actor được phép.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "PERMISSION_DENIED got PERMISSION_DENIED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "no payout without verified bank",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "audited bank destination decrypts encrypted envelope",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "PERMISSION_DENIED got PERMISSION_DENIED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank access audited without logging account number",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "PERMISSION_DENIED got PERMISSION_DENIED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "proof reconciles exactly once",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "PAYOUT_CONFLICT got PAYOUT_CONFLICT",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "payout audit once",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "direct admin read requires permissions and audit",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "manual worker reserves payout",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "returned payout only after refund settled",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank request requires current password",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank OTP queued, never exposed",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank request idempotent",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank OTP encrypted and account masked in email",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank OTP confirms replacement",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "exactly one current bank account",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "own bank API masks number",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "owner can view full bank number to edit",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "changed bank waits for admin review",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "consumed bank change payload purged",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "expired/blocked OTP never replaces bank",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "retry never creates a second payout",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank password comparison does not silently trim",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank supports exact password including leading/trailing spaces",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "admin bank list retains leading zeros",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "bank list excludes ciphertext",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "customer bank visible before a refund exists",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "admin receiving bank is included",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "assigned shipper bank visible before payout creation",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "bank review persisted",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "one unreadable legacy bank does not break bank list",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "expected BANK_REENTRY_REQUIRED, got BANK_REENTRY_REQUIRED",
+        "pass": true,
+        "source": "admin_finance"
+      },
+      {
+        "name": "admin bank list retains leading zeros",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "bank list excludes ciphertext",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "customer bank visible before a refund exists",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "admin receiving bank is included",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "assigned shipper bank visible before payout creation",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "bank review persisted",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "expected BANK_REVIEW_REQUIRED, got BANK_REVIEW_REQUIRED",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "one unreadable legacy bank does not break bank list",
+        "pass": true,
+        "source": "finance-upload"
+      },
+      {
+        "name": "expected BANK_REENTRY_REQUIRED, got BANK_REENTRY_REQUIRED",
+        "pass": true,
+        "source": "finance-upload"
+      }
+    ],
+    "evidence": [
+      "person3_backend.supplement.stdout.log",
+      "person3_backend.supplement.stderr.log",
+      "person3_backend.supplement.assertions.json.jsonl",
+      "admin_finance.stdout.log",
+      "admin_finance.stderr.log",
+      "admin_finance.assertions.json",
+      "finance-upload.stdout.log",
+      "finance-upload.stderr.log",
+      "finance-upload.assertions.json",
+      "bank-browser.stdout.log",
+      "bank-browser.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "person3_backend.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:51:02.425269+00:00",
+        "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+        ],
+        "stdout": "person3_backend.supplement.stdout.log",
+        "stderr": "person3_backend.supplement.stderr.log"
+      },
+      {
+        "name": "admin_finance",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:02.975206+00:00",
+        "finished_utc": "2026-12-10T16:42:07.189681+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/admin_finance.php"
+        ],
+        "stdout": "admin_finance.stdout.log",
+        "stderr": "admin_finance.stderr.log"
+      },
+      {
+        "name": "finance-upload",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-11T01:21:12.886372+00:00",
+        "finished_utc": "2026-12-11T01:21:16.441893+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "node",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\finance-upload.cjs"
+        ],
+        "stdout": "finance-upload.stdout.log",
+        "stderr": "finance-upload.stderr.log"
+      },
+      {
+        "name": "bank-browser",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:49:15.663184+00:00",
+        "finished_utc": "2026-12-10T16:50:09.738268+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "node",
+          "tests/.runtime/system-bank_account_browser.cjs"
+        ],
+        "stdout": "bank-browser.stdout.log",
+        "stderr": "bank-browser.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

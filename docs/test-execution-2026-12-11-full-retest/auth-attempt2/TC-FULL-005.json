@@ -1,0 +1,103 @@
+{
+  "case_id": "TC-FULL-005",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:44:18.759032+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST auth/verify-phone.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/verify-email-code.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/register.php: expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/verify-phone.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/verify-phone.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "wrong/expired phone cannot verify",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "auth/verify-phone.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "6d23a392b966d064b3b900740c72a990e0d4c41f809f14151ad8b64b9e01c195"
+    },
+    {
+      "path": "auth/verify-email-code.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "9550c65abd2cf26d6727134edc4385d23db5694ec77df7b62985fcdafe7f0909"
+    },
+    {
+      "path": "auth/register.php",
+      "method": "POST",
+      "status": 201,
+      "response_keys": [
+        "status",
+        "delivery_mode",
+        "demo_code"
+      ],
+      "response_sha256": "99e0cb684df1dba8d64a8f2704765741624b8a69976da6aa062129c7ddae9e80"
+    },
+    {
+      "path": "auth/verify-phone.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "4a6994033f804e8a8a833e6c4baba915630799484986363d5dd11b3dbfec47b4"
+    },
+    {
+      "path": "auth/verify-phone.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "8e8abccbfb340198068b2541d1880e38e87f27497ebaf132d30a1ebb61226656"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:44:21.866061+00:00"
+}

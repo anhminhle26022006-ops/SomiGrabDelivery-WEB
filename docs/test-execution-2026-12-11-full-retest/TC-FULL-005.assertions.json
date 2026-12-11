@@ -1,0 +1,40 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "wrong email OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "expired email OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "invalid email OTP cannot verify",
+            "pass": true
+        },
+        {
+            "name": "consumed email OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "email verification time unchanged on replay",
+            "pass": true
+        },
+        {
+            "name": "wrong phone OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "expired phone OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "consumed phone OTP rejected",
+            "pass": true
+        }
+    ]
+}

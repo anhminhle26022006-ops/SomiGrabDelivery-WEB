@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Documents\SOMI-Grab-Delivery-Web\tests\person3_upload_http.py", line 55, in <module>
+    assert upload(pdf, 403, purpose='KYC')['code'] == 'SHIPPER_REQUIRED'; checks += 1
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Documents\SOMI-Grab-Delivery-Web\tests\person3_upload_http.py", line 32, in upload
+    assert response.status == expected, (response.status, result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (200, {'file_id': '1', 'mime_type': 'application/pdf', 'byte_size': 51, 'checksum_sha256': 'eadef7418e14af08d4dab416d408d94121199f49e60eed1caa7a6bec3b16ebe0', 'download_hash': 'eadef7418e14af08d4dab416d408d94121199f49e60eed1caa7a6bec3b16ebe0', 'download_size': 51, 'deleted_count': 1, 'object_removed': True, 'orphans_removed': 0})

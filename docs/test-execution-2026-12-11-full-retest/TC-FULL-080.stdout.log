@@ -1,0 +1,71 @@
+{
+    "case_id": "TC-FULL-080",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments\/email",
+    "started_utc": "2026-12-11T01:26:37+00:00",
+    "coverage_limit": "Two synthetic users per role; real SQL\/service ownership guards. HTTP guards additionally covered elsewhere; staging UI privacy matrix not executed.",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:26:43+00:00",
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "two customers list only their own orders",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "rejected cross-customer actions leave target unchanged",
+            "pass": true
+        },
+        {
+            "name": "expected OFFER_NOT_FOUND, got OFFER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "foreign shipper accept creates no assignment",
+            "pass": true
+        },
+        {
+            "name": "own shipper may sign KYC",
+            "pass": true
+        },
+        {
+            "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "two admins see only own notifications",
+            "pass": true
+        },
+        {
+            "name": "expected NOTIFICATION_NOT_FOUND, got NOTIFICATION_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "foreign admin notification unchanged",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        }
+    ],
+    "checks": 15
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "TC-FULL-077",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:24:11.991233+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "/?page=auth: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "HTML/API errors contain no secret, stack or database config",
+      "pass_": true
+    },
+    {
+      "name": "/public/api/auth/login.php: expected 500, got 500",
+      "pass_": true
+    },
+    {
+      "name": "HTML/API errors contain no secret, stack or database config",
+      "pass_": true
+    },
+    {
+      "name": "missing provider config gives safe error before outbound transport",
+      "pass_": true
+    },
+    {
+      "name": "server diagnostic log excludes canary/DSN",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "/?page=auth",
+      "method": "GET",
+      "status": 200,
+      "response_sha256": "69947a4f9d1cb90adb1cfefed8e03e20109aae083598f50d48963ebdc61de34c"
+    },
+    {
+      "path": "/public/api/auth/login.php",
+      "method": "POST",
+      "status": 500,
+      "response_sha256": "7dbe623c3d7ebe34c7c7332c5ec37c3cf6f9008ed174e3815ae0e3ac286bf23a"
+    }
+  ],
+  "scope": "Actual loopback startup/login with missing DB configuration; injected provider configuration; no external network",
+  "finished_utc": "2026-12-11T01:24:13.942689+00:00"
+}

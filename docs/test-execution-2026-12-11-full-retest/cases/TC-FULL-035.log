@@ -1,0 +1,174 @@
+{
+  "result": {
+    "case_id": "TC-FULL-035",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 192,
+    "requirement": "SHP-01",
+    "module": "Shipper",
+    "title": "Thêm và thay đổi tài khoản ngân hàng shipper",
+    "preconditions": "Shipper có tài khoản chưa xác minh và dữ liệu ngân hàng sai.",
+    "steps": "Thêm/sửa tài khoản; kiểm tra masking; thử người khác đọc.",
+    "expected": "Dữ liệu nhạy cảm được bảo vệ/mask; validation hoạt động; không lộ cho vai trò khác.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:49:15.663184+00:00",
+    "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Đổi bank cần mật khẩu/OTP; mã sai/hết hạn/dùng lại, owner sai và số 0 đầu được kiểm tra. Owner được xem số đầy đủ theo contract hiện tại; người khác không được đọc.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "no payout without verified bank",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "audited bank destination decrypts encrypted envelope",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank access audited without logging account number",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank request requires current password",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank OTP queued, never exposed",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank request idempotent",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank OTP encrypted and account masked in email",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "wrong OTP rejected",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "failed OTP attempt committed",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "REQUEST_NOT_FOUND got REQUEST_NOT_FOUND",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank OTP confirms replacement",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "OTP confirmation replay no new account",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "exactly one current bank account",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "own bank API masks number",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "owner can view full bank number to edit",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "changed bank waits for admin review",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "consumed bank change payload purged",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "OTP_EXPIRED got OTP_EXPIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "OTP_EXPIRED got OTP_EXPIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "expired/blocked OTP never replaces bank",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank password comparison does not silently trim",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "bank supports exact password including leading/trailing spaces",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      }
+    ],
+    "evidence": [
+      "person3_backend.supplement.stdout.log",
+      "person3_backend.supplement.stderr.log",
+      "person3_backend.supplement.assertions.json.jsonl",
+      "bank-browser.stdout.log",
+      "bank-browser.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "person3_backend.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:51:02.425269+00:00",
+        "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+        ],
+        "stdout": "person3_backend.supplement.stdout.log",
+        "stderr": "person3_backend.supplement.stderr.log"
+      },
+      {
+        "name": "bank-browser",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:49:15.663184+00:00",
+        "finished_utc": "2026-12-10T16:50:09.738268+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "node",
+          "tests/.runtime/system-bank_account_browser.cjs"
+        ],
+        "stdout": "bank-browser.stdout.log",
+        "stderr": "bank-browser.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

@@ -1,0 +1,16 @@
+{
+    "assertions": [
+        {
+            "name": "normalize geocode result",
+            "pass": true
+        },
+        {
+            "name": "provider empty stays empty",
+            "pass": true
+        },
+        {
+            "name": "expected PLACES_UNAVAILABLE, got PLACES_UNAVAILABLE",
+            "pass": true
+        }
+    ]
+}

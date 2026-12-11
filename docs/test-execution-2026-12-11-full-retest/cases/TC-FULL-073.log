@@ -1,0 +1,1260 @@
+{
+  "result": {
+    "case_id": "TC-FULL-073",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 230,
+    "requirement": "SYS-02",
+    "module": "Responsive UI",
+    "title": "Kiểm tra trang chính desktop, tablet và mobile",
+    "preconditions": "Viewport 1440, 768 và 390 px; trạng thái loading/empty/error.",
+    "steps": "Mở trang dashboard, create/order, shipper offers, admin finance và chatbot ở từng viewport.",
+    "expected": "Không tràn ngang hoặc che nút thao tác chính; trạng thái rỗng/lỗi đọc được.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "UI_MATRIX",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": null,
+    "finished_utc": null,
+    "scope": "Actual templates/CSS/JS; synthetic API responses; accessibility automated labels/tab only, no screen-reader verification",
+    "actual_result": "72/72 tổ hợp: 8 trang × 3 viewport 1440/768/390 × loading/empty/error; không tràn ngang hoặc JS error. Đã xem mẫu screenshot create mobile, finance tablet và offers mobile.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "customer/dashboard/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/768/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/dashboard/390/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/768/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/create/390/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/768/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/order/390/error",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/768/error",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "shipper/offers/390/error",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/768/error",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "admin/payments/390/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/768/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/assistant/390/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/768/error",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "customer/review/390/error",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/1440/loading",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/1440/empty",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/1440/error",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/768/loading",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/768/empty",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/768/error",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/390/loading",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/390/empty",
+        "pass_": true
+      },
+      {
+        "name": "shipper/support/390/error",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "full-ui/summary.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "total": 72,
+    "passed": 72,
+    "rows": [
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-1440-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-1440-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-1440-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-768-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-768-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-768-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-390-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-390-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "dashboard",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-dashboard-390-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-1440-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-1440-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-1440-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-768-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-768-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-768-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-390-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-390-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "create",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-create-390-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-1440-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-1440-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-1440-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-768-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-768-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-768-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-390-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-390-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "order",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-order-390-error.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-1440-loading.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-1440-empty.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-1440-error.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-768-loading.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-768-empty.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-768-error.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-390-loading.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-390-empty.png"
+      },
+      {
+        "role": "shipper",
+        "view": "offers",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "shipper-offers-390-error.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-1440-loading.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-1440-empty.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-1440-error.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-768-loading.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-768-empty.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-768-error.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-390-loading.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-390-empty.png"
+      },
+      {
+        "role": "admin",
+        "view": "payments",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "admin-payments-390-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-1440-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-1440-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-1440-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-768-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-768-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-768-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-390-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-390-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "assistant",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-assistant-390-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-1440-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-1440-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-1440-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-768-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-768-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-768-error.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-390-loading.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-390-empty.png"
+      },
+      {
+        "role": "customer",
+        "view": "review",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "customer-review-390-error.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 1440,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-1440-loading.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 1440,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-1440-empty.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 1440,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-1440-error.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 768,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-768-loading.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 768,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-768-empty.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 768,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-768-error.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 390,
+        "state": "loading",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-390-loading.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 390,
+        "state": "empty",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-390-empty.png"
+      },
+      {
+        "role": "shipper",
+        "view": "support",
+        "width": 390,
+        "state": "error",
+        "pass": true,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390
+        },
+        "js_errors": [],
+        "screenshot": "shipper-support-390-error.png"
+      }
+    ]
+  }
+}

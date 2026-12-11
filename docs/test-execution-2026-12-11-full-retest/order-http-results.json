@@ -1,0 +1,503 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "cases": [
+    {
+      "case_id": "TC-FULL-016",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:29:43.567438+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "PHP Fatal error:  Uncaught PDOException: SQLSTATE[22P02]: Invalid text representation: 7 ERROR:  invalid input syntax for type boolean: \"\"\nCONTEXT:  unnamed portal parameter $4 = '' in D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\query.php:4\nStack trace:\n#0 D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\query.php(4): PDOStatement->execute(Array)\n#1 {main}\n  thrown in D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\query.php on line 4\n",
+      "finished_utc": "2026-12-11T01:29:47.389170+00:00"
+    },
+    {
+      "case_id": "TC-FULL-017",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:29:47.460794+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "category 8, weight 1: independent Decimal policy calculation",
+          "pass_": true
+        },
+        {
+          "name": "category 8, weight 3: independent Decimal policy calculation",
+          "pass_": true
+        },
+        {
+          "name": "category 8, weight 5: independent Decimal policy calculation",
+          "pass_": true
+        },
+        {
+          "name": "category 8, weight 3.5: independent Decimal policy calculation",
+          "pass_": true
+        },
+        {
+          "name": "category 9, weight 1: independent Decimal policy calculation",
+          "pass_": true
+        },
+        {
+          "name": "category 9, weight 3: independent Decimal policy calculation",
+          "pass_": true
+        },
+        {
+          "name": "category 9, weight 5: independent Decimal policy calculation",
+          "pass_": true
+        },
+        {
+          "name": "category 9, weight 3.5: independent Decimal policy calculation",
+          "pass_": true
+        }
+      ],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "quotes": [
+        {
+          "category": 8,
+          "weight": "1",
+          "currency": "VND",
+          "total_minor": "31200",
+          "expected": 31200
+        },
+        {
+          "category": 8,
+          "weight": "3",
+          "currency": "VND",
+          "total_minor": "31200",
+          "expected": 31200
+        },
+        {
+          "category": 8,
+          "weight": "5",
+          "currency": "VND",
+          "total_minor": "37200",
+          "expected": 37200
+        },
+        {
+          "category": 8,
+          "weight": "3.5",
+          "currency": "VND",
+          "total_minor": "32700",
+          "expected": 32700
+        },
+        {
+          "category": 9,
+          "weight": "1",
+          "currency": "VND",
+          "total_minor": "31200",
+          "expected": 31200
+        },
+        {
+          "category": 9,
+          "weight": "3",
+          "currency": "VND",
+          "total_minor": "31200",
+          "expected": 31200
+        },
+        {
+          "category": 9,
+          "weight": "5",
+          "currency": "VND",
+          "total_minor": "37200",
+          "expected": 37200
+        },
+        {
+          "category": 9,
+          "weight": "3.5",
+          "currency": "VND",
+          "total_minor": "32700",
+          "expected": 32700
+        }
+      ],
+      "finished_utc": "2026-12-11T01:30:03.639254+00:00"
+    },
+    {
+      "case_id": "TC-FULL-020",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:30:03.641713+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "independent currency VND",
+          "pass_": true
+        },
+        {
+          "name": "positive server price VND",
+          "pass_": true
+        },
+        {
+          "name": "independent currency USD",
+          "pass_": true
+        },
+        {
+          "name": "positive server price USD",
+          "pass_": true
+        },
+        {
+          "name": "currency selection preserves account language",
+          "pass_": true
+        }
+      ],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-11T01:30:07.173457+00:00"
+    },
+    {
+      "case_id": "TC-FULL-021",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:30:07.175949+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "orders POST expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/orders.php?id=5: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "one order uses exact server quote total and unpaid state",
+          "pass_": true
+        },
+        {
+          "name": "initial order history exists",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "retry returns same order",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 201,
+          "code": null
+        },
+        {
+          "path": "customer/orders.php?id=5",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "order"
+          ],
+          "response_sha256": "7970b639c55e7a1984cbe884ea1e1a64a66e0f381e4828b3ffa557711bb2e0dd"
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 200,
+          "code": null
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-11T01:30:09.589594+00:00"
+    },
+    {
+      "case_id": "TC-FULL-022",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:30:09.591665+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "orders POST expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 422, got 422",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "tampered fields/foreign quote create no order",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 422,
+          "code": "INVALID_FIELDS"
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 422,
+          "code": "INVALID_FIELDS"
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 422,
+          "code": "INVALID_FIELDS"
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 404,
+          "code": "QUOTE_NOT_FOUND"
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 404,
+          "code": "QUOTE_NOT_FOUND"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-11T01:30:14.972484+00:00"
+    },
+    {
+      "case_id": "TC-FULL-024",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:30:14.975449+00:00",
+      "status": "FAIL",
+      "assertions": [
+        {
+          "name": "orders POST expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/orders.php?id=5: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/orders.php?id=6: expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/orders.php?id=5: expected 404, got 404",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        },
+        {
+          "name": "GET customer/orders.php?limit=100: expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "response excludes password/hash/DSN/stack",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 201,
+          "code": null
+        },
+        {
+          "path": "customer/orders.php?id=5",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "order"
+          ],
+          "response_sha256": "7970b639c55e7a1984cbe884ea1e1a64a66e0f381e4828b3ffa557711bb2e0dd"
+        },
+        {
+          "path": "customer/orders.php?id=6",
+          "method": "GET",
+          "status": 404,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "7a7bcc5eb1993e3025a2a99bb224e4e69c28854c4b83c548ce10439887e8fdca"
+        },
+        {
+          "path": "customer/orders.php?id=5",
+          "method": "GET",
+          "status": 404,
+          "response_keys": [
+            "code",
+            "error"
+          ],
+          "response_sha256": "7a7bcc5eb1993e3025a2a99bb224e4e69c28854c4b83c548ce10439887e8fdca"
+        },
+        {
+          "path": "customer/orders.php?limit=100",
+          "method": "GET",
+          "status": 200,
+          "response_keys": [
+            "items",
+            "next_before_id"
+          ],
+          "response_sha256": "f2461dd4ecfcb551f60cc242478084c1bd536cba88c0948e80c8291abfba3a46"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'customer_id'",
+      "finished_utc": "2026-12-11T01:30:19.085277+00:00"
+    },
+    {
+      "case_id": "TC-FULL-025",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:30:19.087619+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "orders POST expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "unassigned order cancellable",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 200, got 200",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 409, got 409",
+          "pass_": true
+        },
+        {
+          "name": "invalid SHIPPER_ASSIGNED cancellation preserves state",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 201, got 201",
+          "pass_": true
+        },
+        {
+          "name": "orders POST expected 409, got 409",
+          "pass_": true
+        },
+        {
+          "name": "invalid DELIVERED cancellation preserves state",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 201,
+          "code": null
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 200,
+          "code": null
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 200,
+          "code": null
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 201,
+          "code": null
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 409,
+          "code": "ORDER_NOT_CANCELLABLE"
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 201,
+          "code": null
+        },
+        {
+          "path": "customer/orders.php",
+          "method": "POST",
+          "status": 409,
+          "code": "ORDER_NOT_CANCELLABLE"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "finished_utc": "2026-12-11T01:30:32.652500+00:00"
+    },
+    {
+      "case_id": "TC-FULL-078",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:30:32.656162+00:00",
+      "status": "PASS",
+      "assertions": [
+        {
+          "name": "local authenticated customer route smoke",
+          "pass_": true
+        },
+        {
+          "name": "local authenticated shipper route smoke",
+          "pass_": true
+        },
+        {
+          "name": "local authenticated admin route smoke",
+          "pass_": true
+        }
+      ],
+      "http": [
+        {
+          "path": "/?page=customer&view=dashboard",
+          "status": 200,
+          "response_sha256": "7d3e39822600c8f7aa7be9dc790ccef071ef78ccbf3f5d903987ee01c34858cb"
+        },
+        {
+          "path": "/?page=shipper&view=offers",
+          "status": 200,
+          "response_sha256": "fd2df5c922953966fcd433d07f626bff00d38dcb5dcf02012262d2b85245d7a8"
+        },
+        {
+          "path": "/?page=admin&view=payments",
+          "status": 200,
+          "response_sha256": "51945c5672981d38b74abcb1b1b16193a86acb0f5338bfd437ebc0d52d387a1a"
+        }
+      ],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "coverage_limit": "Local checkout smoke only; no remote staging deployment or provider sandbox deployment proof.",
+      "finished_utc": "2026-12-11T01:30:35.165668+00:00"
+    }
+  ]
+}

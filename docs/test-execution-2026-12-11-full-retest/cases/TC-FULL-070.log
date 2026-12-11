@@ -1,0 +1,46 @@
+{
+  "result": {
+    "case_id": "TC-FULL-070",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 227,
+    "requirement": "SYS-01",
+    "module": "File uploads",
+    "title": "Kiểm tra upload MIME, kích thước và tên file",
+    "preconditions": "Payload có tên path traversal, MIME giả, file quá lớn và file hợp lệ.",
+    "steps": "Gửi từng file qua endpoint upload được hỗ trợ.",
+    "expected": "Tên file được chuẩn hóa; loại file/kích thước kiểm tra server-side; không thực thi nội dung.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:19:15.559949+00:00",
+    "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Multipart thật: basename chuẩn hóa ../../fixture.pdf; sniff MIME server-side; file script/rỗng/quá 5 MiB bị chặn; hash tải về khớp, object bị xóa sau retention.",
+    "remaining": "",
+    "assertions": [],
+    "evidence": [
+      "upload-adapted.stdout.log",
+      "upload-adapted.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "upload-adapted",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-11T01:19:15.559949+00:00",
+        "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "C:\\Users\\My PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\upload-adapted.py"
+        ],
+        "stdout": "upload-adapted.stdout.log",
+        "stderr": "upload-adapted.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

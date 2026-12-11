@@ -1,0 +1,72 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "unconfirmed payment never reaches shipper",
+            "pass": true
+        },
+        {
+            "name": "confirmed immediate order appears through polling without worker",
+            "pass": true
+        },
+        {
+            "name": "shipper accepts paid customer order",
+            "pass": true
+        },
+        {
+            "name": "accept retry is idempotent",
+            "pass": true
+        },
+        {
+            "name": "customer order status reflects accepted delivery",
+            "pass": true
+        },
+        {
+            "name": "future paid appointment does not match or time out early",
+            "pass": true
+        },
+        {
+            "name": "worker excludes appointments outside matching window",
+            "pass": true
+        },
+        {
+            "name": "shipper polling excludes future appointments",
+            "pass": true
+        },
+        {
+            "name": "worker finds due appointment",
+            "pass": true
+        },
+        {
+            "name": "due appointment matches despite payment two hours ago",
+            "pass": true
+        },
+        {
+            "name": "shipper receives scheduled pickup time",
+            "pass": true
+        },
+        {
+            "name": "scheduled delivery can be accepted",
+            "pass": true
+        },
+        {
+            "name": "cancellation email explains reason without claiming a completed refund",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        }
+    ]
+}

@@ -1,0 +1,107 @@
+{
+  "result": {
+    "case_id": "TC-FULL-068",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 225,
+    "requirement": "OPS-01",
+    "module": "Weather integration",
+    "title": "Thời tiết provider thành công, timeout và cache",
+    "preconditions": "Provider mock trả dữ liệu hợp lệ, lỗi và timeout.",
+    "steps": "Gọi weather ở customer/admin; kiểm tra cache và giới hạn request.",
+    "expected": "UI/API suy giảm an toàn; không làm hỏng tạo quote/đơn; cache gắn đúng địa điểm/thời gian.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:22:12+00:00",
+    "finished_utc": "2026-12-11T01:22:13+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "8 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "five-minute cache hit for centre",
+        "pass": true
+      },
+      {
+        "name": "five-minute cache hit for east",
+        "pass": true
+      },
+      {
+        "name": "five-minute cache hit for south",
+        "pass": true
+      },
+      {
+        "name": "cache scoped separately to three area coordinates",
+        "pass": true
+      },
+      {
+        "name": "free weather endpoint never sends key",
+        "pass": true
+      },
+      {
+        "name": "expected WEATHER_UNAVAILABLE, got WEATHER_UNAVAILABLE",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-068.json",
+      "TC-FULL-068.stdout.log",
+      "TC-FULL-068.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-068",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:22:12+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:22:13+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "five-minute cache hit for centre",
+        "pass": true
+      },
+      {
+        "name": "five-minute cache hit for east",
+        "pass": true
+      },
+      {
+        "name": "five-minute cache hit for south",
+        "pass": true
+      },
+      {
+        "name": "cache scoped separately to three area coordinates",
+        "pass": true
+      },
+      {
+        "name": "free weather endpoint never sends key",
+        "pass": true
+      },
+      {
+        "name": "expected WEATHER_UNAVAILABLE, got WEATHER_UNAVAILABLE",
+        "pass": true
+      },
+      {
+        "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+        "pass": true
+      }
+    ],
+    "checks": 8,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

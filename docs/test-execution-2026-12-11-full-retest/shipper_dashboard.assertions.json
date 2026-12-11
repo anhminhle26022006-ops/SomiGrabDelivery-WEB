@@ -1,0 +1,88 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "today runs midnight to midnight in Vietnam time",
+            "pass": true
+        },
+        {
+            "name": "today compares with yesterday",
+            "pass": true
+        },
+        {
+            "name": "week starts on Monday",
+            "pass": true
+        },
+        {
+            "name": "month covers the calendar month",
+            "pass": true
+        },
+        {
+            "name": "late UTC evening already counts as the next day in Vietnam",
+            "pass": true
+        },
+        {
+            "name": "previous month is correct on the 31st",
+            "pass": true
+        },
+        {
+            "name": "no activity gives zero deliveries and no acceptance rate",
+            "pass": true
+        },
+        {
+            "name": "no baseline and no ratings are reported as null",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected SHIPPER_PROFILE_REQUIRED, got SHIPPER_PROFILE_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "today counts completed and returned orders separately",
+            "pass": true
+        },
+        {
+            "name": "distance only sums completed deliveries",
+            "pass": true
+        },
+        {
+            "name": "change is measured against yesterday",
+            "pass": true
+        },
+        {
+            "name": "pending offers are left out of the acceptance rate",
+            "pass": true
+        },
+        {
+            "name": "rating and reliability come from the profile",
+            "pass": true
+        },
+        {
+            "name": "yesterday has no baseline the day before",
+            "pass": true
+        },
+        {
+            "name": "a lost offer counts as decided but not accepted",
+            "pass": true
+        },
+        {
+            "name": "week runs Monday to Sunday",
+            "pass": true
+        },
+        {
+            "name": "month includes every delivery since the 1st",
+            "pass": true
+        },
+        {
+            "name": "each shipper only sees their own numbers",
+            "pass": true
+        }
+    ]
+}

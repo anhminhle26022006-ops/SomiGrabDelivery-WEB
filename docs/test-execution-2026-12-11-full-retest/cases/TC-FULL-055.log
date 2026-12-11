@@ -1,0 +1,211 @@
+{
+  "result": {
+    "case_id": "TC-FULL-055",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 212,
+    "requirement": "ADM-02",
+    "module": "Admin categories",
+    "title": "Tạo/sửa/bật/tắt danh mục kiện hàng",
+    "preconditions": "Admin có/không có quyền; danh mục đang được đơn tham chiếu.",
+    "steps": "Thêm danh mục; sửa; tắt; thử xóa danh mục đang được dùng.",
+    "expected": "Validation và quyền đúng; tham chiếu lịch sử không bị hỏng; trạng thái hiển thị đúng.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:14:21.341612+00:00",
+    "finished_utc": "2026-12-11T01:14:22.673295+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "14 assertions; 6 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "POST admin/parcel-categories.php: expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "PUT admin/parcel-categories.php?id=7: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/parcel-categories.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "category disabled",
+        "pass_": true
+      },
+      {
+        "name": "DELETE admin/parcel-categories.php?id=7: expected 405, got 405",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "historical FK preserved",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/parcel-categories.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/parcel-categories.php: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-055.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-055",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:14:21.341612+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "POST admin/parcel-categories.php: expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "PUT admin/parcel-categories.php?id=7: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/parcel-categories.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "category disabled",
+        "pass_": true
+      },
+      {
+        "name": "DELETE admin/parcel-categories.php?id=7: expected 405, got 405",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "historical FK preserved",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/parcel-categories.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/parcel-categories.php: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "admin/parcel-categories.php",
+        "method": "POST",
+        "status": 201,
+        "response_keys": [
+          "category"
+        ],
+        "response_sha256": "c56bfe809c23e7e01d9517e614e94fb436b8209d3e3e381dcd1fb26bf127b678"
+      },
+      {
+        "path": "admin/parcel-categories.php?id=7",
+        "method": "PUT",
+        "status": 200,
+        "response_keys": [
+          "category"
+        ],
+        "response_sha256": "80acbb4e3d8738f83b17bddece5d5433350965bebb635ba9d1f872c132efb82b"
+      },
+      {
+        "path": "admin/parcel-categories.php",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "items"
+        ],
+        "response_sha256": "fb823651e8b63a2f983a26c96579dd9b229a3eb12ae22f223d999ca1a1a3a595"
+      },
+      {
+        "path": "admin/parcel-categories.php?id=7",
+        "method": "DELETE",
+        "status": 405,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "36f786fa87448176cde2c12e3a5692b3dcaba6105bb25438a4bf44abceedc79a"
+      },
+      {
+        "path": "admin/parcel-categories.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "1af24c2e6a2caeecb0dec2b7d49538f9245123ba0ae2a4c3a498f19ddbf6326a"
+      },
+      {
+        "path": "admin/parcel-categories.php",
+        "method": "POST",
+        "status": 403,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:14:22.673295+00:00"
+  }
+}

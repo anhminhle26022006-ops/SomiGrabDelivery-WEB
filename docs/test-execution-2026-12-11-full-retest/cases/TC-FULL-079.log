@@ -1,0 +1,117 @@
+{
+  "result": {
+    "case_id": "TC-FULL-079",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 236,
+    "requirement": "SYS-03",
+    "module": "Full system E2E",
+    "title": "Luồng customer đặt đơn đến shipper giao và admin theo dõi",
+    "preconditions": "Staging riêng, tài khoản giả ba vai trò, payment/map/email provider sandbox.",
+    "steps": "Tạo customer; báo giá/đặt đơn; shipper nhận/giao; customer theo dõi/đánh giá; admin đọc audit.",
+    "expected": "Mỗi vai trò thấy đúng dữ liệu; order/payment/notification/review/audit nhất quán từ đầu đến cuối.",
+    "priority": "Critical",
+    "status": "PARTIAL",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:26:31+00:00",
+    "finished_utc": "2026-12-11T01:26:35+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "Local service scenario PASS: 9 assertions. Local service E2E with injected pricing/payment/mail and proof metadata; no staging deployment or browser role handoff.",
+    "remaining": "Luồng local cùng một order đã đạt qua service thật; pricing/payment/mail được inject, proof là metadata fixture. Chưa chạy staging + browser handoff ba vai trò như điều kiện Excel.",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "server quote creates one unpaid order",
+        "pass": true
+      },
+      {
+        "name": "verified fixture payment starts matching",
+        "pass": true
+      },
+      {
+        "name": "same order tracked through pickup/in-delivery/arrival",
+        "pass": true
+      },
+      {
+        "name": "same assignment completes via actual delivery service",
+        "pass": true
+      },
+      {
+        "name": "review updates actual delivering shipper",
+        "pass": true
+      },
+      {
+        "name": "delivery event produces notification on same order",
+        "pass": true
+      },
+      {
+        "name": "delivery email queued on same order",
+        "pass": true
+      },
+      {
+        "name": "admin may read audit of actual actor",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-079.json",
+      "TC-FULL-079.stdout.log",
+      "TC-FULL-079.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-079",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:26:31+00:00",
+    "order_id": 1,
+    "coverage_limit": "Local service E2E with injected pricing/payment/mail and proof metadata; no staging deployment or browser role handoff.",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:26:35+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "server quote creates one unpaid order",
+        "pass": true
+      },
+      {
+        "name": "verified fixture payment starts matching",
+        "pass": true
+      },
+      {
+        "name": "same order tracked through pickup/in-delivery/arrival",
+        "pass": true
+      },
+      {
+        "name": "same assignment completes via actual delivery service",
+        "pass": true
+      },
+      {
+        "name": "review updates actual delivering shipper",
+        "pass": true
+      },
+      {
+        "name": "delivery event produces notification on same order",
+        "pass": true
+      },
+      {
+        "name": "delivery email queued on same order",
+        "pass": true
+      },
+      {
+        "name": "admin may read audit of actual actor",
+        "pass": true
+      }
+    ],
+    "checks": 9,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

@@ -1,0 +1,303 @@
+2026-12-10 23:31:25.646 +07 [32916] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:31:25.648 +07 [32916] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:31:25.728 +07 [27792] LOG:  database system was shut down at 2026-12-10 23:31:11 +07
+2026-12-10 23:31:25.770 +07 [32916] LOG:  database system is ready to accept connections
+2026-12-10 23:32:29.906 +07 [32916] LOG:  received fast shutdown request
+2026-12-10 23:32:29.910 +07 [32916] LOG:  aborting any active transactions
+2026-12-10 23:32:29.920 +07 [32916] LOG:  background worker "logical replication launcher" (PID 3824) exited with exit code 1
+2026-12-10 23:32:29.924 +07 [9364] LOG:  shutting down
+2026-12-10 23:32:29.926 +07 [9364] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:32:29.963 +07 [9364] LOG:  checkpoint complete: wrote 37 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.016 s, total=0.039 s; sync files=10, longest=0.003 s, average=0.002 s; distance=205 kB, estimate=205 kB; lsn=0/15A7AE0, redo lsn=0/15A7AE0
+2026-12-10 23:32:30.096 +07 [32916] LOG:  database system is shut down
+2026-12-10 23:32:32.947 +07 [24708] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:32:32.948 +07 [24708] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:32:33.027 +07 [15668] LOG:  database system was shut down at 2026-12-10 23:32:29 +07
+2026-12-10 23:32:33.079 +07 [24708] LOG:  database system is ready to accept connections
+2026-12-10 23:32:53.820 +07 [24708] LOG:  received fast shutdown request
+2026-12-10 23:32:53.824 +07 [24708] LOG:  aborting any active transactions
+2026-12-10 23:32:53.869 +07 [24708] LOG:  background worker "logical replication launcher" (PID 30616) exited with exit code 1
+2026-12-10 23:32:54.709 +07 [33324] LOG:  shutting down
+2026-12-10 23:32:54.712 +07 [33324] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:32:56.016 +07 [33324] LOG:  checkpoint complete: wrote 1497 buffers (9.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.812 s, sync=0.439 s, total=1.306 s; sync files=303, longest=0.005 s, average=0.002 s; distance=13301 kB, estimate=13301 kB; lsn=0/22A5038, redo lsn=0/22A5038
+2026-12-10 23:32:59.550 +07 [24708] LOG:  database system is shut down
+2026-12-10 23:41:32.407 +07 [32296] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:41:32.410 +07 [32296] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:41:32.624 +07 [25740] LOG:  database system was shut down at 2026-12-10 23:32:55 +07
+2026-12-10 23:41:32.796 +07 [32296] LOG:  database system is ready to accept connections
+2026-12-10 23:42:57.278 +07 [32296] LOG:  received fast shutdown request
+2026-12-10 23:42:57.282 +07 [32296] LOG:  aborting any active transactions
+2026-12-10 23:42:57.296 +07 [32296] LOG:  background worker "logical replication launcher" (PID 31416) exited with exit code 1
+2026-12-10 23:42:57.300 +07 [15960] LOG:  shutting down
+2026-12-10 23:42:57.302 +07 [15960] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:42:58.120 +07 [15960] LOG:  checkpoint complete: wrote 2342 buffers (14.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.195 s, sync=0.396 s, total=0.820 s; sync files=434, longest=0.009 s, average=0.001 s; distance=41462 kB, estimate=41462 kB; lsn=0/4B22B68, redo lsn=0/4B22B68
+2026-12-10 23:42:58.851 +07 [32296] LOG:  database system is shut down
+2026-12-10 23:43:20.971 +07 [23864] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:43:20.973 +07 [23864] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:43:21.074 +07 [19960] LOG:  database system was shut down at 2026-12-10 23:42:57 +07
+2026-12-10 23:43:21.150 +07 [23864] LOG:  database system is ready to accept connections
+2026-12-10 23:43:29.905 +07 [20376] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-10 23:43:29.905 +07 [20376] DETAIL:  Key (email)=(fulltesta87cc832@qa.somi.test) already exists.
+2026-12-10 23:43:29.905 +07 [20376] STATEMENT:  INSERT INTO users
+	            (full_name, email, phone, password_hash, nationality_code, date_of_birth, gender, app_language)
+	         VALUES
+	            ($1, $2, $3, $4, $5, $6, $7, $8)
+	         RETURNING user_id
+2026-12-10 23:43:31.521 +07 [23864] LOG:  received fast shutdown request
+2026-12-10 23:43:31.525 +07 [23864] LOG:  aborting any active transactions
+2026-12-10 23:43:31.551 +07 [23864] LOG:  background worker "logical replication launcher" (PID 31888) exited with exit code 1
+2026-12-10 23:43:31.557 +07 [3260] LOG:  shutting down
+2026-12-10 23:43:31.562 +07 [3260] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:43:32.752 +07 [3260] LOG:  checkpoint complete: wrote 498 buffers (3.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.336 s, sync=0.831 s, total=1.195 s; sync files=467, longest=0.011 s, average=0.002 s; distance=3333 kB, estimate=3333 kB; lsn=0/4E63FA0, redo lsn=0/4E63FA0
+2026-12-10 23:43:33.263 +07 [23864] LOG:  database system is shut down
+2026-12-10 23:43:58.976 +07 [31600] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:43:58.979 +07 [31600] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:43:59.121 +07 [22780] LOG:  database system was shut down at 2026-12-10 23:43:32 +07
+2026-12-10 23:43:59.255 +07 [31600] LOG:  database system is ready to accept connections
+2026-12-10 23:44:14.634 +07 [7424] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-10 23:44:14.634 +07 [7424] DETAIL:  Key (email)=(fulltest765d66af@qa.somi.test) already exists.
+2026-12-10 23:44:14.634 +07 [7424] STATEMENT:  INSERT INTO users
+	            (full_name, email, phone, password_hash, nationality_code, date_of_birth, gender, app_language)
+	         VALUES
+	            ($1, $2, $3, $4, $5, $6, $7, $8)
+	         RETURNING user_id
+2026-12-10 23:44:15.381 +07 [6972] ERROR:  duplicate key value violates unique constraint "users_phone_key"
+2026-12-10 23:44:15.381 +07 [6972] DETAIL:  Key (phone)=(+84999910261) already exists.
+2026-12-10 23:44:15.381 +07 [6972] STATEMENT:  INSERT INTO users
+	            (full_name, email, phone, password_hash, nationality_code, date_of_birth, gender, app_language)
+	         VALUES
+	            ($1, $2, $3, $4, $5, $6, $7, $8)
+	         RETURNING user_id
+2026-12-10 23:44:16.103 +07 [27900] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-10 23:44:16.103 +07 [27900] DETAIL:  Key (email)=(fulltest765d66af@qa.somi.test) already exists.
+2026-12-10 23:44:16.103 +07 [27900] STATEMENT:  INSERT INTO users
+	            (full_name, email, phone, password_hash, nationality_code, date_of_birth, gender, app_language)
+	         VALUES
+	            ($1, $2, $3, $4, $5, $6, $7, $8)
+	         RETURNING user_id
+2026-12-10 23:44:30.853 +07 [31600] LOG:  received fast shutdown request
+2026-12-10 23:44:30.857 +07 [31600] LOG:  aborting any active transactions
+2026-12-10 23:44:30.879 +07 [31600] LOG:  background worker "logical replication launcher" (PID 33576) exited with exit code 1
+2026-12-10 23:44:30.880 +07 [23468] LOG:  shutting down
+2026-12-10 23:44:30.882 +07 [23468] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:44:32.329 +07 [23468] LOG:  checkpoint complete: wrote 683 buffers (4.2%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.298 s, sync=0.854 s, total=1.449 s; sync files=463, longest=0.046 s, average=0.002 s; distance=5098 kB, estimate=5098 kB; lsn=0/535E940, redo lsn=0/535E940
+2026-12-10 23:44:32.891 +07 [31600] LOG:  database system is shut down
+2026-12-10 23:46:21.954 +07 [7452] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:46:21.957 +07 [7452] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:46:22.139 +07 [33508] LOG:  database system was shut down at 2026-12-10 23:44:32 +07
+2026-12-10 23:46:22.266 +07 [7452] LOG:  database system is ready to accept connections
+2026-12-10 23:46:35.840 +07 [33428] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-10 23:46:35.840 +07 [33428] DETAIL:  Key (email)=(fulltestaebe5505@qa.somi.test) already exists.
+2026-12-10 23:46:35.840 +07 [33428] STATEMENT:  INSERT INTO users
+	            (full_name, email, phone, password_hash, nationality_code, date_of_birth, gender, app_language)
+	         VALUES
+	            ($1, $2, $3, $4, $5, $6, $7, $8)
+	         RETURNING user_id
+2026-12-10 23:46:36.445 +07 [1696] ERROR:  duplicate key value violates unique constraint "users_phone_key"
+2026-12-10 23:46:36.445 +07 [1696] DETAIL:  Key (phone)=(+84999910261) already exists.
+2026-12-10 23:46:36.445 +07 [1696] STATEMENT:  INSERT INTO users
+	            (full_name, email, phone, password_hash, nationality_code, date_of_birth, gender, app_language)
+	         VALUES
+	            ($1, $2, $3, $4, $5, $6, $7, $8)
+	         RETURNING user_id
+2026-12-10 23:46:37.158 +07 [21920] ERROR:  duplicate key value violates unique constraint "users_email_key"
+2026-12-10 23:46:37.158 +07 [21920] DETAIL:  Key (email)=(fulltestaebe5505@qa.somi.test) already exists.
+2026-12-10 23:46:37.158 +07 [21920] STATEMENT:  INSERT INTO users
+	            (full_name, email, phone, password_hash, nationality_code, date_of_birth, gender, app_language)
+	         VALUES
+	            ($1, $2, $3, $4, $5, $6, $7, $8)
+	         RETURNING user_id
+2026-12-10 23:47:05.476 +07 [7452] LOG:  received fast shutdown request
+2026-12-10 23:47:05.479 +07 [7452] LOG:  aborting any active transactions
+2026-12-10 23:47:05.480 +07 [15744] FATAL:  terminating autovacuum process due to administrator command
+2026-12-10 23:47:05.480 +07 [15744] CONTEXT:  while vacuuming block 254 of relation "pg_catalog.pg_constraint"
+2026-12-10 23:47:05.496 +07 [7452] LOG:  background worker "logical replication launcher" (PID 7880) exited with exit code 1
+2026-12-10 23:47:05.509 +07 [33572] LOG:  shutting down
+2026-12-10 23:47:05.512 +07 [33572] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:47:06.873 +07 [33572] LOG:  checkpoint complete: wrote 1284 buffers (7.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.399 s, sync=0.774 s, total=1.364 s; sync files=482, longest=0.014 s, average=0.002 s; distance=7234 kB, estimate=7234 kB; lsn=0/5A6F448, redo lsn=0/5A6F448
+2026-12-10 23:47:07.929 +07 [7452] LOG:  database system is shut down
+2026-12-10 23:49:28.456 +07 [31460] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:49:28.463 +07 [31460] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:49:28.714 +07 [13984] LOG:  database system was shut down at 2026-12-10 23:47:06 +07
+2026-12-10 23:49:28.885 +07 [31460] LOG:  database system is ready to accept connections
+2026-12-10 23:49:54.175 +07 [31460] LOG:  received fast shutdown request
+2026-12-10 23:49:54.178 +07 [31460] LOG:  aborting any active transactions
+2026-12-10 23:49:54.225 +07 [31460] LOG:  background worker "logical replication launcher" (PID 33036) exited with exit code 1
+2026-12-10 23:49:54.947 +07 [13816] LOG:  shutting down
+2026-12-10 23:49:54.950 +07 [13816] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:49:55.848 +07 [13816] LOG:  checkpoint complete: wrote 723 buffers (4.4%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.717 s, sync=0.113 s, total=0.900 s; sync files=66, longest=0.008 s, average=0.002 s; distance=9131 kB, estimate=9131 kB; lsn=0/635A2D8, redo lsn=0/635A2D8
+2026-12-10 23:50:00.980 +07 [31460] LOG:  database system is shut down
+2026-12-10 23:51:01.940 +07 [30056] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-10 23:51:01.942 +07 [30056] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-10 23:51:02.157 +07 [21836] LOG:  database system was shut down at 2026-12-10 23:49:55 +07
+2026-12-10 23:51:02.319 +07 [30056] LOG:  database system is ready to accept connections
+2026-12-10 23:51:16.391 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.391 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.391 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:16.406 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.406 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.406 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:16.412 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.412 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.412 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:16.423 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.423 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.423 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:16.428 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.428 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.428 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:16.434 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.434 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.434 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:16.439 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.439 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.439 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:16.445 +07 [15552] ERROR:  fixture-only
+2026-12-10 23:51:16.445 +07 [15552] CONTEXT:  PL/pgSQL function pg_temp_0.p3_fail_notice() line 1 at RAISE
+2026-12-10 23:51:16.445 +07 [15552] STATEMENT:  INSERT INTO notifications(user_id,recipient_role,order_id,notification_type,title_vi,title_en,message_vi,message_en,in_app_status,email_status,dedup_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'SENT','SKIPPED',$9) ON CONFLICT(user_id,dedup_key) DO NOTHING
+2026-12-10 23:51:18.241 +07 [30056] LOG:  received fast shutdown request
+2026-12-10 23:51:18.247 +07 [30056] LOG:  aborting any active transactions
+2026-12-10 23:51:18.330 +07 [30056] LOG:  background worker "logical replication launcher" (PID 29916) exited with exit code 1
+2026-12-10 23:51:19.600 +07 [20188] LOG:  shutting down
+2026-12-10 23:51:19.606 +07 [20188] LOG:  checkpoint starting: shutdown immediate
+2026-12-10 23:51:19.959 +07 [20188] LOG:  checkpoint complete: wrote 403 buffers (2.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.177 s, sync=0.137 s, total=0.359 s; sync files=57, longest=0.008 s, average=0.003 s; distance=3448 kB, estimate=3448 kB; lsn=0/66B8610, redo lsn=0/66B8610
+2026-12-10 23:51:21.509 +07 [30056] LOG:  database system is shut down
+2026-12-11 08:08:16.204 +07 [22224] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:08:16.206 +07 [22224] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:08:16.450 +07 [31540] LOG:  database system was shut down at 2026-12-10 23:51:19 +07
+2026-12-11 08:08:16.575 +07 [22224] LOG:  database system is ready to accept connections
+2026-12-11 08:08:53.769 +07 [22224] LOG:  received fast shutdown request
+2026-12-11 08:08:53.826 +07 [22224] LOG:  aborting any active transactions
+2026-12-11 08:08:53.841 +07 [22224] LOG:  background worker "logical replication launcher" (PID 34780) exited with exit code 1
+2026-12-11 08:08:53.848 +07 [11252] LOG:  shutting down
+2026-12-11 08:08:53.850 +07 [11252] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:08:55.411 +07 [11252] LOG:  checkpoint complete: wrote 1399 buffers (8.5%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.172 s, sync=0.901 s, total=1.563 s; sync files=808, longest=0.014 s, average=0.002 s; distance=21363 kB, estimate=21363 kB; lsn=0/7B95360, redo lsn=0/7B95360
+2026-12-11 08:08:55.927 +07 [22224] LOG:  database system is shut down
+2026-12-11 08:14:09.074 +07 [31724] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:14:09.076 +07 [31724] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:14:09.187 +07 [32412] LOG:  database system was shut down at 2026-12-11 08:08:54 +07
+2026-12-11 08:14:09.263 +07 [31724] LOG:  database system is ready to accept connections
+2026-12-11 08:14:34.871 +07 [31724] LOG:  received fast shutdown request
+2026-12-11 08:14:34.874 +07 [31724] LOG:  aborting any active transactions
+2026-12-11 08:14:34.884 +07 [31724] LOG:  background worker "logical replication launcher" (PID 35036) exited with exit code 1
+2026-12-11 08:14:34.885 +07 [32476] LOG:  shutting down
+2026-12-11 08:14:34.887 +07 [32476] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:14:35.171 +07 [32476] LOG:  checkpoint complete: wrote 218 buffers (1.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.145 s, sync=0.123 s, total=0.286 s; sync files=95, longest=0.003 s, average=0.002 s; distance=646 kB, estimate=646 kB; lsn=0/7C36CD8, redo lsn=0/7C36CD8
+2026-12-11 08:14:35.309 +07 [31724] LOG:  database system is shut down
+2026-12-11 08:17:31.228 +07 [24220] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:17:31.229 +07 [24220] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:17:31.338 +07 [35272] LOG:  database system was shut down at 2026-12-11 08:14:35 +07
+2026-12-11 08:17:31.420 +07 [24220] LOG:  database system is ready to accept connections
+2026-12-11 08:17:37.650 +07 [24220] LOG:  received fast shutdown request
+2026-12-11 08:17:37.656 +07 [24220] LOG:  aborting any active transactions
+2026-12-11 08:17:37.678 +07 [24220] LOG:  background worker "logical replication launcher" (PID 33876) exited with exit code 1
+2026-12-11 08:17:38.565 +07 [25020] LOG:  shutting down
+2026-12-11 08:17:38.567 +07 [25020] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:17:38.780 +07 [25020] LOG:  checkpoint complete: wrote 612 buffers (3.7%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.099 s, sync=0.080 s, total=0.215 s; sync files=46, longest=0.005 s, average=0.002 s; distance=6774 kB, estimate=6774 kB; lsn=0/82D4870, redo lsn=0/82D4870
+2026-12-11 08:17:39.086 +07 [24220] LOG:  database system is shut down
+2026-12-11 08:18:12.333 +07 [12472] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:18:12.334 +07 [12472] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:18:12.456 +07 [21836] LOG:  database system was shut down at 2026-12-11 08:17:38 +07
+2026-12-11 08:18:12.552 +07 [12472] LOG:  database system is ready to accept connections
+2026-12-11 08:18:16.447 +07 [27800] ERROR:  relation "deliveries" does not exist at character 29
+2026-12-11 08:18:16.447 +07 [27800] STATEMENT:  SELECT 1 FROM orders o JOIN deliveries d ON d.order_id=o.order_id
+	                JOIN order_assignments a ON a.assignment_id=d.assignment_id
+	                JOIN delivery_evidence e ON e.delivery_id=d.delivery_id AND e.uploaded_by=a.shipper_id
+	                WHERE o.order_id=$1 AND o.customer_id=$2 AND e.object_key=$3 AND e.uploaded_by=$4 AND e.deleted_at IS NULL AND e.delete_after>now()
+2026-12-11 08:18:16.656 +07 [12472] LOG:  received fast shutdown request
+2026-12-11 08:18:16.659 +07 [12472] LOG:  aborting any active transactions
+2026-12-11 08:18:16.671 +07 [12472] LOG:  background worker "logical replication launcher" (PID 21468) exited with exit code 1
+2026-12-11 08:18:16.671 +07 [33896] LOG:  shutting down
+2026-12-11 08:18:16.673 +07 [33896] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:18:16.770 +07 [33896] LOG:  checkpoint complete: wrote 228 buffers (1.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.036 s, sync=0.045 s, total=0.099 s; sync files=26, longest=0.005 s, average=0.002 s; distance=929 kB, estimate=929 kB; lsn=0/83BCDA8, redo lsn=0/83BCDA8
+2026-12-11 08:18:16.852 +07 [12472] LOG:  database system is shut down
+2026-12-11 08:19:15.369 +07 [25372] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:19:15.370 +07 [25372] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:19:15.455 +07 [17012] LOG:  database system was shut down at 2026-12-11 08:18:16 +07
+2026-12-11 08:19:15.516 +07 [25372] LOG:  database system is ready to accept connections
+2026-12-11 08:19:21.114 +07 [25372] LOG:  received fast shutdown request
+2026-12-11 08:19:21.117 +07 [25372] LOG:  aborting any active transactions
+2026-12-11 08:19:21.135 +07 [25372] LOG:  background worker "logical replication launcher" (PID 27728) exited with exit code 1
+2026-12-11 08:19:21.137 +07 [17620] LOG:  shutting down
+2026-12-11 08:19:21.139 +07 [17620] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:19:21.302 +07 [17620] LOG:  checkpoint complete: wrote 178 buffers (1.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.056 s, sync=0.076 s, total=0.166 s; sync files=27, longest=0.019 s, average=0.003 s; distance=1592 kB, estimate=1592 kB; lsn=0/854AFC8, redo lsn=0/854AFC8
+2026-12-11 08:19:21.423 +07 [25372] LOG:  database system is shut down
+2026-12-11 08:21:12.678 +07 [17296] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:21:12.680 +07 [17296] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:21:12.790 +07 [29768] LOG:  database system was shut down at 2026-12-11 08:19:21 +07
+2026-12-11 08:21:12.858 +07 [17296] LOG:  database system is ready to accept connections
+2026-12-11 08:21:16.585 +07 [17296] LOG:  received fast shutdown request
+2026-12-11 08:21:16.589 +07 [17296] LOG:  aborting any active transactions
+2026-12-11 08:21:16.632 +07 [17296] LOG:  background worker "logical replication launcher" (PID 31004) exited with exit code 1
+2026-12-11 08:21:17.547 +07 [35684] LOG:  shutting down
+2026-12-11 08:21:17.550 +07 [35684] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:21:17.726 +07 [35684] LOG:  checkpoint complete: wrote 379 buffers (2.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.095 s, sync=0.064 s, total=0.180 s; sync files=42, longest=0.004 s, average=0.002 s; distance=3765 kB, estimate=3765 kB; lsn=0/88F8780, redo lsn=0/88F8780
+2026-12-11 08:21:17.980 +07 [17296] LOG:  database system is shut down
+2026-12-11 08:21:19.088 +07 [10120] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:21:19.089 +07 [10120] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:21:19.235 +07 [33748] LOG:  database system was shut down at 2026-12-11 08:21:17 +07
+2026-12-11 08:21:19.359 +07 [10120] LOG:  database system is ready to accept connections
+2026-12-11 08:21:22.028 +07 [10120] LOG:  received fast shutdown request
+2026-12-11 08:21:22.031 +07 [10120] LOG:  aborting any active transactions
+2026-12-11 08:21:22.057 +07 [10120] LOG:  background worker "logical replication launcher" (PID 31572) exited with exit code 1
+2026-12-11 08:21:23.004 +07 [15796] LOG:  shutting down
+2026-12-11 08:21:23.006 +07 [15796] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:21:23.182 +07 [15796] LOG:  checkpoint complete: wrote 374 buffers (2.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.092 s, sync=0.063 s, total=0.178 s; sync files=41, longest=0.004 s, average=0.002 s; distance=3562 kB, estimate=3562 kB; lsn=0/8C730D8, redo lsn=0/8C730D8
+2026-12-11 08:21:23.464 +07 [10120] LOG:  database system is shut down
+2026-12-11 08:22:11.325 +07 [18040] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:22:11.328 +07 [18040] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:22:11.569 +07 [25868] LOG:  database system was shut down at 2026-12-11 08:21:23 +07
+2026-12-11 08:22:11.650 +07 [18040] LOG:  database system is ready to accept connections
+2026-12-11 08:22:14.016 +07 [18040] LOG:  received fast shutdown request
+2026-12-11 08:22:14.024 +07 [18040] LOG:  aborting any active transactions
+2026-12-11 08:22:14.060 +07 [18040] LOG:  background worker "logical replication launcher" (PID 32740) exited with exit code 1
+2026-12-11 08:22:14.845 +07 [33568] LOG:  shutting down
+2026-12-11 08:22:14.848 +07 [33568] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:22:15.069 +07 [33568] LOG:  checkpoint complete: wrote 363 buffers (2.2%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.112 s, sync=0.077 s, total=0.224 s; sync files=41, longest=0.006 s, average=0.002 s; distance=3642 kB, estimate=3642 kB; lsn=0/9001B10, redo lsn=0/9001B10
+2026-12-11 08:22:15.365 +07 [18040] LOG:  database system is shut down
+2026-12-11 08:24:05.181 +07 [24060] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:24:05.184 +07 [24060] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:24:05.470 +07 [24364] LOG:  database system was shut down at 2026-12-11 08:22:15 +07
+2026-12-11 08:24:05.601 +07 [24060] LOG:  database system is ready to accept connections
+2026-12-11 08:24:08.995 +07 [24060] LOG:  received fast shutdown request
+2026-12-11 08:24:09.003 +07 [24060] LOG:  aborting any active transactions
+2026-12-11 08:24:09.054 +07 [24060] LOG:  background worker "logical replication launcher" (PID 19300) exited with exit code 1
+2026-12-11 08:24:09.803 +07 [32740] LOG:  shutting down
+2026-12-11 08:24:09.806 +07 [32740] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:24:10.052 +07 [32740] LOG:  checkpoint complete: wrote 371 buffers (2.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.110 s, sync=0.089 s, total=0.249 s; sync files=41, longest=0.005 s, average=0.003 s; distance=3687 kB, estimate=3687 kB; lsn=0/939B988, redo lsn=0/939B988
+2026-12-11 08:24:10.347 +07 [24060] LOG:  database system is shut down
+2026-12-11 08:26:29.083 +07 [14072] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:26:29.086 +07 [14072] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:26:29.371 +07 [33176] LOG:  database system was shut down at 2026-12-11 08:24:10 +07
+2026-12-11 08:26:29.543 +07 [14072] LOG:  database system is ready to accept connections
+2026-12-11 08:26:43.962 +07 [14072] LOG:  received fast shutdown request
+2026-12-11 08:26:43.977 +07 [14072] LOG:  aborting any active transactions
+2026-12-11 08:26:44.033 +07 [14072] LOG:  background worker "logical replication launcher" (PID 13896) exited with exit code 1
+2026-12-11 08:26:45.320 +07 [33860] LOG:  shutting down
+2026-12-11 08:26:45.323 +07 [33860] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:26:45.931 +07 [33860] LOG:  checkpoint complete: wrote 599 buffers (3.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.401 s, sync=0.153 s, total=0.611 s; sync files=42, longest=0.020 s, average=0.004 s; distance=6735 kB, estimate=6735 kB; lsn=0/9A2F6B8, redo lsn=0/9A2F6B8
+2026-12-11 08:26:46.758 +07 [14072] LOG:  database system is shut down
+2026-12-11 08:29:32.063 +07 [35524] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:29:32.068 +07 [35524] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:29:32.616 +07 [33264] LOG:  database system was shut down at 2026-12-11 08:26:45 +07
+2026-12-11 08:29:32.994 +07 [35524] LOG:  database system is ready to accept connections
+2026-12-11 08:29:47.151 +07 [34104] ERROR:  invalid input syntax for type boolean: ""
+2026-12-11 08:29:47.151 +07 [34104] CONTEXT:  unnamed portal parameter $4 = ''
+2026-12-11 08:29:47.151 +07 [34104] STATEMENT:  INSERT INTO parcel_categories(category_code,name_vi,name_en,restriction_type,active) VALUES($1,$2,$3,'ALLOWED',$4) RETURNING category_id
+2026-12-11 08:30:35.420 +07 [35524] LOG:  received fast shutdown request
+2026-12-11 08:30:35.425 +07 [35524] LOG:  aborting any active transactions
+2026-12-11 08:30:35.467 +07 [35524] LOG:  background worker "logical replication launcher" (PID 24460) exited with exit code 1
+2026-12-11 08:30:35.480 +07 [9616] LOG:  shutting down
+2026-12-11 08:30:35.485 +07 [9616] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:30:36.668 +07 [9616] LOG:  checkpoint complete: wrote 1600 buffers (9.8%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.785 s, sync=0.307 s, total=1.187 s; sync files=116, longest=0.027 s, average=0.003 s; distance=9686 kB, estimate=9686 kB; lsn=0/A3A5150, redo lsn=0/A3A5150
+2026-12-11 08:30:38.790 +07 [35524] LOG:  database system is shut down
+2026-12-11 08:31:15.688 +07 [23692] LOG:  starting PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-11 08:31:15.689 +07 [23692] LOG:  listening on IPv4 address "127.0.0.1", port 55439
+2026-12-11 08:31:15.832 +07 [23900] LOG:  database system was shut down at 2026-12-11 08:30:36 +07
+2026-12-11 08:31:15.929 +07 [23692] LOG:  database system is ready to accept connections
+2026-12-11 08:31:38.727 +07 [23692] LOG:  received fast shutdown request
+2026-12-11 08:31:38.735 +07 [23692] LOG:  aborting any active transactions
+2026-12-11 08:31:38.755 +07 [23692] LOG:  background worker "logical replication launcher" (PID 32840) exited with exit code 1
+2026-12-11 08:31:38.760 +07 [27460] LOG:  shutting down
+2026-12-11 08:31:38.763 +07 [27460] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 08:31:39.097 +07 [27460] LOG:  checkpoint complete: wrote 61 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.207 s, sync=0.086 s, total=0.337 s; sync files=51, longest=0.005 s, average=0.002 s; distance=52 kB, estimate=52 kB; lsn=0/A3B2498, redo lsn=0/A3B2498
+2026-12-11 08:31:39.219 +07 [23692] LOG:  database system is shut down

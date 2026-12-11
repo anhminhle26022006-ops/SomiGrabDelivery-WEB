@@ -1,0 +1,1595 @@
+{
+  "rows": [
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-1440-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-1440-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-1440-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-768-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-768-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-768-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-390-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-390-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-dashboard-390-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-1440-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-1440-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-1440-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-768-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-768-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-768-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-390-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-390-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-create-390-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-1440-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-1440-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-1440-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-768-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-768-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-768-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-390-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-390-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-order-390-error.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-1440-loading.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-1440-empty.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-1440-error.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-768-loading.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-768-empty.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-768-error.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-390-loading.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-390-empty.png"
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "shipper-offers-390-error.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-1440-loading.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-1440-empty.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-1440-error.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-768-loading.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-768-empty.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-768-error.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-390-loading.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-390-empty.png"
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "admin-payments-390-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-1440-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-1440-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-1440-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-768-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-768-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-768-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-390-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-390-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-assistant-390-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-1440-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-1440-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-1440-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-768-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-768-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-768-error.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-390-loading.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-390-empty.png"
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "customer-review-390-error.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-1440-loading.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-1440-empty.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-1440-error.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 768,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-768-loading.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 768,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-768-empty.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 768,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 768,
+        "viewport": 768
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-768-error.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-390-loading.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-390-empty.png"
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "js_errors": [],
+      "screenshot": "shipper-support-390-error.png"
+    }
+  ],
+  "languageRows": [
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "language": "en",
+      "before": "vi",
+      "after": "vi",
+      "pass": false
+    },
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "language": "vi",
+      "before": "vi",
+      "after": "vi",
+      "pass": true
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "language": "en",
+      "before": "en",
+      "after": "vi",
+      "pass": false
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "language": "vi",
+      "before": "vi",
+      "after": "vi",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "language": "en",
+      "before": "en",
+      "after": "vi",
+      "pass": false
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "language": "vi",
+      "before": "vi",
+      "after": "vi",
+      "pass": true
+    }
+  ],
+  "accessibility": [
+    {
+      "role": "customer",
+      "view": "dashboard",
+      "fields": [
+        {
+          "name": "",
+          "id": "",
+          "label": true,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMIDELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Chat với Shipper"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Hỗ trợ"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trợ lý AI"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          \n                \n                \n              "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n                0\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          CF\n          Shipper Customer Fixture\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng mới"
+        },
+        {
+          "tag": "SELECT",
+          "name": null,
+          "text": "Trung tâm TP.HCMKhu vực Thủ ĐứcKhu vực Quận 7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "customer",
+      "view": "create",
+      "fields": [],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMIDELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Chat với Shipper"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Hỗ trợ"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trợ lý AI"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          \n                \n                \n              "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n                0\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          CF\n          Shipper Customer Fixture\n        "
+        },
+        {
+          "tag": "BODY",
+          "name": null,
+          "text": "\n{\"release\":\"20261105_distance_weight_pricing\",\"rule\":\"BASE_"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMIDELIVERY\n    "
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "customer",
+      "view": "order",
+      "fields": [],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMIDELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Chat với Shipper"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Hỗ trợ"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trợ lý AI"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          \n                \n                \n              "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n                0\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          CF\n          Shipper Customer Fixture\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n  \n  Đơn hàng\n"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "Làm mới"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "shipper",
+      "view": "offers",
+      "fields": [
+        {
+          "name": "",
+          "id": "offerSort",
+          "label": false,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn giao phù hợp"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn đang giao"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Lịch sử giao hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Thu nhập"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trung tâm hỗ trợ"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "VI⌄"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "0"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n        F\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": ""
+        },
+        {
+          "tag": "SELECT",
+          "name": null,
+          "text": "Đề xuất phù hợpThu nhập cao nhấtGần nhất"
+        },
+        {
+          "tag": "BODY",
+          "name": null,
+          "text": "\n{\"release\":\"20261105_distance_weight_pricing\",\"rule\":\"BASE_"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "role": "admin",
+      "view": "payments",
+      "fields": [
+        {
+          "name": "q",
+          "id": "",
+          "label": true,
+          "error_association": null
+        },
+        {
+          "name": "status",
+          "id": "",
+          "label": true,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "BODY",
+          "name": null,
+          "text": "\n\n\n\n  \n    \n      SOMI DELIVERY\n    \n\n    ADMIN CONSOLE\n\n   "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMI DELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Tổng quan\n          \n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Tài khoản\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Khách hàng\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Shipper & KYC\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Đơn hàng\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Tiền theo đơn\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Duyệt ngân hàng\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Ticket hỗ trợ\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Đánh giá\n          0\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          \n          Danh mục kiện hàng\n          0\n       "
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "customer",
+      "view": "assistant",
+      "fields": [
+        {
+          "name": "message",
+          "id": "ca-message",
+          "label": true,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMIDELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Chat với Shipper"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Hỗ trợ"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trợ lý AI"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          \n                \n                \n              "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n                0\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          NH\n          Khách hàng\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "← Hỗ trợ"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "Đơn hàng của tôi"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "customer",
+      "view": "review",
+      "fields": [],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n      SOMIDELIVERY\n    "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Gửi hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Chat với Shipper"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Hỗ trợ"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trợ lý AI"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          \n                \n                \n              "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n                0\n      "
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n          NH\n          Khách hàng\n        "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n  \n  Chi tiết đơn\n"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "\n          Về danh sách đơn\n        "
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "shipper",
+      "view": "support",
+      "fields": [
+        {
+          "name": "order_id",
+          "id": "",
+          "label": true,
+          "error_association": null
+        },
+        {
+          "name": "category",
+          "id": "",
+          "label": true,
+          "error_association": null
+        },
+        {
+          "name": "subject",
+          "id": "",
+          "label": true,
+          "error_association": null
+        },
+        {
+          "name": "description",
+          "id": "",
+          "label": true,
+          "error_association": null
+        }
+      ],
+      "focus_sequence": [
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Tổng quan"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn giao phù hợp"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Đơn đang giao"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Lịch sử giao hàng"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Thu nhập"
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Trung tâm hỗ trợ"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "VI⌄"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "0"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "\n        F\n      "
+        },
+        {
+          "tag": "A",
+          "name": null,
+          "text": "Không gian người giaoShipper workspace"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "Yêu cầu hỗ trợ"
+        },
+        {
+          "tag": "BUTTON",
+          "name": null,
+          "text": "Trò chuyện"
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

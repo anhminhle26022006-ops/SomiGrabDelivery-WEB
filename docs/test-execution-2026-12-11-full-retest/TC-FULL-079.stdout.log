@@ -1,0 +1,48 @@
+{
+    "case_id": "TC-FULL-079",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments\/email",
+    "started_utc": "2026-12-11T01:26:31+00:00",
+    "order_id": 1,
+    "coverage_limit": "Local service E2E with injected pricing\/payment\/mail and proof metadata; no staging deployment or browser role handoff.",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:26:35+00:00",
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "server quote creates one unpaid order",
+            "pass": true
+        },
+        {
+            "name": "verified fixture payment starts matching",
+            "pass": true
+        },
+        {
+            "name": "same order tracked through pickup\/in-delivery\/arrival",
+            "pass": true
+        },
+        {
+            "name": "same assignment completes via actual delivery service",
+            "pass": true
+        },
+        {
+            "name": "review updates actual delivering shipper",
+            "pass": true
+        },
+        {
+            "name": "delivery event produces notification on same order",
+            "pass": true
+        },
+        {
+            "name": "delivery email queued on same order",
+            "pass": true
+        },
+        {
+            "name": "admin may read audit of actual actor",
+            "pass": true
+        }
+    ],
+    "checks": 9
+}

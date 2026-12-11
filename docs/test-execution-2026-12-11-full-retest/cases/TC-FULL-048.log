@@ -1,0 +1,74 @@
+{
+  "result": {
+    "case_id": "TC-FULL-048",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 205,
+    "requirement": "SHP-04",
+    "module": "Shipper notifications",
+    "title": "Đọc và đánh dấu thông báo shipper",
+    "preconditions": "Có notification của shipper A/B.",
+    "steps": "Đọc danh sách; đánh dấu đã đọc; thử cập nhật ID của shipper khác.",
+    "expected": "Chỉ owner thấy/cập nhật thông báo; trạng thái unread/read và số đếm chính xác.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:51:02.425269+00:00",
+    "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Notification/read/unread/high-water ID theo owner và workspace; sai notification ID bị từ chối. HTTP ba role bổ sung ở TC-FULL-075.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "chat notification one time",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "NOTIFICATION_NOT_FOUND got NOTIFICATION_NOT_FOUND",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "mark read",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "mark unread",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "mark-all respects owner and high-water ID",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      }
+    ],
+    "evidence": [
+      "person3_backend.supplement.stdout.log",
+      "person3_backend.supplement.stderr.log",
+      "person3_backend.supplement.assertions.json.jsonl",
+      "TC-FULL-075.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "person3_backend.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:51:02.425269+00:00",
+        "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+        ],
+        "stdout": "person3_backend.supplement.stdout.log",
+        "stderr": "person3_backend.supplement.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

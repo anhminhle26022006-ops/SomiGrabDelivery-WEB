@@ -74,4 +74,7 @@ if($path==='/__qa/assistant')require __DIR__.'/qa_case_fixture.php';
 $allowed=['/public/api/auth/login.php','/public/api/customer/orders.php','/public/api/admin/vouchers.php','/public/api/customer/vouchers.php','/public/api/customer/reviews.php','/public/api/customer/assistant.php'];
 if($path==='/health'){header('Content-Type: application/json');echo '{"fixture":true}';return;}
 if(!in_array($path,$allowed,true)){http_response_code(404);return;}
+if (PHP_SAPI === 'cli-server' && getenv('SOMI_COVERAGE_DIR')) {
+    require_once __DIR__ . '/coverage/bootstrap.php';
+}
 require __DIR__.'/..'.$path;

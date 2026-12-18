@@ -31,7 +31,7 @@ if(PHP_SAPI==='cli'){
   }catch(Throwable $e){$db->rollBack();throw $e;}exit;
  }
  if($mode==='qa-snapshot'){
-  $result=[];foreach(['vouchers'=>'voucher_id','voucher_redemptions'=>'redemption_id','order_reviews'=>'review_id','audit_logs'=>'entity_id,action','shipper_profiles'=>'user_id','orders'=>'order_id','qa_provider_calls'=>'call_id']as $table=>$order)$result[$table]=$db->query('SELECT * FROM '.$table.' ORDER BY '.$order)->fetchAll(PDO::FETCH_ASSOC);
+  $result=[];foreach(['vouchers'=>'voucher_id','voucher_redemptions'=>'redemption_id','order_reviews'=>'review_id','audit_logs'=>'entity_id,action','shipper_profiles'=>'user_id','orders'=>'order_id','payments'=>'payment_id','qa_provider_calls'=>'call_id']as $table=>$order)$result[$table]=$db->query('SELECT * FROM '.$table.' ORDER BY '.$order)->fetchAll(PDO::FETCH_ASSOC);
   echo json_encode($result,JSON_THROW_ON_ERROR);exit;
  }
  throw new RuntimeException('Unknown QA fixture mode.');

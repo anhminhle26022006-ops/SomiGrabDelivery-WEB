@@ -37,14 +37,13 @@ try {
         'phone' => $phoneIdentifier,
     ]);
     $user = $query->fetch();
-    if (!$user || !password_verify($password, (string) $user['password_hash'])) {
+    // BUG-03: a rejected login must not confirm a locked account's password.
+    if (!$user
+        || !password_verify($password, (string) $user['password_hash'])
+        || !in_array($user['account_status'], ['ACTIVE', 'PENDING_VERIFICATION'], true)
+    ) {
         $db->rollBack();
         somi_api_json(401, ['error' => 'The login details are incorrect or the account is not active.']);
-    }
-
-    if (!in_array($user['account_status'], ['ACTIVE', 'PENDING_VERIFICATION'], true)) {
-        $db->rollBack();
-        somi_api_json(401, ['error' => 'The account is not active.']);
     }
     if ($user['account_status'] === 'ACTIVE') {
         $lastLogin = $db->prepare('UPDATE users SET last_login_at = now(), updated_at = now() WHERE user_id = :user_id');

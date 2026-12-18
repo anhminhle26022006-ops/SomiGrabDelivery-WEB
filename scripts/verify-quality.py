@@ -31,4 +31,5 @@ if a.suite in ['all','database']:
 if a.suite in ['all','browser']:
  for name,f in [('voucher','admin_vouchers_browser.cjs'),('rating','customer_review_browser.cjs'),('chatbot','chatbot_browser.cjs')]:
   env['SOMI_AUDIT_OUTPUT']=str((OUT/('browser-'+name)).resolve());run('browser-'+name,['node','tests/'+f])
+ run('browser-exp03',['node','tests/exp03_browser.cjs'])
 summary={'run_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'suite':a.suite,'checks':results,'passed':sum(r['pass'] for r in results),'total':len(results),'live_provider_calls':0,'note':'Browser API/model mocks; database tests use TEMP or dedicated schemas. Not live Render acceptance.'};(OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps({'suite':a.suite,'passed':summary['passed'],'total':summary['total'],'output':str(OUT)}));raise SystemExit(0 if all(x['pass'] for x in results) else 1)

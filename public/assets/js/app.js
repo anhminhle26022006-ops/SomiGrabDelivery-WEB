@@ -563,10 +563,32 @@
       }
     };
 
-    const showError = (message) => {
+    const loginInputs = [form.elements.identifier, form.elements.password];
+    error.id ||= "signin-validation-error";
+    function clearLoginError(input) {
+      if (input.getAttribute("aria-errormessage") !== error.id) return;
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-errormessage");
+    }
+    const showError = (message, invalidInputs = []) => {
+      loginInputs.forEach(clearLoginError);
+      for (const input of invalidInputs) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-errormessage", error.id);
+      }
       error.textContent = document.documentElement.lang === "vi" ? (viText[message] || message) : message;
       error.hidden = !message;
+      invalidInputs[0]?.focus();
     };
+    function missingLoginInputs() {
+      return loginInputs.filter(input => input === form.elements.identifier ? !input.value.trim() : !input.value);
+    }
+    loginInputs.forEach(input => input.addEventListener("input", () => {
+      if (input.getAttribute("aria-errormessage") !== error.id) return;
+      const missing = missingLoginInputs();
+      if (!missing.includes(input)) clearLoginError(input);
+      if (!missing.length) showError("");
+    }));
     const render = () => {
       const signup = mode === "signup";
       const adminRole = $('input[name="role"][value="admin"]', form);
@@ -727,7 +749,8 @@
       if (mode === "signup" || authPending) return;
       showError("");
       const role = $('input[name="role"]:checked', form)?.value || "customer";
-      if (!form.elements.identifier.value.trim() || !form.elements.password.value) return showError("Enter your phone/email and password to continue.");
+      const missing = missingLoginInputs();
+      if (missing.length) return showError("Enter your phone/email and password to continue.", missing);
       submitButton.disabled = true;
       apiPost("login.php", {
         identifier: form.elements.identifier.value.trim(),

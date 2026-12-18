@@ -28,6 +28,7 @@ final class OfferService
              JOIN orders o ON o.order_id = f.order_id
              JOIN parcel_categories c ON c.category_id = o.category_id
              WHERE f.shipper_id = ? AND f.status = 'PENDING' AND o.status = 'SEARCHING_SHIPPER' AND clock_timestamp()<" . MatchingService::deadlineSql() . "
+               AND (f.expires_at IS NULL OR f.expires_at > clock_timestamp())
                AND $due
              ORDER BY $priority, f.sent_at, f.offer_id"
         );

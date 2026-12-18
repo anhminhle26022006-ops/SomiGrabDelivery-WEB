@@ -38,6 +38,15 @@ final class OfferAcceptService
         if ($offer['status'] === 'LOST_RACE') throw new DeliveryApiError(409, 'OFFER_LOST_RACE', 'Another Shipper accepted this order first.');
         if ($offer['status'] !== 'PENDING') throw new DeliveryApiError(409, 'OFFER_NOT_PENDING', 'This offer is no longer open.');
 
+        // A legacy offer can have an earlier deadline than the order search window.
+        if ($offer['expires_at'] !== null) {
+            $deadline = $this->db->prepare('SELECT CASE WHEN CAST(? AS timestamptz) <= clock_timestamp() THEN 1 ELSE 0 END');
+            $deadline->execute([$offer['expires_at']]);
+            if ((int) $deadline->fetchColumn() === 1) {
+                throw new DeliveryApiError(409, 'OFFER_EXPIRED', 'This offer has expired.');
+            }
+        }
+
         // 3) Trạng thái đơn và thanh toán, kiểm tra khi đang giữ khóa.
         if ($order['status'] !== 'SEARCHING_SHIPPER') throw new DeliveryApiError(409, 'ORDER_NOT_AVAILABLE', 'This order is no longer looking for a Shipper.');
         $schedule = OrderSchedule::fromOrder($order);

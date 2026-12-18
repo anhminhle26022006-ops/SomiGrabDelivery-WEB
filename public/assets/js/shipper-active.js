@@ -129,6 +129,36 @@
   }
   function assignmentLabel(row){return ({COMPLETED:t('Đã giao','Delivered'),RETURNED:t('Đã hoàn hàng','Returned'),CANCELLED_BEFORE_PICKUP:t('Đã hủy nhận đơn','Assignment cancelled'),ADMIN_CANCELLED:t('Admin đã hủy','Cancelled by Admin')})[row.assignment_status]||row.assignment_status;}
   const receiptDate=value=>value?new Date(value).toLocaleString(document.documentElement.lang==='en'?'en-US':'vi-VN'):t('Chưa ghi nhận','Not recorded');
+  // Only resolve orders returned by APIs scoped to the signed-in shipper.
+  async function openNotificationOrder(orderId, firstPage) {
+    if (!/^[1-9][0-9]{0,18}$/.test(orderId)) return;
+    const matches = row => String(row?.order_id) === orderId;
+    const current = await api.currentDelivery();
+    if (matches(current.delivery)) {
+      window.location.replace('?page=shipper&view=active');
+      return;
+    }
+    const first = firstPage.items.find(matches);
+    if (first) return openHistory(first.assignment_id);
+    const offers = await api.offers().catch(error => {
+      if (error.status === 403) return {items: []};
+      throw error;
+    });
+    if (offers.items.some(matches)) {
+      window.location.replace('?page=shipper&view=offers&order_id=' + orderId);
+      return;
+    }
+    let cursor = firstPage.next_before_id;
+    const seen = new Set();
+    while (cursor && !seen.has(String(cursor))) {
+      seen.add(String(cursor));
+      const page = await api.historyPage(cursor);
+      const row = page.items.find(matches);
+      if (row) return openHistory(row.assignment_id);
+      cursor = page.next_before_id;
+    }
+    toast(t('Đơn không còn khả dụng.', 'Order unavailable.'));
+  }
   async function openHistory(id){
     const dialog=document.querySelector('[data-history-dialog]'),content=document.querySelector('[data-history-content]');if(!dialog)return;
     const version=++receiptVersion;content.textContent=t('Đang tải chi tiết…','Loading receipt…');if(!dialog.open)dialog.showModal();
@@ -266,7 +296,10 @@
     window.addEventListener('pagehide', () => clearInterval(pollTimer));
     window.addEventListener('pageshow', e => { if (e.persisted) { load(); pollTimer = setInterval(() => { if (!document.hidden) load(); }, 5000); } });
     if (document.getElementById("historyRows")) {
-      api.history().then((result) => { historyRows = result.items; historyCursor=result.next_before_id; renderHistory(); const more=document.querySelector('[data-history-more]');if(more){more.hidden=!historyCursor;more.onclick=async()=>{more.disabled=true;try{const next=await api.historyPage(historyCursor);const ids=new Set(historyRows.map(r=>String(r.assignment_id)));historyRows.push(...next.items.filter(r=>!ids.has(String(r.assignment_id))));historyCursor=next.next_before_id;more.hidden=!historyCursor;renderHistory(historyFilter);}catch(error){toast(error.message);}finally{more.disabled=false;}};} }).catch((error) => toast(error.message));
+      api.history().then((result) => { historyRows = result.items; historyCursor=result.next_before_id; renderHistory();
+        const target = new URLSearchParams(location.search).get('order_id');
+        if (target) openNotificationOrder(target, result).catch(() => toast(t('Chưa mở được đơn.', 'Cannot open order.')));
+        const more=document.querySelector('[data-history-more]');if(more){more.hidden=!historyCursor;more.onclick=async()=>{more.disabled=true;try{const next=await api.historyPage(historyCursor);const ids=new Set(historyRows.map(r=>String(r.assignment_id)));historyRows.push(...next.items.filter(r=>!ids.has(String(r.assignment_id))));historyCursor=next.next_before_id;more.hidden=!historyCursor;renderHistory(historyFilter);}catch(error){toast(error.message);}finally{more.disabled=false;}};} }).catch((error) => toast(error.message));
     }
   });
 })();

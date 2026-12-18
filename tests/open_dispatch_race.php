@@ -4,6 +4,7 @@ require_once __DIR__.'/shipper_fixtures.php';
 require_once __DIR__.'/../app/Services/ShipperAvailabilityService.php';
 require_once __DIR__.'/../app/Services/MatchingService.php';
 require_once __DIR__.'/../app/Services/OfferAcceptService.php';
+require_once __DIR__.'/../app/Services/OfferService.php';
 require_once __DIR__.'/../app/Services/CustomerOrderService.php';
 
 if(($argv[1]??'')==='worker'){
@@ -45,6 +46,27 @@ try{
         $id=paid_order($db);tx($db,fn()=>$matching->dispatch($id));
         $a=(int)value($db,'SELECT offer_id FROM order_match_offers WHERE order_id=? AND shipper_id=?',[$id,SHIPPER_A]);
         $b=(int)value($db,'SELECT offer_id FROM order_match_offers WHERE order_id=? AND shipper_id=?',[$id,SHIPPER_B]);
+        if ($round === 0) {
+            $acceptor = new OfferAcceptService($db);
+            $visible = static function () use ($db, $a): bool {
+                $items = (new OfferService($db))->pending(SHIPPER_A)['items'];
+                return in_array($a, array_map('intval', array_column($items, 'offer_id')), true);
+            };
+            check($visible(), 'TC-FULL-039 NULL expiry follows order deadline');
+            $state = value($db,'SELECT status FROM orders WHERE order_id=?',[$id]);
+            $db->prepare("UPDATE order_match_offers SET sent_at=now()-interval '2 minutes', expires_at=now()-interval '1 minute' WHERE offer_id=?")->execute([$a]);
+            check(!$visible(), 'TC-FULL-039 expired offer hidden');
+            rejects(fn()=>tx($db,fn()=>$acceptor->accept(SHIPPER_B,$a)), 'OFFER_NOT_FOUND');
+            rejects(fn()=>tx($db,fn()=>$acceptor->accept(SHIPPER_A,$a)), 'OFFER_EXPIRED');
+            check(value($db,'SELECT status FROM orders WHERE order_id=?',[$id]) === $state
+                && (int)value($db,'SELECT count(*) FROM order_assignments WHERE order_id=?',[$id]) === 0
+                && (int)value($db,'SELECT count(*) FROM deliveries WHERE order_id=?',[$id]) === 0,
+                'TC-FULL-039 expired offer leaves order and assignments unchanged');
+            $db->prepare("UPDATE order_match_offers SET sent_at=now(), expires_at=NULL WHERE offer_id=?")->execute([$a]);
+        }
+        if ($round === 1) {
+            $db->prepare("UPDATE order_match_offers SET expires_at=sent_at+interval '1 minute' WHERE order_id=?")->execute([$id]);
+        }
         $results=concurrently($schema,[['accept',SHIPPER_A,$a],['accept',SHIPPER_B,$b]]);sort($results);
         check($results===['OFFER_LOST_RACE','OK'],'two simultaneous accepts have exactly one winner');
         check((int)value($db,"SELECT count(*) FROM order_assignments WHERE order_id=? AND assignment_status='ACTIVE'",[$id])===1,'one active assignment');

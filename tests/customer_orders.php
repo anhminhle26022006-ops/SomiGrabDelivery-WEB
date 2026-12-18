@@ -87,6 +87,26 @@ try {
     $provider->distance = '40.000';
     rejects(fn() => $quotes->create(1, $input), 'OUTSIDE_SERVICE_AREA');
     $provider->distance = '4.000';
+    // B08: use the real quote path. Retry only when timing crosses a second.
+    $sameSecond = false;
+    for ($attempt = 0; $attempt < 5 && !$sameSecond; $attempt++) {
+        $db->exec('SAVEPOINT b08_policy');
+        $start = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        $when = $start->format('Y-m-d\TH:i:s.uP');
+        if ((int)$start->format('u') === 0) {
+            $db->exec('RELEASE SAVEPOINT b08_policy');
+            continue;
+        }
+        $db->prepare('UPDATE pricing_policies SET effective_from=? WHERE pricing_policy_id=1')->execute([$when]);
+        $sample = $quotes->create(1, $input);
+        $sameSecond = $sample['snapshot']['priced_at'] === $start->format(DATE_ATOM);
+        check((int)$sample['snapshot']['pricing_policy_id'] === 1, 'B08 newly effective policy selected');
+        $db->prepare("UPDATE pricing_policies SET effective_from=CAST(? AS timestamptz)-interval '1 day', effective_until=? WHERE pricing_policy_id=1")->execute([$when,$when]);
+        rejects(fn() => $quotes->create(1, $input), 'PRICING_NOT_CONFIGURED');
+        $db->exec('ROLLBACK TO SAVEPOINT b08_policy');
+        $db->exec('RELEASE SAVEPOINT b08_policy');
+    }
+    check($sameSecond, 'B08 policy effective in the same second, with microseconds');
     $quote = $quotes->create(1, $input);
     $appointmentQuote = $quotes->create(1, $input + ['schedule'=>['mode'=>'later','at'=>gmdate(DATE_ATOM,time()+7200)]]);
     check($appointmentQuote['snapshot']['schedule']['mode']==='later','quote captures pickup appointment');

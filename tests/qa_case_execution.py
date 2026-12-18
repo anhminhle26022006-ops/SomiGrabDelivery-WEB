@@ -231,6 +231,25 @@ def quality_case(n):
    check(all(token not in text for token in ['TC_PRIVATE_CANARY','TC_QA_FAKE_KEY','SQLSTATE','Stack trace','SOMI_DB_PASSWORD']),'Response/log omit canaries, DSN and stack')
   return
 
+def locked_login_regression():
+ global current
+ current=dict(case_id='BUG-03',assertions=[],http=[],status='FAIL')
+ try:
+  password=cli('seed-locked-login').strip()
+  check(len(password)==32,'Locked fixture created')
+  def login(value):
+   return request('/public/api/auth/login.php',role=None,body=dict(
+    identifier='locked@example.invalid',role='CUSTOMER',password=value))
+  correct=login(password)
+  wrong=login(password+'x')
+  check(correct[0]==wrong[0]==401,'Both locked logins return 401')
+  check(correct[1]==wrong[1]=={'error':'The login details are incorrect or the account is not active.'},
+        'Both responses contain only the generic login error')
+  current['status']='PASS'
+ finally:
+  (OUT/'BUG-03.json').write_text(json.dumps(current,indent=2),encoding='utf-8')
+  print('BUG-03',current['status'],flush=True)
+
 try:
  fixture=json.loads(cli('init'));ENV['SOMI_HTTP_TEST_SCHEMA']=fixture['schema']
  with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
@@ -246,12 +265,13 @@ try:
  for n in [*range(1,36),44]:run(f'TC-R-{n:03}',lambda n=n:rating_case(n))
  for n in [12,13,14,15,16,17,18,20,21,22,23,24]:run(f'TC-C-{n:03}',lambda n=n:chat_case(n))
  for n in range(1,9):run(f'TC-Q-{n:03}',lambda n=n:quality_case(n))
+ locked_login_regression()
 finally:
  if server:server.terminate();server.wait(timeout=10)
  if log:log.close()
  cleaned=False
  if fixture:cleaned='CLEANED' in cli('cleanup')
- summary=dict(cases=results,total=len(results),passed=sum(c['status']=='PASS' for c in results),failed=sum(c['status']=='FAIL' for c in results),fixture_schema_cleaned=cleaned,live_provider_calls=0,application_table_writes=0)
+ summary=dict(locked_login=current['status'] if current and current['case_id']=='BUG-03' else 'NOT_RUN',cases=results,total=len(results),passed=sum(c['status']=='PASS' for c in results),failed=sum(c['status']=='FAIL' for c in results),fixture_schema_cleaned=cleaned,live_provider_calls=0,application_table_writes=0)
  (OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps({k:v for k,v in summary.items() if k!='cases'}),flush=True)
 raise SystemExit(1 if summary['failed'] else 0)

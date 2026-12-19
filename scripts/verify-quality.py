@@ -22,7 +22,7 @@ if a.suite in ['all','lint']:
   if r.returncode:errors.append({'file':str(f.relative_to(ROOT)),'error':r.stderr})
  (OUT/'lint.json').write_text(json.dumps({'php_files':len(phpfiles),'js_files':len(jsfiles),'errors':errors},indent=2)+'\n');results.append({'name':'lint','pass':not errors,'exit_code':int(bool(errors))})
 if a.suite in ['all','pure']:
- for f in ['environment.php','domain_entities.php','order_schedule.php','sepay.php','voucher_input.php','chatbot.php']:run('pure-'+Path(f).stem,[a.php,'tests/'+f])
+ for f in ['environment.php','domain_entities.php','order_schedule.php','sepay.php','voucher_input.php','chatbot.php','exp05_refactor.php']:run('pure-'+Path(f).stem,[a.php,'tests/'+f])
 if a.suite in ['all','database']:
  if env.get('SOMI_ALLOW_TEST_SCHEMA')!='1':raise SystemExit('SOMI_ALLOW_TEST_SCHEMA=1 is required for TEMP/isolated schema tests; never run against application tables.')
  env.update(SOMI_REVIEW_RACE_FIXTURE='1',SOMI_VOUCHER_RACE_FIXTURE='1')

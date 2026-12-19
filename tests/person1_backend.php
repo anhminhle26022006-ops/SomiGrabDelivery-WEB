@@ -4,6 +4,7 @@ if(PHP_SAPI!=='cli')exit(1);
 require_once __DIR__.'/../app/Config/database.php';
 require_once __DIR__.'/../app/Services/CustomerOrderService.php';
 require_once __DIR__.'/../app/Services/AdminService.php';
+require_once __DIR__.'/../app/Services/AdminConsoleService.php';
 require_once __DIR__.'/../app/Services/AdminPolicyService.php';
 require_once __DIR__.'/../app/Services/Person1Worker.php';
 require_once __DIR__.'/../app/Services/AuthRateLimiter.php';
@@ -38,6 +39,33 @@ try{
     $admin=new AdminService($db);$policies=new AdminPolicyService($db);$gateway=new TestGateway();$payments=new PaymentService($db,$gateway);$orders=new CustomerOrderService($db);
     AccessControl::requirePermission($db,1,'ADMIN','payment.refund');check(true,'admin permission seeded');
     rejects(fn()=>AccessControl::requirePermission($db,2,'ADMIN','payment.refund'),'PERMISSION_DENIED');
+    // Roll back the account fixtures so later scenarios keep their original data.
+    $db->beginTransaction();
+    try {
+        $console = new AdminConsoleService($db);
+        $db->prepare('UPDATE users SET full_name=? WHERE user_id=3')->execute(['Rate%_A\\B']);
+        foreach (['%', '_', '\\', '%_A\\B', 'rAtE'] as $needle) {
+            $filter = ['q' => $needle];
+            $lists = [$admin->users(1, $filter), $console->accounts(1, $filter)['items']];
+            foreach ($lists as $i => $list) {
+                check(count($list) === 1 && (int)$list[0]['user_id'] === 3, "BUG-01 literal search $i: $needle");
+            }
+        }
+        foreach (['RateX', 'Rate%XA', 'missing', 'ZZ%_'] as $needle) {
+            $filter = ['q' => $needle];
+            check($admin->users(1, $filter) === [], "BUG-01 no match: $needle");
+            check($console->accounts(1, $filter)['items'] === [], "BUG-01 console no match: $needle");
+        }
+        $db->exec("INSERT INTO user_roles(user_id,role_id) SELECT 3,role_id FROM roles WHERE role_code='ADMIN'");
+        $db->exec("UPDATE users SET account_status='PENDING_VERIFICATION',email_verified_at=NULL,phone_verified_at=NULL WHERE user_id=3");
+        $admin->accountStatus(1, 3, 'SUSPENDED', 'BUG-02 regression');
+        check(value($db, 'SELECT account_status FROM users WHERE user_id=3') === 'SUSPENDED', 'BUG-02 pending admin can be suspended');
+        check(value($db, 'SELECT account_status FROM users WHERE user_id=1') === 'ACTIVE', 'BUG-02 active admin remains');
+        check((int)value($db, "SELECT count(*) FROM account_status_history WHERE user_id=3 AND old_status='PENDING_VERIFICATION' AND new_status='SUSPENDED'") === 1, 'BUG-02 history recorded once');
+        rejects(fn()=>$admin->accountStatus(1, 3, 'ACTIVE', 'Still unverified'), 'VERIFICATION_REQUIRED');
+    } finally {
+        $db->rollBack();
+    }
     rejects(fn()=>tx($db,fn()=>$admin->accountStatus(1,1,'SUSPENDED','Test')),'SELF_STATUS_CHANGE_FORBIDDEN');
     tx($db,fn()=>$admin->accountStatus(1,3,'SUSPENDED','Test'));rejects(fn()=>AccessControl::requirePermission($db,3,'CUSTOMER','order.create'),'PERMISSION_DENIED');
     tx($db,fn()=>$admin->accountStatus(1,3,'ACTIVE','Test'));check(value($db,'SELECT account_status FROM users WHERE user_id=3')==='ACTIVE','unlock verified account');

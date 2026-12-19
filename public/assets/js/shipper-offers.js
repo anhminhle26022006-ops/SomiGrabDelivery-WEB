@@ -8,6 +8,8 @@
 
   let available = false;
   let offers = [];
+  const params = new URLSearchParams(location.search);
+  let targetOrder = params.get('view') === 'offers' ? params.get('order_id') : null;
   let offerNotice = null;
   let pollTimer = null;
   let heartbeatTimer = null;
@@ -160,6 +162,12 @@
       offers = result.items;
       offerNotice = result.notice;
       if (!unchanged) renderOffers();
+      if (targetOrder) {
+        const target = offers.find(item => String(item.order_id) === targetOrder);
+        targetOrder = null;
+        if (target) openDetail(target);
+        else toast('Đơn không còn khả dụng.');
+      }
       feedStatus(changed || (offers.length || feedError ? '' : feedMessage));
     } catch (error) {
       if (error.status === 401) clearInterval(pollTimer);

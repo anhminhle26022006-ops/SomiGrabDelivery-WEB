@@ -231,6 +231,46 @@ def quality_case(n):
    check(all(token not in text for token in ['TC_PRIVATE_CANARY','TC_QA_FAKE_KEY','SQLSTATE','Stack trace','SOMI_DB_PASSWORD']),'Response/log omit canaries, DSN and stack')
   return
 
+def moderation_http():
+ global current
+ current=dict(case_id='TC-FULL-063',scope='Local HTTP and SQL only',status='FAIL',assertions=[],http=[])
+ try:
+  cli('qa-reset')
+  endpoint='/public/api/admin/actions.php'
+  listing='/public/api/admin/console.php?section=reviews&rating=4'
+  status,p=request(REVIEW,body=rp(rating=4,comment='Test review'))
+  check(status==201,'Customer review created')
+  rid=p['review']['review_id']
+  data=dict(action='MODERATE_REVIEW',review_id=rid,visibility='HIDDEN',reason='Policy')
+  before=snap()
+  check(request(listing,'GET',role='admin')[0]==200,'Authorized list')
+  check(request(listing,'GET',role='a')[0]==403,'Customer cannot read admin list')
+  check(request(listing,body={'rating':1},role='admin')[0]==405,'List remains read-only')
+  for role,expected in [(None,401),('a',403),('shipper',403)]:
+   check(request(endpoint,body=data,role=role)[0]==expected,'Moderation requires admin',expected=expected)
+  for update in [dict(reason='  '),dict(rating=1),dict(visibility='DELETE')]:
+   check(request(endpoint,body=data|update,role='admin')[0]==422,'Invalid moderation rejected')
+  check(before==snap(),'Rejected operations preserve database and audit')
+  for index,(state,expected) in enumerate([('HIDDEN',None),('VISIBLE','Test review')],1):
+   payload=data|dict(visibility=state)
+   check(request(endpoint,body=payload,role='admin')[0]==200,'Moderation accepted',state=state)
+   check(request(endpoint,body=payload,role='admin')[0]==409,'Duplicate transition rejected')
+   status,items=request(listing,'GET',role='admin')
+   row=items['items'][0]
+   check(status==200 and row['comment']==expected and 'hidden_comment' not in row,'Admin display follows visibility')
+   status,detail=request(REVIEW+'?code=QA-DONE','GET')
+   check(status==200 and detail['review']['comment']==expected and int(detail['review']['rating'])==4,'Customer visibility and rating')
+   after=snap()
+   audits=[a for a in after['audit_logs'] if a['action']=='REVIEW_VISIBILITY_CHANGED']
+   check(len(audits)==index and after['shipper_profiles']==before['shipper_profiles'],'One audit per change, no score mutation')
+  config(deny_permission='review.moderate',role_id=1)
+  check(request(endpoint,body=data,role='admin')[0]==403,'Admin lacking moderation permission denied')
+  check(snap()==after,'Permission denial has no review or audit side effects')
+  current['status']='PASS'
+ finally:
+  (OUT/'TC-FULL-063-local.json').write_text(json.dumps(current,indent=2),encoding='utf-8')
+  print('TC-FULL-063 local HTTP',current['status'],flush=True)
+
 def locked_login_regression():
  global current
  current=dict(case_id='BUG-03',assertions=[],http=[],status='FAIL')
@@ -265,6 +305,7 @@ try:
  for n in [*range(1,36),44]:run(f'TC-R-{n:03}',lambda n=n:rating_case(n))
  for n in [12,13,14,15,16,17,18,20,21,22,23,24]:run(f'TC-C-{n:03}',lambda n=n:chat_case(n))
  for n in range(1,9):run(f'TC-Q-{n:03}',lambda n=n:quality_case(n))
+ moderation_http()
  locked_login_regression()
 finally:
  if server:server.terminate();server.wait(timeout=10)

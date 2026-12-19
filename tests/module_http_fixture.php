@@ -39,6 +39,11 @@ if($mode==='init'){
  INSERT INTO order_assignments VALUES(1,1,4,'COMPLETED'),(3,3,4,'COMPLETED'),(5,5,4,'COMPLETED');");
  $sql=file_get_contents(__DIR__.'/../database/migrations/20261130_sqa_qc_features.sql');
  $sql=preg_replace('/^BEGIN;\s*|^COMMIT;\s*|^SET LOCAL search_path[^;]+;\s*/m','',$sql);$db->exec($sql);
+ $db->exec("ALTER TABLE order_reviews ADD COLUMN updated_at timestamptz DEFAULT now();
+   INSERT INTO permissions(permission_code) VALUES('account.read'),('order.read_all') ON CONFLICT DO NOTHING;
+   INSERT INTO role_permissions SELECT 1,permission_id FROM permissions WHERE permission_code IN ('account.read','order.read_all') ON CONFLICT DO NOTHING;");
+ $sql=file_get_contents(__DIR__.'/../database/migrations/20261219_review_moderation.sql');
+ $sql=preg_replace('/^BEGIN;\s*|^COMMIT;\s*|^SET LOCAL search_path[^;]+;\s*/m','',$sql);$db->exec($sql);
  $db->commit();
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  $directory=__DIR__.'/.runtime/'.$schema;mkdir($directory,0777,true);ini_set('session.save_path',$directory);$sessions=[];
@@ -71,7 +76,7 @@ if(PHP_SAPI==='cli'){
 }
 $path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);
 if($path==='/__qa/assistant')require __DIR__.'/qa_case_fixture.php';
-$allowed=['/public/api/auth/login.php','/public/api/customer/orders.php','/public/api/admin/vouchers.php','/public/api/customer/vouchers.php','/public/api/customer/reviews.php','/public/api/customer/assistant.php'];
+$allowed=['/public/api/admin/console.php','/public/api/admin/actions.php','/public/api/auth/login.php','/public/api/customer/orders.php','/public/api/admin/vouchers.php','/public/api/customer/vouchers.php','/public/api/customer/reviews.php','/public/api/customer/assistant.php'];
 if($path==='/health'){header('Content-Type: application/json');echo '{"fixture":true}';return;}
 if(!in_array($path,$allowed,true)){http_response_code(404);return;}
 if (PHP_SAPI === 'cli-server' && getenv('SOMI_COVERAGE_DIR')) {

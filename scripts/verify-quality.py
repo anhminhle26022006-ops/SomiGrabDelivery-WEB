@@ -28,8 +28,11 @@ if a.suite in ['all','database']:
  env.update(SOMI_REVIEW_RACE_FIXTURE='1',SOMI_VOUCHER_RACE_FIXTURE='1')
  for f in ['vouchers.php','sqa_qc_migration.php','zero_amount_payment.php','customer_reviews.php','customer_reviews_concurrency.php','vouchers_concurrency.php','customer_orders.php','person1_backend.php','three_module_integration.php']:run('db-'+Path(f).stem,[a.php,'tests/'+f])
  env['SOMI_MODULE_HTTP_OUTPUT']=str((OUT/'modules-http.json').resolve());run('http-modules',[sys.executable,'tests/module_http.py'])
+ for case in ('063','080','079','078'):
+  run('local-TC-FULL-'+case,[a.php,'tests/full_local.php',case])
 if a.suite in ['all','browser']:
  for name,f in [('voucher','admin_vouchers_browser.cjs'),('rating','customer_review_browser.cjs'),('chatbot','chatbot_browser.cjs')]:
   env['SOMI_AUDIT_OUTPUT']=str((OUT/('browser-'+name)).resolve());run('browser-'+name,['node','tests/'+f])
  run('browser-exp03',['node','tests/exp03_browser.cjs'])
+ run('browser-full-local',['node','tests/full_local_browser.cjs'])
 summary={'run_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'suite':a.suite,'checks':results,'passed':sum(r['pass'] for r in results),'total':len(results),'live_provider_calls':0,'note':'Browser API/model mocks; database tests use TEMP or dedicated schemas. Not live Render acceptance.'};(OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps({'suite':a.suite,'passed':summary['passed'],'total':summary['total'],'output':str(OUT)}));raise SystemExit(0 if all(x['pass'] for x in results) else 1)

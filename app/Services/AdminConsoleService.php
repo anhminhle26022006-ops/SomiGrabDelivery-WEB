@@ -34,7 +34,11 @@ final class AdminConsoleService
     public function accounts(int $admin,array $in):array{
         $this->guard($admin,'account.read');$where='TRUE';$params=[];
         if(isset($in['role'])){if(!in_array($in['role'],['CUSTOMER','SHIPPER','ADMIN'],true))DeliveryInput::invalid('role');$where.=' AND EXISTS(SELECT 1 FROM user_roles ur JOIN roles r USING(role_id) WHERE ur.user_id=u.user_id AND r.role_code=?)';$params[]=$in['role'];}
-        if(!empty($in['q'])){$term=DeliveryInput::text($in['q'],'q',100);$where.=' AND (u.full_name ILIKE ? OR u.email ILIKE ? OR u.phone ILIKE ?)';array_push($params,'%'.$term.'%','%'.$term.'%','%'.$term.'%');}
+        if (isset($in['q']) && $in['q'] !== '') {
+            $pattern = AdminService::accountSearchPattern(DeliveryInput::text($in['q'], 'q', 100));
+            $where .= ' AND (u.full_name ILIKE ? OR u.email ILIKE ? OR u.phone ILIKE ?)';
+            array_push($params, $pattern, $pattern, $pattern);
+        }
         if(!empty($in['status'])){if(!in_array($in['status'],['ACTIVE','SUSPENDED','PENDING_VERIFICATION','CLOSED'],true))DeliveryInput::invalid('status');$where.=' AND u.account_status=?';$params[]=$in['status'];}
         if(!empty($in['verification'])){if(!in_array($in['verification'],['PENDING','NEEDS_INFO','APPROVED','REJECTED'],true))DeliveryInput::invalid('verification');$where.=' AND sp.verification_status=?';$params[]=$in['verification'];}
         $data=AdminWorkQueue::page($this->db,"SELECT CASE WHEN sp.verification_status='PENDING' THEN 0 ELSE 1 END AS work_priority,u.user_id,u.full_name,u.email,u.phone,u.nationality_code,u.account_status,u.created_at,

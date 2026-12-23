@@ -126,7 +126,7 @@ def preview_case(n):
  before=snap();status,p=request(PREVIEW,body=payload);check(status==expected,'Preview HTTP expected',expected=expected,actual=status)
  if expected==200:check(p['voucher']['discount_minor']==discount,'Exact discount in minor units',expected=discount,actual=p['voucher']['discount_minor'])
  else:check(p.get('code')==error,'Specific rejection code',expected=error,actual=p.get('code'))
- check(before==snap(),'Preview does not write orders, redemption, voucher or audit')
+ check('payments' in before and before==snap(),'Preview does not write orders, payments, redemptions, vouchers or audit')
 
 def rating_case(n):
  payload=rp();expected=201

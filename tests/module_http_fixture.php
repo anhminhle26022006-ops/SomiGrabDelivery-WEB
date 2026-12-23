@@ -23,6 +23,7 @@ if($mode==='init'){
  CREATE TABLE role_permissions(role_id bigint,permission_id bigint,UNIQUE(role_id,permission_id));
  CREATE TABLE user_roles(user_id bigint,role_id bigint);
  CREATE TABLE orders(order_id bigint PRIMARY KEY,customer_id bigint,order_code text,status text,currency_code text DEFAULT 'VND',total_charge_minor bigint DEFAULT 50000,created_at timestamptz DEFAULT now());
+ CREATE TABLE payments(payment_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,order_id bigint NOT NULL UNIQUE REFERENCES orders(order_id),amount_minor bigint NOT NULL,currency_code text,method text,provider text,status text DEFAULT 'PENDING',created_at timestamptz DEFAULT now());
  CREATE TABLE order_assignments(assignment_id bigint PRIMARY KEY,order_id bigint,shipper_id bigint,assignment_status text);
  CREATE TABLE order_reviews(review_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,order_id bigint UNIQUE,customer_id bigint,shipper_id bigint,rating smallint CHECK(rating BETWEEN 1 AND 5),comment text,created_at timestamptz DEFAULT now());
  CREATE TABLE qa_provider_calls(call_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,input_bytes int);

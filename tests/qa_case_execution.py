@@ -17,8 +17,10 @@ def config(**values):return json.loads(cli('qa-config',values))
 def check(ok,label,**values):
  current['assertions'].append(dict(check=label,pass_=bool(ok),**values))
  if not ok:raise AssertionError(label)
-def request(endpoint,method='POST',body=None,role='a',origin=True,content='application/json',raw=None):
+def request(endpoint,method='POST',body=None,role='a',origin=True,content='application/json',raw=None,fetch_site=None):
+ if fetch_site not in (None,'same-origin'):raise ValueError('Unexpected fixture site')
  headers={'Content-Type':content,'Accept':'application/json'}
+ if fetch_site:headers['Sec-Fetch-Site']=fetch_site
  if role:headers['Cookie']='PHPSESSID='+fixture['sessions'][role]
  if origin:headers['Origin']=base if origin is True else origin
  data=raw if raw is not None else (json.dumps(body,ensure_ascii=False).encode('utf-8') if body is not None else None)
@@ -29,7 +31,7 @@ def request(endpoint,method='POST',body=None,role='a',origin=True,content='appli
   text=response.read().decode('utf-8','replace')
   try:payload=json.loads(text)
   except ValueError:payload={'not_json':True}
-  current['http'].append(dict(endpoint=endpoint,method=method,status=response.status,body=payload,request_bytes=len(data or b'')))
+  current['http'].append(dict(endpoint=endpoint,method=method,status=response.status,body=payload,allow=response.headers.get("Allow"),fetch_site=fetch_site,request_bytes=len(data or b'')))
   return response.status,payload
 ADMIN='/public/api/admin/vouchers.php';REVIEW='/public/api/customer/reviews.php';PREVIEW='/public/api/customer/vouchers.php';CHAT='/__qa/assistant'
 def av(**overrides):
@@ -56,7 +58,7 @@ def run(case_id,fn):
 
 def admin_case(n):
  payload=av();expected=201
- overrides={2:dict(discount_type='PERCENT',discount_value=1500),3:dict(code='  tc_fixed  '),4:dict(code='AB'),5:dict(code='A'*41),6:dict(code='ABC!'),7:dict(code='tc_fixed'),8:dict(discount_value=0),9:dict(discount_value=-1),10:dict(discount_value=1.5),11:dict(discount_value=True),12:dict(discount_type='PERCENT',discount_value=10001),13:dict(min_order_minor='0'),14:dict(currency_code='EUR'),15:dict(active='false'),16:dict(ends_at=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=2)).isoformat()),17:dict(usage_limit=0),18:dict(usage_limit=None,max_discount_minor=None),20:dict(action='UPDATE',voucher_id=9999999),21:dict(starts_at='not-a-date')}
+ overrides={2:dict(discount_type='PERCENT',discount_value=1500),3:dict(code='  tc_case_'+os.urandom(4).hex()+'  '),4:dict(code='AB'),5:dict(code='A'*41),6:dict(code='ABC!'),7:dict(code='tc_fixed'),8:dict(discount_value=0),9:dict(discount_value=-1),10:dict(discount_value=1.5),11:dict(discount_value=True),12:dict(discount_type='PERCENT',discount_value=10001),13:dict(min_order_minor='0'),14:dict(currency_code='EUR'),15:dict(active='false'),16:dict(ends_at=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=2)).isoformat()),17:dict(usage_limit=0),18:dict(usage_limit=None,max_discount_minor=None),20:dict(action='UPDATE',voucher_id=9999999),21:dict(starts_at='not-a-date')}
  if n in [7,19,22]:
   seed=seed_admin()
   if n==19:payload=av(action='UPDATE',voucher_id=seed['voucher_id'],title='Updated title',active=False)
@@ -205,11 +207,20 @@ def quality_case(n):
   for path,body,role in [(REVIEW,rp(),'a'),(ADMIN,av(),'admin'),(CHAT,{'message':'Hi'},'a')]:
    before=snap()
    if n==4:
+    # A malformed field reaches validation only after the origin guard accepts the request.
+    for origin_flag,site in [(True,None),(False,'same-origin')]:
+     status,p=request(path,body=body|{'unexpected':True},role=role,origin=origin_flag,fetch_site=site)
+     check(status==422 and p.get('code')=='INVALID_FIELDS','Same-origin reaches validation '+path,site=site)
     for origin in ['https://evil.example.invalid',False]:
      status,p=request(path,body=body,role=role,origin=origin);check(status==403 and p.get('code')=='ORIGIN_REQUIRED','Reject missing/foreign origin '+path)
    else:
     for method,content,raw,extra,status_expected in [('POST','text/plain',None,None,415),('POST','application/json',b'{bad',None,400),('POST','application/json',b'[]',None,400),('DELETE','application/json',None,None,405),('POST','application/json',None,{'unexpected':True},422)]:
      status,p=request(path,method,body|extra if extra else body,role,content=content,raw=raw);check(status==status_expected,'Reject protocol variant '+path,expected=status_expected,actual=status)
+     code={415:'JSON_REQUIRED',400:'INVALID_JSON',405:'METHOD_NOT_ALLOWED',422:'INVALID_FIELDS'}[status_expected]
+     check(p.get('code')==code,'Protocol error code '+path,expected=code)
+     if status==405:
+      methods={v.strip() for v in (current['http'][-1]['allow'] or '').split(',')}
+      check(methods==({'POST'} if path==CHAT else {'GET','POST'}),'Allow header '+path)
    check(before==snap(),'Protocol rejected without mutation/model call')
   return
  if n==6:
@@ -228,7 +239,7 @@ def quality_case(n):
   for mode in ['timeout','429','json']:
    config(model_mode=mode);status,p=request(CHAT,body={'message':'Hi'});check(status==200 and str(p.get('answer','')).startswith(('Gemini đang tạm thời chưa kết nối.','Gemini is temporarily unavailable.')),'Provider failure serves approved FAQ fallback')
    text=json.dumps(p)+Path(log.name).read_text(encoding='utf-8',errors='replace')
-   check(all(token not in text for token in ['TC_PRIVATE_CANARY','TC_QA_FAKE_KEY','SQLSTATE','Stack trace','SOMI_DB_PASSWORD']),'Response/log omit canaries, DSN and stack')
+   check(all(token not in text for token in ['TC_PRIVATE_CANARY','qa-private@example.invalid','0900000842','TC_QA_FAKE_KEY','SQLSTATE','Stack trace','SOMI_DB_PASSWORD']),'Response/log omit canaries, DSN and stack')
   return
 
 def moderation_http():

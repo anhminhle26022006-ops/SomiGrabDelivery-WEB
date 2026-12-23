@@ -58,10 +58,10 @@ if(PHP_SAPI==='cli'){
    CREATE TABLE auth_rate_limits(bucket_hash text PRIMARY KEY, attempts integer, window_started_at timestamptz DEFAULT now());
    INSERT INTO user_roles VALUES(91,2)");
   $password=bin2hex(random_bytes(16));
-  $db->prepare("INSERT INTO users(user_id,email,password_hash,account_status) VALUES(91,'locked@example.invalid',?,'LOCKED')")
+  $db->prepare("INSERT INTO users(user_id,email,password_hash,account_status) VALUES(91,'locked@example.invalid',?,'SUSPENDED')")
      ->execute([password_hash($password,PASSWORD_DEFAULT)]);
   $hash=$db->query("SELECT password_hash FROM users JOIN user_roles USING(user_id) JOIN roles USING(role_id)
-    WHERE email='locked@example.invalid' AND role_code='CUSTOMER' AND account_status='LOCKED'")->fetchColumn();
+    WHERE email='locked@example.invalid' AND role_code='CUSTOMER' AND account_status='SUSPENDED'")->fetchColumn();
   if(!$hash || !password_verify($password,$hash))throw new RuntimeException('Invalid locked login fixture');
   echo $password;
   exit;

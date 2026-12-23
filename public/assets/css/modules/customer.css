@@ -53,6 +53,9 @@ body[data-page="customer"] a { text-decoration: none; }
 .c-muted { color: var(--c-muted); }
 .c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Keep scrolled-to and focused content clear of the sticky top bar (WCAG 2.4.11). */
+html { scroll-padding-top: 80px; }
+
 /* ---------- Top bar ---------- */
 .c-top {
   position: sticky; top: 0; z-index: 30;
@@ -526,6 +529,7 @@ body[data-page="customer"] .modal-footer > * { margin: 0; }
   .c-avatar-btn { padding: 4px; }
 }
 @media (max-width: 760px) {
+  html { scroll-padding-top: 72px; }
   .c-top { gap: 12px; min-height: 60px; }
   .c-nav { display: none; }
   .c-bell { display: none; }

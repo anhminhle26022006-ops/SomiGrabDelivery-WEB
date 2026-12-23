@@ -17,7 +17,8 @@ function tx(PDO $db,callable $fn){$db->beginTransaction();try{$r=$fn();$db->comm
 function rejects(callable $fn,string $code):void{try{$fn();}catch(DeliveryApiError $e){check($e->errorCode===$code,$code.' got '.$e->errorCode);return;}throw new RuntimeException('Expected '.$code);}
 final class TestGateway implements PaymentProvider{
     public function name():string{return 'TEST';}public function assertConfigured():void{}
-    public function checkout(array $p,string $key):array{return ['provider_payment_ref'=>'TEST-'.$p['payment_id'],'checkout_url'=>'https://example.invalid/pay'];}
+    public array $checkoutCalls=[];
+    public function checkout(array $p,string $key):array{$this->checkoutCalls[]=$p;return ['provider_payment_ref'=>'TEST-'.$p['payment_id'],'checkout_url'=>'https://example.invalid/pay'];}
     public function reconcile(array $p):array{return ['status'=>'PENDING'];}
     public function refund(array $r,array $p,string $key):array{return ['kind'=>'REFUND','payment_id'=>$p['payment_id'],'event_id'=>'refund-'.$r['refund_id'],'refund_id'=>$r['refund_id'],'provider_payment_ref'=>$p['provider_payment_ref'],'provider_refund_id'=>'test-refund-'.$r['refund_id'],'amount_minor'=>$r['refund_amount_minor'],'currency_code'=>$r['currency_code'],'status'=>'SUCCEEDED'];}
     public function verifyCallback(string $raw,array $headers):array{throw new LogicException('No external callback in fixtures.');}
@@ -86,9 +87,27 @@ try{
     $id=newOrder($db);rejects(fn()=>tx($db,fn()=>$payments->create(3,$id,'CARD','fixture-0001')),'ORDER_NOT_FOUND');
     $pay=tx($db,fn()=>$payments->create(2,$id,'CARD','fixture-0001'));check(tx($db,fn()=>$payments->create(2,$id,'CARD','fixture-0001'))['payment_id']===$pay['payment_id'],'payment creation replay');rejects(fn()=>tx($db,fn()=>$payments->create(2,$id,'CARD','fixture-0002')),'PAYMENT_ALREADY_EXISTS');
     $worker=new Person1Worker($db,$gateway,static fn()=> 'test-message-id');$worker->execute(['kind'=>'PAYMENT_CHECKOUT','payload'=>['payment_id'=>$pay['payment_id']]]);
+    $sent=$gateway->checkoutCalls[0]??[];
+    check(count($gateway->checkoutCalls)===1 && (int)($sent['order_id']??0)===$id
+        && (string)$sent['amount_minor']===(string)value($db,'SELECT total_charge_minor FROM orders WHERE order_id=?',[$id])
+        && $sent['currency_code']===value($db,'SELECT currency_code FROM orders WHERE order_id=?',[$id]),
+        'TC-FULL-027 checkout matches persisted order, amount and currency');
+    $snapshotPayment=static fn()=>value($db,"SELECT jsonb_build_array(to_jsonb(p),to_jsonb(o),
+        (SELECT count(*) FROM payment_transactions t WHERE t.payment_id=p.payment_id))
+        FROM payments p JOIN orders o USING(order_id) WHERE p.payment_id=?",[$pay['payment_id']]);
+    $beforeMismatch=$snapshotPayment();
     $event=['kind'=>'PAYMENT','payment_id'=>$pay['payment_id'],'event_id'=>'test-paid-1','provider_payment_ref'=>'TEST-'.$pay['payment_id'],'amount_minor'=>'100','currency_code'=>'VND','status'=>'PAID'];
     rejects(fn()=>tx($db,fn()=>$payments->applyVerified(array_replace($event,['amount_minor'=>'99']),'TEST')),'PAYMENT_MISMATCH');
-    tx($db,fn()=>$payments->applyVerified($event,'TEST'));check(value($db,'SELECT status FROM orders WHERE order_id=?',[$id])==='SEARCHING_SHIPPER','verified payment starts matching');check(tx($db,fn()=>$payments->applyVerified($event,'TEST'))['duplicate'],'callback replay');rejects(fn()=>tx($db,fn()=>$payments->applyVerified(array_replace($event,['status'=>'FAILED']),'TEST')),'CALLBACK_CONFLICT');
+    check($beforeMismatch!==false && $beforeMismatch===$snapshotPayment(),'TC-FULL-028 rejected amount leaves order, payment and receipt count intact');
+    $receipts=static fn()=>value($db,"SELECT coalesce(jsonb_agg(to_jsonb(t) ORDER BY provider_transaction_id),'[]')
+        FROM payment_transactions t WHERE payment_id=?",[$pay['payment_id']]);
+    $beforeReceipts=$receipts();
+    tx($db,fn()=>$payments->applyVerified($event,'TEST'));check(value($db,'SELECT status FROM orders WHERE order_id=?',[$id])==='SEARCHING_SHIPPER','verified payment starts matching');
+    $paidReceipts=$receipts();
+    check(count(json_decode($paidReceipts,true))===count(json_decode($beforeReceipts,true))+1,'TC-FULL-029 one new receipt');
+    check(tx($db,fn()=>$payments->applyVerified($event,'TEST'))['duplicate'],'callback replay');
+    check($paidReceipts===$receipts(),'TC-FULL-029 replay leaves ledger intact');
+    rejects(fn()=>tx($db,fn()=>$payments->applyVerified(array_replace($event,['status'=>'FAILED']),'TEST')),'CALLBACK_CONFLICT');
     tx($db,fn()=>$orders->cancel(2,$id,'Test'));$refund=tx($db,fn()=>$payments->requestRefund($id,'CUSTOMER_CANCELLATION','event-refund:'.$id.':CUSTOMER_CANCELLATION'));check((string)$refund['refund_amount_minor']==='100','cancel refund amount');rejects(fn()=>tx($db,fn()=>$payments->requestRefund($id,'CUSTOMER_CANCELLATION','other-key')),'REFUND_ALREADY_RESERVED');
     $worker->execute(['kind'=>'REFUND','payload'=>['refund_id'=>$refund['refund_id']]]);$worker->execute(['kind'=>'REFUND','payload'=>['refund_id'=>$refund['refund_id']]]);check(value($db,'SELECT status FROM payments WHERE payment_id=?',[$pay['payment_id']])==='REFUNDED','refund is confirmed once');
     $late=newOrder($db);$lp=tx($db,fn()=>$payments->create(2,$late,'GATEWAY','fixture-late'));tx($db,fn()=>$orders->cancel(2,$late,'Test'));tx($db,fn()=>$payments->applyVerified(array_replace($event,['payment_id'=>$lp['payment_id'],'event_id'=>'late-paid','provider_payment_ref'=>'LATE']),'TEST'));check(value($db,'SELECT status FROM orders WHERE order_id=?',[$late])==='CANCELLED','late payment cannot reopen cancellation');check((int)value($db,"SELECT count(*) FROM order_events WHERE order_id=? AND event_type='RefundRequested'",[$late])===1,'late payment requests refund');

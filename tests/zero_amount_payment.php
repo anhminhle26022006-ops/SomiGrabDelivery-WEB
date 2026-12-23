@@ -48,6 +48,9 @@ try {
     verifyZero((int)$db->query('SELECT count(*) FROM payments')->fetchColumn()===3,'One payment per order');
     verifyZero((int)$db->query('SELECT count(*) FROM payment_transactions')->fetchColumn()===6,'One payment and refund receipt per order');
     verifyZero((int)$db->query("SELECT count(*) FROM background_jobs WHERE kind IN ('PAYMENT_CHECKOUT','PAYMENT_RECONCILE','REFUND')")->fetchColumn()===0,'No money provider jobs');
+    verifyZero((int)$db->query("SELECT count(*) FROM payment_transactions
+        WHERE provider IS DISTINCT FROM 'NO_CHARGE' OR amount_minor IS DISTINCT FROM 0")->fetchColumn()===0,
+        'TC-FULL-030 no external callback receipts or nonzero transfers');
     $db->rollBack();
     echo json_encode(['result'=>'PASS','checks'=>$checks,'persistent_database_writes'=>0,'provider_requests'=>0]).PHP_EOL;
 } catch (Throwable $error) {

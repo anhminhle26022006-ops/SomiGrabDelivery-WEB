@@ -27,11 +27,44 @@ try{for(const module of ['Voucher','Rating','Chatbot'])for(const language of ['v
  if(module==='Rating'&&state==='success')await page.locator('[data-star="5"]').waitFor();
  if(module==='Chatbot'&&state!=='empty'&&state!=='loading')await page.waitForFunction(()=>!document.querySelector('[data-send]').disabled);
  await page.waitForTimeout(300);const root=page.locator(rootSelector);const text=await root.innerText();const geometry=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
- const controls=root.locator('button:visible:enabled,input:visible:enabled,textarea:visible:enabled,a:visible').first();let focus=true;if(await controls.count()){await controls.focus();focus=await controls.evaluate(el=>document.activeElement===el);}
+ const controls=root.locator('button:visible:enabled,input:visible:enabled,textarea:visible:enabled,a[href]:visible');
+ const count=await controls.count();
+ let keyboard=null,hit=null;
+ if(count){
+  const first=controls.first();
+  await first.scrollIntoViewIfNeeded();
+  hit=await first.evaluate(el=>{
+   const r=el.getBoundingClientRect();
+   return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+  });
+  await first.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  keyboard=await first.evaluate(el=>el===document.activeElement);
+ }
+ const focus=!count||(hit&&keyboard);
+ await page.setViewportSize({width:768,height:1024});
+ await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+ const tablet=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+ await page.setViewportSize({width,height:width===390?844:1000});
  const filename=`${module}-${language}-${width}-${state}.png`;await page.screenshot({path:path.join(out,filename),fullPage:true});
  let localeOk=module==='Voucher'?!(language==='en'&&/ưu đãi|Đang tải|Tạo voucher|Mã giảm/.test(text)):(await page.locator('html').getAttribute('lang')).startsWith(language);
- const pass=geometry.scroll<=geometry.viewport+1&&errors.length===0&&focus&&localeOk;
- rows.push({module,language,width,state,pass,geometry,focus,locale_ok:localeOk,js_errors:errors,screenshot:filename,api_started:apiStarted});
+ let languageRoundTrip=null;
+ if(module==='Chatbot'&&state==='empty'){
+  const draft=page.locator('#ca-message');
+  await draft.fill('QA draft 072');
+  languageRoundTrip=[];
+  for(const target of [language==='en'?'vi':'en',language]){
+   await page.evaluate(value=>window.dispatchEvent(new StorageEvent('storage',{key:'somi-language',newValue:value})),target);
+   await page.waitForFunction(lang=>document.documentElement.lang.startsWith(lang),target,{timeout:3000});
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+   const retained=await draft.inputValue()==='QA draft 072';
+   const fits=await page.evaluate(lang=>localStorage.getItem('somi-language')===lang&&document.documentElement.scrollWidth<=innerWidth+1,target);
+   languageRoundTrip.push({target,retained,fits});
+  }
+ }
+ const pass=(!languageRoundTrip||languageRoundTrip.every(r=>r.retained&&r.fits))&&geometry.scroll<=geometry.viewport+1&&errors.length===0&&focus&&tablet&&localeOk;
+ rows.push({module,language,width,state,pass,geometry,focus,keyboard,hit,count,tablet,languageRoundTrip,locale_ok:localeOk,js_errors:errors,screenshot:filename,api_started:apiStarted});
  }catch(e){rows.push({module,language,width,state,pass:false,error:e.message,js_errors:errors});}
  finally{await context.close();}
  console.log(module,language,width,state,rows.at(-1).pass?'PASS':'FAIL');

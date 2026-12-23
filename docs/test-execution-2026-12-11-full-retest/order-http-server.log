@@ -1,0 +1,49 @@
+[Fri Dec 11 08:31:18 2026] PHP 8.3.37 Development Server (http://127.0.0.1:3089) started
+[Fri Dec 11 08:31:19 2026] 127.0.0.1:63487 Accepted
+[Fri Dec 11 08:31:20 2026] 127.0.0.1:63487 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:31:20 2026] 127.0.0.1:63487 Closing
+[Fri Dec 11 08:31:20 2026] 127.0.0.1:63489 Accepted
+[Fri Dec 11 08:31:20 2026] 127.0.0.1:63489 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:31:20 2026] 127.0.0.1:63489 Closing
+[Fri Dec 11 08:31:20 2026] 127.0.0.1:63491 Accepted
+[Fri Dec 11 08:31:21 2026] 127.0.0.1:63491 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:31:21 2026] 127.0.0.1:63491 Closing
+[Fri Dec 11 08:31:21 2026] 127.0.0.1:63493 Accepted
+[Fri Dec 11 08:31:21 2026] 127.0.0.1:63493 [200]: POST /public/api/auth/login.php
+[Fri Dec 11 08:31:21 2026] 127.0.0.1:63493 Closing
+[Fri Dec 11 08:31:24 2026] 127.0.0.1:63499 Accepted
+[Fri Dec 11 08:31:24 2026] 127.0.0.1:63499 [200]: GET /public/api/customer/parcel-categories.php
+[Fri Dec 11 08:31:24 2026] 127.0.0.1:63499 Closing
+[Fri Dec 11 08:31:26 2026] 127.0.0.1:63504 Accepted
+[Fri Dec 11 08:31:26 2026] 127.0.0.1:63504 [201]: POST /public/api/customer/orders.php
+[Fri Dec 11 08:31:26 2026] 127.0.0.1:63504 Closing
+[Fri Dec 11 08:31:26 2026] 127.0.0.1:63506 Accepted
+[Fri Dec 11 08:31:26 2026] 127.0.0.1:63506 [200]: GET /public/api/customer/orders.php?id=1
+[Fri Dec 11 08:31:26 2026] 127.0.0.1:63506 Closing
+[Fri Dec 11 08:31:26 2026] 127.0.0.1:63508 Accepted
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63508 [404]: GET /public/api/customer/orders.php?id=10
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63508 Closing
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63510 Accepted
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63510 [404]: GET /public/api/customer/orders.php?id=1
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63510 Closing
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63512 Accepted
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63512 [200]: GET /public/api/customer/orders.php?limit=100
+[Fri Dec 11 08:31:27 2026] 127.0.0.1:63512 Closing
+[Fri Dec 11 08:31:33 2026] 127.0.0.1:63523 Accepted
+[Fri Dec 11 08:31:33 2026] 127.0.0.1:63523 [201]: POST /public/api/customer/orders.php
+[Fri Dec 11 08:31:33 2026] 127.0.0.1:63523 Closing
+[Fri Dec 11 08:31:35 2026] 127.0.0.1:63528 Accepted
+[Fri Dec 11 08:31:35 2026] 127.0.0.1:63528 [200]: GET /public/api/customer/shipper-location.php?order_id=11
+[Fri Dec 11 08:31:35 2026] 127.0.0.1:63528 Closing
+[Fri Dec 11 08:31:35 2026] 127.0.0.1:63530 Accepted
+[Fri Dec 11 08:31:36 2026] 127.0.0.1:63530 [201]: POST /public/api/shipper/location.php
+[Fri Dec 11 08:31:36 2026] 127.0.0.1:63530 Closing
+[Fri Dec 11 08:31:36 2026] 127.0.0.1:63532 Accepted
+[Fri Dec 11 08:31:37 2026] 127.0.0.1:63532 [200]: GET /public/api/customer/shipper-location.php?order_id=11
+[Fri Dec 11 08:31:37 2026] 127.0.0.1:63532 Closing
+[Fri Dec 11 08:31:37 2026] 127.0.0.1:63534 Accepted
+[Fri Dec 11 08:31:37 2026] 127.0.0.1:63534 [404]: GET /public/api/customer/shipper-location.php?order_id=11
+[Fri Dec 11 08:31:37 2026] 127.0.0.1:63534 Closing
+[Fri Dec 11 08:31:38 2026] 127.0.0.1:63537 Accepted
+[Fri Dec 11 08:31:38 2026] 127.0.0.1:63537 [200]: GET /public/api/customer/shipper-location.php?order_id=11
+[Fri Dec 11 08:31:38 2026] 127.0.0.1:63537 Closing

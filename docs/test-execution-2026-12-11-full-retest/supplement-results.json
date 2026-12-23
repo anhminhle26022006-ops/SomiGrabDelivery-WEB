@@ -1,0 +1,48 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "note": "Supplementary fixture adaptations only; original suite FAILs retained. See .fixture.patch.",
+  "suites": [
+    {
+      "name": "person3_backend.supplement",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:49:28.938673+00:00",
+      "finished_utc": "2026-12-10T16:49:34.693718+00:00",
+      "exit_code": 1,
+      "status": "FAIL",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+      ],
+      "stdout": "person3_backend.supplement.stdout.log",
+      "stderr": "person3_backend.supplement.stderr.log"
+    },
+    {
+      "name": "shipper_policy_workflows.supplement",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:49:34.695643+00:00",
+      "finished_utc": "2026-12-10T16:49:45.275560+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\shipper_policy_workflows.fixture.php"
+      ],
+      "stdout": "shipper_policy_workflows.supplement.stdout.log",
+      "stderr": "shipper_policy_workflows.supplement.stderr.log"
+    },
+    {
+      "name": "admin_console.supplement",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:49:45.276026+00:00",
+      "finished_utc": "2026-12-10T16:49:53.167108+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\admin_console.fixture.php"
+      ],
+      "stdout": "admin_console.supplement.stdout.log",
+      "stderr": "admin_console.supplement.stderr.log"
+    }
+  ]
+}

@@ -8,11 +8,21 @@ final class AdminService
     private PDO $db;
     public function __construct(PDO $db){$this->db=$db;}
     private function guard(int $id,string $permission): void {AccessControl::requirePermission($this->db,$id,'ADMIN',$permission);}
+    /** PostgreSQL ILIKE uses backslash as its default escape character. */
+    public static function accountSearchPattern(string $term): string
+    {
+        return '%' . strtr($term, ['\\' => '\\\\', '%' => '\\%', '_' => '\\_']) . '%';
+    }
+
     public function users(int $adminId,array $filter=[]): array
     {
         $this->guard($adminId,'account.read');$params=[];$where='TRUE';
         if(isset($filter['role'])){$role=DeliveryInput::text($filter['role'],'role',20);if(!in_array($role,['CUSTOMER','SHIPPER','ADMIN'],true))DeliveryInput::invalid('role');$where.=' AND EXISTS (SELECT 1 FROM user_roles ur JOIN roles r USING(role_id) WHERE ur.user_id=u.user_id AND r.role_code=?)';$params[]=$role;}
-        if(isset($filter['q'])){$term=DeliveryInput::text($filter['q'],'q',100);$where.=' AND (u.full_name ILIKE ? OR u.email ILIKE ? OR u.phone ILIKE ?)';array_push($params,'%'.$term.'%','%'.$term.'%','%'.$term.'%');}
+        if (isset($filter['q'])) {
+            $pattern = self::accountSearchPattern(DeliveryInput::text($filter['q'], 'q', 100));
+            $where .= ' AND (u.full_name ILIKE ? OR u.email ILIKE ? OR u.phone ILIKE ?)';
+            array_push($params, $pattern, $pattern, $pattern);
+        }
         if(isset($filter['before_id'])){$where.=' AND u.user_id < ?';$params[]=DeliveryInput::id($filter['before_id']);}
         $q=$this->db->prepare('SELECT u.user_id,u.full_name,u.email,u.phone,u.nationality_code,u.app_language,u.account_status,u.created_at,(SELECT verification_status FROM shipper_profiles WHERE user_id=u.user_id) AS verification_status,(SELECT json_agg(r.role_code) FROM user_roles ur JOIN roles r USING(role_id) WHERE ur.user_id=u.user_id) AS roles FROM users u WHERE '.$where.' ORDER BY u.user_id DESC LIMIT 100');$q->execute($params);$items=$q->fetchAll();foreach($items as &$item)$item['roles']=json_decode($item['roles']??'[]',true);return $items;
     }
@@ -26,7 +36,7 @@ final class AdminService
         if($old['account_status']==='CLOSED')throw new DeliveryApiError(409,'ACCOUNT_CLOSED','A closed account cannot be reopened here.');
         if($status==='ACTIVE'&&($old['email_verified_at']===null||$old['phone_verified_at']===null))throw new DeliveryApiError(409,'VERIFICATION_REQUIRED','Both email and phone must be verified before activation.');
         if($status!==$old['account_status']){
-            if($status==='SUSPENDED'){
+            if ($status === 'SUSPENDED' && $old['account_status'] === 'ACTIVE') {
                 $q=$this->db->prepare("SELECT 1 FROM user_roles ur JOIN roles r USING(role_id) WHERE ur.user_id=? AND r.role_code='ADMIN'");$q->execute([$userId]);
                 if($q->fetchColumn()){$n=$this->db->query("SELECT count(*) FROM users u WHERE account_status='ACTIVE' AND EXISTS(SELECT 1 FROM user_roles ur JOIN roles r USING(role_id) WHERE ur.user_id=u.user_id AND r.role_code='ADMIN')")->fetchColumn();if((int)$n<=1)throw new DeliveryApiError(409,'LAST_ADMIN_REQUIRED','At least one active administrator must remain.');}
             }

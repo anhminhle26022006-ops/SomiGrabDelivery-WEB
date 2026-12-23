@@ -1,0 +1,138 @@
+{
+  "result": {
+    "case_id": "TC-FULL-043",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 200,
+    "requirement": "SHP-03",
+    "module": "Delivery",
+    "title": "Không hoàn tất giao hàng khi thiếu điều kiện bắt buộc",
+    "preconditions": "Đơn thiếu arrival hoặc thiếu proof.",
+    "steps": "Gọi complete-delivery khi thiếu từng điều kiện; sau đó đủ điều kiện.",
+    "expected": "Yêu cầu thiếu bị từ chối; khi đủ điều kiện chỉ ghi hoàn tất một lần.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:47.392761+00:00",
+    "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Thiếu arrival/proof bị chặn; đủ điều kiện mới hoàn tất và chỉ tạo một event giao hàng.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "expected ARRIVAL_REQUIRED, got ARRIVAL_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected ARRIVAL_REQUIRED, got ARRIVAL_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "arrival precedes delivery evidence",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "GPS far from destination cannot mark arrival",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "TC-I-016 stale GPS never marks arrival",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "accurate GPS at destination automatically records arrival",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "manual arrival retry is idempotent",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "arrival event emitted exactly once",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "customer sees arrival milestone",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected EVIDENCE_REQUIRED, got EVIDENCE_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "delivered with evidence",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "assignment completed",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "OrderDelivered published once",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected EVIDENCE_REQUIRED, got EVIDENCE_REQUIRED",
+        "pass": true,
+        "source": "shipper_delivery"
+      }
+    ],
+    "evidence": [
+      "shipper_delivery.stdout.log",
+      "shipper_delivery.stderr.log",
+      "shipper_delivery.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "shipper_delivery",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:47.392761+00:00",
+        "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/shipper_delivery.php"
+        ],
+        "stdout": "shipper_delivery.stdout.log",
+        "stderr": "shipper_delivery.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

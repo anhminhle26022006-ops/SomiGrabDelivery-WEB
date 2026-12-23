@@ -1,0 +1,72 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "KYC badges count pending approvals",
+            "pass": true
+        },
+        {
+            "name": "customer badge excludes unrelated shipper-only reviews",
+            "pass": true
+        },
+        {
+            "name": "ticket badge excludes closed rows",
+            "pass": true
+        },
+        {
+            "name": "finance badge counts orders with outstanding admin work",
+            "pass": true
+        },
+        {
+            "name": "order badge counts intervention cases",
+            "pass": true
+        },
+        {
+            "name": "bank badge ignores replaced customer version",
+            "pass": true
+        },
+        {
+            "name": "failed job badge",
+            "pass": true
+        },
+        {
+            "name": "unread badge is scoped to admin workspace",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "old pending ticket precedes newer closed tickets",
+            "pass": true
+        },
+        {
+            "name": "priority-aware page boundary",
+            "pass": true
+        },
+        {
+            "name": "no skipped or duplicate rows across changed priority boundary",
+            "pass": true
+        },
+        {
+            "name": "priority preserves explicit filters",
+            "pass": true
+        },
+        {
+            "name": "old unpaid order is listed before newer non-actionable order",
+            "pass": true
+        },
+        {
+            "name": "pending KYC listed before approved shippers",
+            "pass": true
+        },
+        {
+            "name": "badges decrease after work is completed",
+            "pass": true
+        }
+    ]
+}

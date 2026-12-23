@@ -1,0 +1,23 @@
+{
+  "case_id": "TC-FULL-014",
+  "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+  "started_utc": "2026-12-11T01:08:20+00:00",
+  "status": "PASS",
+  "finished_utc": "2026-12-11T01:08:20+00:00",
+  "assertions": [
+    {
+      "name": "normalize geocode result",
+      "pass": true
+    },
+    {
+      "name": "provider empty stays empty",
+      "pass": true
+    },
+    {
+      "name": "expected PLACES_UNAVAILABLE, got PLACES_UNAVAILABLE",
+      "pass": true
+    }
+  ],
+  "checks": 3,
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+}

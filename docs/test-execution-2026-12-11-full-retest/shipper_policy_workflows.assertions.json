@@ -1,0 +1,156 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "two approved VND earning policies",
+            "pass": true
+        },
+        {
+            "name": "before pickup deduction 10",
+            "pass": true
+        },
+        {
+            "name": "after pickup deduction 20",
+            "pass": true
+        },
+        {
+            "name": "release replays once",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "self fault before pickup releases immediately",
+            "pass": true
+        },
+        {
+            "name": "paid order restarts matching",
+            "pass": true
+        },
+        {
+            "name": "deduction recorded once",
+            "pass": true
+        },
+        {
+            "name": "request replay cannot deduct twice",
+            "pass": true
+        },
+        {
+            "name": "expected IDEMPOTENCY_CONFLICT, got IDEMPOTENCY_CONFLICT",
+            "pass": true
+        },
+        {
+            "name": "cancellation of assignment does not refund Customer",
+            "pass": true
+        },
+        {
+            "name": "rematching event once",
+            "pass": true
+        },
+        {
+            "name": "shipper cannot receive the same order after cancelling it",
+            "pass": true
+        },
+        {
+            "name": "external cause needs verification",
+            "pass": true
+        },
+        {
+            "name": "no unverified deduction",
+            "pass": true
+        },
+        {
+            "name": "expected CANCELLATION_PENDING, got CANCELLATION_PENDING",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "Admin pending queue",
+            "pass": true
+        },
+        {
+            "name": "verified external cause restarts matching",
+            "pass": true
+        },
+        {
+            "name": "external cancellation no penalty",
+            "pass": true
+        },
+        {
+            "name": "expected REQUEST_ALREADY_REVIEWED, got REQUEST_ALREADY_REVIEWED",
+            "pass": true
+        },
+        {
+            "name": "request after pickup cannot cancel goods custody",
+            "pass": true
+        },
+        {
+            "name": "Admin approves return rather than terminal cancellation",
+            "pass": true
+        },
+        {
+            "name": "shipper remains responsible for returning goods",
+            "pass": true
+        },
+        {
+            "name": "compensation waits for refund reconciliation",
+            "pass": true
+        },
+        {
+            "name": "manual refund never pretends funds moved",
+            "pass": true
+        },
+        {
+            "name": "approved return earns exactly 10000 VND",
+            "pass": true
+        },
+        {
+            "name": "return does not earn delivery recovery",
+            "pass": true
+        },
+        {
+            "name": "refund reconciliation immediately reserves manual payout",
+            "pass": true
+        },
+        {
+            "name": "reservation not a completed transfer",
+            "pass": true
+        },
+        {
+            "name": "manual evidence confirms paid earning",
+            "pass": true
+        },
+        {
+            "name": "verified fault after pickup deducts 20",
+            "pass": true
+        },
+        {
+            "name": "same assignment violation is not double counted",
+            "pass": true
+        },
+        {
+            "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "expected FAULT_CONFIRMATION_REQUIRED, got FAULT_CONFIRMATION_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "manual refund never pretends funds moved",
+            "pass": true
+        },
+        {
+            "name": "fault return compensation held for finance review",
+            "pass": true
+        }
+    ]
+}

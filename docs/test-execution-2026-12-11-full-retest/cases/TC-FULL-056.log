@@ -1,0 +1,240 @@
+{
+  "result": {
+    "case_id": "TC-FULL-056",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 213,
+    "requirement": "ADM-02",
+    "module": "Admin shippers",
+    "title": "Xem hồ sơ và xử lý vi phạm/hủy của shipper",
+    "preconditions": "Shipper có lịch sử; violation/cancellation hợp lệ và sai.",
+    "steps": "Mở hồ sơ; tạo quyết định; thử người thiếu quyền; kiểm tra audit.",
+    "expected": "Quyết định đúng người, lý do và chính sách; không thay đổi hồ sơ trái quyền.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:49:34.695643+00:00",
+    "finished_utc": "2026-12-10T16:49:53.167108+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Duyệt cancellation/violation đúng actor, policy và lý do; thiếu quyền bị chặn; điểm/finance review được audit.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "before pickup deduction 10",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "after pickup deduction 20",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "self fault before pickup releases immediately",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "deduction recorded once",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "no unverified deduction",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "Admin pending queue",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected REQUEST_ALREADY_REVIEWED, got REQUEST_ALREADY_REVIEWED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "Admin approves return rather than terminal cancellation",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "verified fault after pickup deducts 20",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "same assignment violation is not double counted",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected PERMISSION_DENIED, got PERMISSION_DENIED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected FAULT_CONFIRMATION_REQUIRED, got FAULT_CONFIRMATION_REQUIRED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "fault return compensation held for finance review",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "pending review holds recovery",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "pending review holds earnings",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "cleared review recovers points",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "cleared review settles immediately",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "review accepts a return already started without repeating transition",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "expected SCORE_POLICY_REQUIRED, got SCORE_POLICY_REQUIRED",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "score does not go below zero",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "score event freezes policy",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "legacy policy caller preserves post-pickup deduction",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "verified fault creates finance review",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "PERMISSION_DENIED got PERMISSION_DENIED",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "admin sees saved customer bank number with leading zeros",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "admin bank response excludes encrypted envelope",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "admin sees correct saved shipper bank",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "admin cannot read other notifications",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "admin cancellation",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "empty reviews are empty",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "SCORE_POLICY_REQUIRED got SCORE_POLICY_REQUIRED",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "admin score restoration",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "score event recorded",
+        "pass": true,
+        "source": "admin_console.supplement"
+      },
+      {
+        "name": "SCORE_MUST_INCREASE got SCORE_MUST_INCREASE",
+        "pass": true,
+        "source": "admin_console.supplement"
+      }
+    ],
+    "evidence": [
+      "shipper_policy_workflows.supplement.stdout.log",
+      "shipper_policy_workflows.supplement.stderr.log",
+      "shipper_policy_workflows.supplement.assertions.json",
+      "admin_console.supplement.stdout.log",
+      "admin_console.supplement.stderr.log",
+      "admin_console.supplement.assertions.json.jsonl"
+    ],
+    "suite_runs": [
+      {
+        "name": "shipper_policy_workflows.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:49:34.695643+00:00",
+        "finished_utc": "2026-12-10T16:49:45.275560+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\shipper_policy_workflows.fixture.php"
+        ],
+        "stdout": "shipper_policy_workflows.supplement.stdout.log",
+        "stderr": "shipper_policy_workflows.supplement.stderr.log"
+      },
+      {
+        "name": "admin_console.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:49:45.276026+00:00",
+        "finished_utc": "2026-12-10T16:49:53.167108+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\admin_console.fixture.php"
+        ],
+        "stdout": "admin_console.supplement.stdout.log",
+        "stderr": "admin_console.supplement.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

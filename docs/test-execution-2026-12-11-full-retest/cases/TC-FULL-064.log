@@ -1,0 +1,168 @@
+{
+  "result": {
+    "case_id": "TC-FULL-064",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 221,
+    "requirement": "ADM-04",
+    "module": "Admin audit",
+    "title": "Audit log ghi actor, action, target và thời gian",
+    "preconditions": "Tạo một số thay đổi tài khoản/đơn/tài chính trong fixture.",
+    "steps": "Truy vấn audit theo actor/action; thử sửa/xóa log qua API không được hỗ trợ.",
+    "expected": "Log đủ trường; không chứa credential; không sửa được bởi người dùng thường.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:14:28.236656+00:00",
+    "finished_utc": "2026-12-11T01:14:29.391585+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "11 assertions; 4 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "PUT account/profile.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/audit-logs.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "audit actor/action/target/time",
+        "pass_": true
+      },
+      {
+        "name": "no credentials in audit",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/audit-logs.php: expected 405, got 405",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/audit-logs.php: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "audit cannot be changed",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-064.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-064",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:14:28.236656+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "PUT account/profile.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/audit-logs.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "audit actor/action/target/time",
+        "pass_": true
+      },
+      {
+        "name": "no credentials in audit",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/audit-logs.php: expected 405, got 405",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/audit-logs.php: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "audit cannot be changed",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "account/profile.php",
+        "method": "PUT",
+        "status": 200,
+        "response_keys": [
+          "profile"
+        ],
+        "response_sha256": "b600519e168e4d2505e9c1873a029da3d4c6a80a71e52c3722a8332abf674867"
+      },
+      {
+        "path": "admin/audit-logs.php",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "items"
+        ],
+        "response_sha256": "8f1176a0b3ee11fbabb162dc9d8ee519d3e95c5fe14126becf960b644f3f6644"
+      },
+      {
+        "path": "admin/audit-logs.php",
+        "method": "POST",
+        "status": 405,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "36f786fa87448176cde2c12e3a5692b3dcaba6105bb25438a4bf44abceedc79a"
+      },
+      {
+        "path": "admin/audit-logs.php",
+        "method": "GET",
+        "status": 403,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:14:29.391585+00:00"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "TC-FULL-008",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:43:30.852185+00:00",
+  "status": "FAIL",
+  "assertions": [],
+  "http": [],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "error": "name 'active_password' is not defined",
+  "finished_utc": "2026-12-10T16:43:30.852250+00:00"
+}

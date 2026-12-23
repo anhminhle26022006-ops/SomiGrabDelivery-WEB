@@ -73,8 +73,13 @@ try {
     rejects(fn() => $addresses->get(2, (int) $a['address_id']), 'ADDRESS_NOT_FOUND');
     rejects(fn() => $addresses->save(2, $address, (int) $a['address_id']), 'ADDRESS_NOT_FOUND');
     rejects(fn() => $addresses->archive(2, (int) $a['address_id']), 'ADDRESS_NOT_FOUND');
+    $addressState=$addresses->all(1);
+    $orderState=static fn()=>scalar($db,'SELECT jsonb_agg(to_jsonb(o) ORDER BY order_id) FROM orders o');
+    $beforeInvalid=$orderState();
     rejects(fn() => $addresses->save(1, array_replace($address, ['latitude' => '91'])), 'VALIDATION_ERROR');
     rejects(fn() => $addresses->save(1, array_replace($address, ['is_default' => 'false'])), 'VALIDATION_ERROR');
+    rejects(fn() => $addresses->save(1, array_replace($address, ['longitude'=>'-181']), (int)$a['address_id']), 'VALIDATION_ERROR');
+    check($addressState===$addresses->all(1) && $beforeInvalid===$orderState(),'TC-FULL-015 invalid coordinates leave addresses and orders intact');
     $provider = new FixturePricingContext();
     $quotes = new OrderQuoteService($db, $provider);
     $orders = new CustomerOrderService($db);
@@ -87,9 +92,34 @@ try {
     $provider->distance = '40.000';
     rejects(fn() => $quotes->create(1, $input), 'OUTSIDE_SERVICE_AREA');
     $provider->distance = '4.000';
+    // B08: use the real quote path. Retry only when timing crosses a second.
+    $sameSecond = false;
+    for ($attempt = 0; $attempt < 5 && !$sameSecond; $attempt++) {
+        $db->exec('SAVEPOINT b08_policy');
+        $start = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        $when = $start->format('Y-m-d\TH:i:s.uP');
+        if ((int)$start->format('u') === 0) {
+            $db->exec('RELEASE SAVEPOINT b08_policy');
+            continue;
+        }
+        $db->prepare('UPDATE pricing_policies SET effective_from=? WHERE pricing_policy_id=1')->execute([$when]);
+        $sample = $quotes->create(1, $input);
+        $sameSecond = $sample['snapshot']['priced_at'] === $start->format(DATE_ATOM);
+        check((int)$sample['snapshot']['pricing_policy_id'] === 1, 'B08 newly effective policy selected');
+        $db->prepare("UPDATE pricing_policies SET effective_from=CAST(? AS timestamptz)-interval '1 day', effective_until=? WHERE pricing_policy_id=1")->execute([$when,$when]);
+        rejects(fn() => $quotes->create(1, $input), 'PRICING_NOT_CONFIGURED');
+        $db->exec('ROLLBACK TO SAVEPOINT b08_policy');
+        $db->exec('RELEASE SAVEPOINT b08_policy');
+    }
+    check($sameSecond, 'B08 policy effective in the same second, with microseconds');
     $quote = $quotes->create(1, $input);
     $appointmentQuote = $quotes->create(1, $input + ['schedule'=>['mode'=>'later','at'=>gmdate(DATE_ATOM,time()+7200)]]);
     check($appointmentQuote['snapshot']['schedule']['mode']==='later','quote captures pickup appointment');
+    $priced=$quote['snapshot'];
+    check($priced['currency_code']==='VND' && bccomp($priced['context']['distance_km'],'4.000',3)===0
+        && bccomp($priced['parcel']['weight_kg'],'1.250',3)===0
+        && (string)$priced['components']['distance_fee_minor']==='101',
+        'TC-FULL-017 quote uses kilometres, kilograms and VND minor units');
     check($quote['snapshot']['components']['total_charge_minor'] === '102', 'exact ceiling of composed multipliers');
     check(OrderQuoteService::total('9007199254740993','1.0000','1.0000') === '9007199254740993', 'money beyond JS precision remains exact');
     $night = ['starts_at_local' => '22:00:00', 'ends_at_local' => '02:00:00', 'day_of_week' => 1];
@@ -121,7 +151,18 @@ try {
     check((string) $orders->detail(1, $id)['total_charge_minor'] === '102', 'policy edits do not change existing order');
     check(!$orders->create(1, $quote['quote_id'], 'test-create-0001')['created'], 'create retry idempotent');
     rejects(fn() => $orders->create(1, $quote['quote_id'], 'test-create-0002'), 'QUOTE_ALREADY_USED');
-    rejects(fn() => $orders->create(2, $quote['quote_id'], 'test-create-0003'), 'QUOTE_NOT_FOUND');
+    $foreignError=static function(string $token) use ($orders):array {
+        try {
+            $orders->create(2,$token,'test-create-0003');
+            throw new RuntimeException('Unexpected order creation');
+        } catch (DeliveryApiError $e) {
+            return [$e->httpStatus,$e->errorCode,$e->getMessage()];
+        }
+    };
+    $beforeDenied=$orderState();
+    $denied=$foreignError($quote['quote_id']);
+    check($denied[0]===404 && $denied[1]==='QUOTE_NOT_FOUND' && $denied===$foreignError(bin2hex(random_bytes(16)))
+        && $beforeDenied===$orderState(),'TC-FULL-022 foreign and absent quotes give identical errors without order writes');
     rejects(fn() => $orders->detail(2, $id), 'ORDER_NOT_FOUND');
     rejects(fn() => $orders->cancel(2, $id, 'Test'), 'ORDER_NOT_FOUND');
     check(count($orders->list(2, null, 20, null)['items']) === 0, 'list ownership');
@@ -148,6 +189,21 @@ try {
     $q2 = $quotes->create(1, $input); $o2 = $orders->create(1, $q2['quote_id'], 'test-create-0004')['order']; $id2 = (int) $o2['order_id'];
     $usd = $quotes->create(2, $input);
     check($usd['snapshot']['currency_code'] === 'USD' && $usd['snapshot']['components']['total_charge_minor'] === '53', 'currency derived from stored account language');
+    // Characterize archival of a saved pickup after an unpaid order exists.
+    $db->exec('SAVEPOINT active_address_case');
+    $linkedInput=$input;
+    $linkedInput['pickup']=['saved_address_id'=>$b['address_id'],'contact_name'=>'Sender','contact_phone'=>'0900000001'];
+    $linkedQuote=$quotes->create(1,$linkedInput);
+    $linkedOrder=$orders->create(1,$linkedQuote['quote_id'],'test-active-address')['order'];
+    $linkedId=(int)$linkedOrder['order_id'];
+    $readLinked=static fn()=>scalar($db,'SELECT to_jsonb(o) FROM orders o WHERE order_id=?',[$linkedId]);
+    $linkedBefore=$readLinked();
+    $addresses->archive(1,(int)$b['address_id']);
+    rejects(fn()=>$addresses->get(1,(int)$b['address_id']),'ADDRESS_NOT_FOUND');
+    check($linkedOrder['status']==='PENDING_PAYMENT' && $linkedBefore!==false && $linkedBefore===$readLinked(),
+        'TC-FULL-012 archiving a saved address preserves the active order snapshot');
+    $db->exec('ROLLBACK TO SAVEPOINT active_address_case');
+    $db->exec('RELEASE SAVEPOINT active_address_case');
     $chosenUsd = $quotes->create(1, array_replace($input, ['currency_code'=>'USD']));
     check($chosenUsd['snapshot']['currency_code']==='USD' && $chosenUsd['snapshot']['app_language']==='vi' && $chosenUsd['snapshot']['components']['total_charge_minor']==='53', 'Vietnamese account can select the independent USD price policy');
     $chosenVnd = $quotes->create(2, array_replace($input, ['currency_code'=>'VND']));
@@ -261,6 +317,10 @@ try {
     check((int)scalar($db,"SELECT count(*) FROM pg_constraint WHERE conrelid='orders'::regclass AND conname='legacy_language_currency'")===0,'currency choice migration removes only legacy coupling and is repeatable');
     $mixedUsd=$orders->create(1,$chosenUsd['quote_id'],'test-mixed-language-usd')['order'];
     $mixedVnd=$orders->create(2,$chosenVnd['quote_id'],'test-mixed-language-vnd')['order'];
+    foreach ([[$mixedUsd,$chosenUsd],[$mixedVnd,$chosenVnd]] as [$placed,$selected]) {
+        check((string)$placed['total_charge_minor']===(string)$selected['snapshot']['components']['total_charge_minor']
+            && $placed['currency_code']===$selected['snapshot']['currency_code'],'TC-FULL-020 selected currency and minor units preserved');
+    }
     check($mixedUsd['currency_code']==='USD' && $mixedUsd['app_language_at_order']==='vi','Vietnamese account creates USD order with Vietnamese email language');
     check($mixedVnd['currency_code']==='VND' && $mixedVnd['app_language_at_order']==='en','English account creates VND order with English email language');
     $scheduledOrder=$orders->create(1,$appointmentQuote['quote_id'],'test-scheduled-pickup')['order'];

@@ -1,0 +1,91 @@
+{
+  "result": {
+    "case_id": "TC-FULL-066",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 223,
+    "requirement": "OPS-01",
+    "module": "Background jobs",
+    "title": "Job queue retry, dead-letter và chống chạy đồng thời",
+    "preconditions": "Job pending/failed; worker được chạy hai lần.",
+    "steps": "Chạy worker; mô phỏng lỗi tạm thời; chạy lại job cùng ID đồng thời.",
+    "expected": "Job idempotent; retry theo giới hạn; trạng thái cuối và log có thể truy vết.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:08:49+00:00",
+    "finished_utc": "2026-12-11T01:08:53+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "6 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "enqueue idempotent",
+        "pass": true
+      },
+      {
+        "name": "two simultaneous workers have one claim",
+        "pass": true
+      },
+      {
+        "name": "transient failure scheduled for retry",
+        "pass": true
+      },
+      {
+        "name": "eighth failed attempt dead-letters job",
+        "pass": true
+      },
+      {
+        "name": "dead-letter is not claimed again",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-066.json",
+      "TC-FULL-066.stdout.log",
+      "TC-FULL-066.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-066",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:08:49+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:08:53+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "enqueue idempotent",
+        "pass": true
+      },
+      {
+        "name": "two simultaneous workers have one claim",
+        "pass": true
+      },
+      {
+        "name": "transient failure scheduled for retry",
+        "pass": true
+      },
+      {
+        "name": "eighth failed attempt dead-letters job",
+        "pass": true
+      },
+      {
+        "name": "dead-letter is not claimed again",
+        "pass": true
+      }
+    ],
+    "checks": 6,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

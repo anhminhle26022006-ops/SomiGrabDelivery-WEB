@@ -1,0 +1,72 @@
+{
+  "case_id": "TC-FULL-009",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:46:49.186926+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "PUT account/profile.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "PUT account/profile.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "other profile unchanged",
+      "pass_": true
+    },
+    {
+      "name": "GET account/profile.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "read back own updated profile",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 200,
+      "response_keys": [
+        "profile"
+      ],
+      "response_sha256": "04923f94bebfdae24fa297ee7b374d36ae2488dcd500d98fc5a6474a5e033eba"
+    },
+    {
+      "path": "account/profile.php",
+      "method": "PUT",
+      "status": 422,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "bd1b960c59ae75936d098bc51f54e1964df7799ca95b544ed9f6f8e26447129c"
+    },
+    {
+      "path": "account/profile.php",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "profile"
+      ],
+      "response_sha256": "04923f94bebfdae24fa297ee7b374d36ae2488dcd500d98fc5a6474a5e033eba"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:46:50.600990+00:00"
+}

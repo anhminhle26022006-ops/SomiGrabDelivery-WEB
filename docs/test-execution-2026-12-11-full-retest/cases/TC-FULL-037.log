@@ -1,0 +1,75 @@
+{
+  "result": {
+    "case_id": "TC-FULL-037",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 194,
+    "requirement": "SHP-02",
+    "module": "Matching",
+    "title": "Matching theo vùng, năng lực và chính sách",
+    "preconditions": "Có shipper trong/ngoài bán kính và các thuộc tính đủ/thiếu.",
+    "steps": "Tạo đơn và chạy matching fixture; so sánh danh sách đề nghị.",
+    "expected": "Chỉ shipper đủ điều kiện được gửi offer theo chính sách; không lộ dữ liệu khách không cần thiết.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:08:43+00:00",
+    "finished_utc": "2026-12-11T01:08:45+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "4 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "outside-radius and unapproved candidates excluded",
+        "pass": true
+      },
+      {
+        "name": "only nearby qualified shipper invited",
+        "pass": true
+      },
+      {
+        "name": "unassigned offer excludes contacts",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-037.json",
+      "TC-FULL-037.stdout.log",
+      "TC-FULL-037.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-037",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:08:43+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:08:45+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "outside-radius and unapproved candidates excluded",
+        "pass": true
+      },
+      {
+        "name": "only nearby qualified shipper invited",
+        "pass": true
+      },
+      {
+        "name": "unassigned offer excludes contacts",
+        "pass": true
+      }
+    ],
+    "checks": 4,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

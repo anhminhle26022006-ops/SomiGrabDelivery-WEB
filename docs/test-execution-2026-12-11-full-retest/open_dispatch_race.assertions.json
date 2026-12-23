@@ -1,0 +1,56 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "two simultaneous accepts have exactly one winner",
+            "pass": true
+        },
+        {
+            "name": "one active assignment",
+            "pass": true
+        },
+        {
+            "name": "one delivery record",
+            "pass": true
+        },
+        {
+            "name": "accept\/cancel race remains consistent",
+            "pass": true
+        },
+        {
+            "name": "two simultaneous accepts have exactly one winner",
+            "pass": true
+        },
+        {
+            "name": "one active assignment",
+            "pass": true
+        },
+        {
+            "name": "one delivery record",
+            "pass": true
+        },
+        {
+            "name": "accept\/cancel race remains consistent",
+            "pass": true
+        },
+        {
+            "name": "two simultaneous accepts have exactly one winner",
+            "pass": true
+        },
+        {
+            "name": "one active assignment",
+            "pass": true
+        },
+        {
+            "name": "one delivery record",
+            "pass": true
+        },
+        {
+            "name": "accept\/cancel race remains consistent",
+            "pass": true
+        }
+    ]
+}

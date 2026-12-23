@@ -1,0 +1,24 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "eligible shipper goes online",
+            "pass": true
+        },
+        {
+            "name": "eligible shipper goes offline",
+            "pass": true
+        },
+        {
+            "name": "expected SHIPPER_NOT_ELIGIBLE, got SHIPPER_NOT_ELIGIBLE",
+            "pass": true
+        },
+        {
+            "name": "unapproved shipper remains offline",
+            "pass": true
+        }
+    ]
+}

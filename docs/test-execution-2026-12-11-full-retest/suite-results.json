@@ -1,0 +1,55 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "environment": "Fresh disposable PostgreSQL cluster on loopback 127.0.0.1:55439; TEMP tables; local storage; no live payment/model transports",
+  "suites": [
+    {
+      "name": "person3_backend",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:32:33.856867+00:00",
+      "finished_utc": "2026-12-10T16:32:41.489580+00:00",
+      "exit_code": 1,
+      "status": "FAIL",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "tests/person3_backend.php"
+      ],
+      "stdout": "person3_backend.stdout.log",
+      "stderr": "person3_backend.stderr.log",
+      "diagnosis": "Fixture calls PrivateStorageService.listing for Admin without role argument; current default role CUSTOMER causes TICKET_NOT_FOUND at tests/person3_backend.php:113."
+    },
+    {
+      "name": "shipper_matching",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:32:41.489934+00:00",
+      "finished_utc": "2026-12-10T16:32:47.552590+00:00",
+      "exit_code": 1,
+      "status": "FAIL",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "tests/shipper_matching.php"
+      ],
+      "stdout": "shipper_matching.stdout.log",
+      "stderr": "shipper_matching.stderr.log",
+      "diagnosis": "Fixture expects expires_at-sent_at=60; current MatchingService inserts expires_at=NULL under open dispatch.",
+      "assertions_reached": 25,
+      "assertions_passed": 24
+    },
+    {
+      "name": "shipper_policy_workflows",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:32:47.554050+00:00",
+      "finished_utc": "2026-12-10T16:32:53.500533+00:00",
+      "exit_code": 1,
+      "status": "FAIL",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "tests/shipper_policy_workflows.php"
+      ],
+      "stdout": "shipper_policy_workflows.stdout.log",
+      "stderr": "shipper_policy_workflows.stderr.log",
+      "diagnosis": "Fixture skips confirm-arrival prerequisite before delivery photo; service returns ARRIVAL_REQUIRED.",
+      "assertions_reached": 38,
+      "assertions_passed": 38
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "case_id": "TC-FULL-053",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:14:18.951764+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "GET admin/orders.php?id=1: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/orders.php?status=PENDING_PAYMENT: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "order state filter",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/orders.php?id=1: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "order detail and timeline updated",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/orders.php?id=1: expected 403, got 403",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "admin/orders.php?id=1",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "order"
+      ],
+      "response_sha256": "dfbce9f543b7da930d6b79c125306116e73f43f7727a4006d5a332f07f5f59dd"
+    },
+    {
+      "path": "admin/orders.php?status=PENDING_PAYMENT",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "next_before_id",
+        "next_priority"
+      ],
+      "response_sha256": "6532dcc3cab4e80e923403a441fe08cbe12437b2be72c5809355faa7d8080b43"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "order_id",
+        "status"
+      ],
+      "response_sha256": "0ffabf3c22da227e97370313e0c1645dbae9db6ef3bcb23492dd3f9bf9dc9f6f"
+    },
+    {
+      "path": "admin/orders.php?id=1",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "order"
+      ],
+      "response_sha256": "6997ec8ebaf9f391eb22c90260a390456f8a3842875c1853f53dc22d1c025e5a"
+    },
+    {
+      "path": "admin/orders.php?id=1",
+      "method": "GET",
+      "status": 403,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 409,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "76112f54e86de272150fa6852f72f82ec38ff69647eb6c49561d16b4fb135489"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:14:21.339889+00:00"
+}

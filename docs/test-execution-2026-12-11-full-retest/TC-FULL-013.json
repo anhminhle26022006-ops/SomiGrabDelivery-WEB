@@ -1,0 +1,70 @@
+{
+  "case_id": "TC-FULL-013",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:46:57.915151+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "GET customer/addresses.php?id=3: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "PUT customer/addresses.php?id=3: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "DELETE customer/addresses.php?id=3: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "other address unchanged across GET/PUT/DELETE",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/addresses.php?id=3",
+      "method": "GET",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+    },
+    {
+      "path": "customer/addresses.php?id=3",
+      "method": "PUT",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+    },
+    {
+      "path": "customer/addresses.php?id=3",
+      "method": "DELETE",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:46:59.921317+00:00"
+}

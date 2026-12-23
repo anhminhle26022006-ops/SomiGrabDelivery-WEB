@@ -1,0 +1,19 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "suites": [
+    {
+      "name": "upload-adapted",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:19:15.559949+00:00",
+      "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\My PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\upload-adapted.py"
+      ],
+      "stdout": "upload-adapted.stdout.log",
+      "stderr": "upload-adapted.stderr.log"
+    }
+  ]
+}

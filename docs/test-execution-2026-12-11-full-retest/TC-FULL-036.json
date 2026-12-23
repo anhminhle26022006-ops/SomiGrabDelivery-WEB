@@ -1,0 +1,31 @@
+{
+  "case_id": "TC-FULL-036",
+  "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+  "started_utc": "2026-12-11T01:08:40+00:00",
+  "status": "PASS",
+  "finished_utc": "2026-12-11T01:08:42+00:00",
+  "assertions": [
+    {
+      "name": "all writes use isolated test tables",
+      "pass": true
+    },
+    {
+      "name": "eligible shipper goes online",
+      "pass": true
+    },
+    {
+      "name": "eligible shipper goes offline",
+      "pass": true
+    },
+    {
+      "name": "expected SHIPPER_NOT_ELIGIBLE, got SHIPPER_NOT_ELIGIBLE",
+      "pass": true
+    },
+    {
+      "name": "unapproved shipper remains offline",
+      "pass": true
+    }
+  ],
+  "checks": 5,
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+}

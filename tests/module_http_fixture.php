@@ -40,6 +40,11 @@ if($mode==='init'){
  INSERT INTO order_assignments VALUES(1,1,4,'COMPLETED'),(3,3,4,'COMPLETED'),(5,5,4,'COMPLETED');");
  $sql=file_get_contents(__DIR__.'/../database/migrations/20261130_sqa_qc_features.sql');
  $sql=preg_replace('/^BEGIN;\s*|^COMMIT;\s*|^SET LOCAL search_path[^;]+;\s*/m','',$sql);$db->exec($sql);
+ $db->exec("ALTER TABLE order_reviews ADD COLUMN updated_at timestamptz DEFAULT now();
+   INSERT INTO permissions(permission_code) VALUES('account.read'),('order.read_all') ON CONFLICT DO NOTHING;
+   INSERT INTO role_permissions SELECT 1,permission_id FROM permissions WHERE permission_code IN ('account.read','order.read_all') ON CONFLICT DO NOTHING;");
+ $sql=file_get_contents(__DIR__.'/../database/migrations/20261219_review_moderation.sql');
+ $sql=preg_replace('/^BEGIN;\s*|^COMMIT;\s*|^SET LOCAL search_path[^;]+;\s*/m','',$sql);$db->exec($sql);
  $db->commit();
  }catch(Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  $directory=__DIR__.'/.runtime/'.$schema;mkdir($directory,0777,true);ini_set('session.save_path',$directory);$sessions=[];
@@ -49,6 +54,19 @@ if($mode==='init'){
 if(!$valid($schema))throw new RuntimeException('Isolated test schema required.');
 $db->exec('SET search_path TO "'.$schema.'", pg_catalog');
 if(PHP_SAPI==='cli'){
+ if($mode==='seed-locked-login'){
+  $db->exec("ALTER TABLE users ADD COLUMN password_hash text;
+   CREATE TABLE auth_rate_limits(bucket_hash text PRIMARY KEY, attempts integer, window_started_at timestamptz DEFAULT now());
+   INSERT INTO user_roles VALUES(91,2)");
+  $password=bin2hex(random_bytes(16));
+  $db->prepare("INSERT INTO users(user_id,email,password_hash,account_status) VALUES(91,'locked@example.invalid',?,'SUSPENDED')")
+     ->execute([password_hash($password,PASSWORD_DEFAULT)]);
+  $hash=$db->query("SELECT password_hash FROM users JOIN user_roles USING(user_id) JOIN roles USING(role_id)
+    WHERE email='locked@example.invalid' AND role_code='CUSTOMER' AND account_status='SUSPENDED'")->fetchColumn();
+  if(!$hash || !password_verify($password,$hash))throw new RuntimeException('Invalid locked login fixture');
+  echo $password;
+  exit;
+ }
  if(str_starts_with($mode,'qa-'))require __DIR__.'/qa_case_fixture.php';
  if($mode==='cleanup'){$db->exec('SET search_path TO pg_catalog');$db->exec('DROP SCHEMA "'.$schema.'" CASCADE');echo "CLEANED\n";exit;}
  if($mode==='seed-voucher-list'){$db->exec("INSERT INTO vouchers(code,title,currency_code,discount_type,discount_value,starts_at,ends_at,active,created_at) SELECT 'BULK_'||n,'Fixture bulk','VND','FIXED',1000,now()-interval '1 day',now()+interval '1 day',true,now()+n*interval '1 second' FROM generate_series(1,205) n; INSERT INTO voucher_redemptions(voucher_id,customer_id,order_id,discount_minor) SELECT voucher_id,2,2,1000 FROM vouchers WHERE code='BULK_205'");echo "SEEDED";exit;}
@@ -59,7 +77,10 @@ if(PHP_SAPI==='cli'){
 }
 $path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);
 if($path==='/__qa/assistant')require __DIR__.'/qa_case_fixture.php';
-$allowed=['/public/api/customer/orders.php','/public/api/admin/vouchers.php','/public/api/customer/vouchers.php','/public/api/customer/reviews.php','/public/api/customer/assistant.php'];
+$allowed=['/public/api/admin/console.php','/public/api/admin/actions.php','/public/api/auth/login.php','/public/api/customer/orders.php','/public/api/admin/vouchers.php','/public/api/customer/vouchers.php','/public/api/customer/reviews.php','/public/api/customer/assistant.php'];
 if($path==='/health'){header('Content-Type: application/json');echo '{"fixture":true}';return;}
 if(!in_array($path,$allowed,true)){http_response_code(404);return;}
+if (PHP_SAPI === 'cli-server' && getenv('SOMI_COVERAGE_DIR')) {
+    require_once __DIR__ . '/coverage/bootstrap.php';
+}
 require __DIR__.'/..'.$path;

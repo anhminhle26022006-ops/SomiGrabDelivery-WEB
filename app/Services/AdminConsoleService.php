@@ -34,7 +34,11 @@ final class AdminConsoleService
     public function accounts(int $admin,array $in):array{
         $this->guard($admin,'account.read');$where='TRUE';$params=[];
         if(isset($in['role'])){if(!in_array($in['role'],['CUSTOMER','SHIPPER','ADMIN'],true))DeliveryInput::invalid('role');$where.=' AND EXISTS(SELECT 1 FROM user_roles ur JOIN roles r USING(role_id) WHERE ur.user_id=u.user_id AND r.role_code=?)';$params[]=$in['role'];}
-        if(!empty($in['q'])){$term=DeliveryInput::text($in['q'],'q',100);$where.=' AND (u.full_name ILIKE ? OR u.email ILIKE ? OR u.phone ILIKE ?)';array_push($params,'%'.$term.'%','%'.$term.'%','%'.$term.'%');}
+        if (isset($in['q']) && $in['q'] !== '') {
+            $pattern = AdminService::accountSearchPattern(DeliveryInput::text($in['q'], 'q', 100));
+            $where .= ' AND (u.full_name ILIKE ? OR u.email ILIKE ? OR u.phone ILIKE ?)';
+            array_push($params, $pattern, $pattern, $pattern);
+        }
         if(!empty($in['status'])){if(!in_array($in['status'],['ACTIVE','SUSPENDED','PENDING_VERIFICATION','CLOSED'],true))DeliveryInput::invalid('status');$where.=' AND u.account_status=?';$params[]=$in['status'];}
         if(!empty($in['verification'])){if(!in_array($in['verification'],['PENDING','NEEDS_INFO','APPROVED','REJECTED'],true))DeliveryInput::invalid('verification');$where.=' AND sp.verification_status=?';$params[]=$in['verification'];}
         $data=AdminWorkQueue::page($this->db,"SELECT CASE WHEN sp.verification_status='PENDING' THEN 0 ELSE 1 END AS work_priority,u.user_id,u.full_name,u.email,u.phone,u.nationality_code,u.account_status,u.created_at,
@@ -97,7 +101,38 @@ final class AdminConsoleService
         $this->guard($admin,'order.read_all');$params=[];$where='TRUE';
         if(isset($in['before_id'])){$where.=' AND r.review_id<?';$params[]=DeliveryInput::id($in['before_id']);}
         if(!empty($in['rating'])){$rating=DeliveryInput::id($in['rating'],'rating');if($rating>5)DeliveryInput::invalid('rating');$where.=' AND r.rating=?';$params[]=$rating;}
-        return $this->page('SELECT r.review_id,r.order_id,r.rating,r.comment,r.created_at,o.order_code,c.full_name AS customer_name,s.full_name AS shipper_name FROM order_reviews r JOIN orders o USING(order_id) JOIN users c ON c.user_id=r.customer_id JOIN users s ON s.user_id=r.shipper_id WHERE '.$where.' ORDER BY r.review_id DESC',$params,'review_id');
+        return $this->page('SELECT r.review_id,r.order_id,r.rating,r.comment,(r.hidden_comment IS NOT NULL) AS comment_hidden,r.created_at,o.order_code,c.full_name AS customer_name,s.full_name AS shipper_name FROM order_reviews r JOIN orders o USING(order_id) JOIN users c ON c.user_id=r.customer_id JOIN users s ON s.user_id=r.shipper_id WHERE '.$where.' ORDER BY r.review_id DESC',$params,'review_id');
+    }
+
+    public function moderateReview(int $admin, array $input): array
+    {
+        $this->guard($admin, 'review.moderate');
+        $this->guard($admin, 'order.read_all');
+        DeliveryInput::only($input, ['review_id', 'visibility', 'reason']);
+        $id = DeliveryInput::id($input['review_id'] ?? null, 'review_id');
+        $reason = DeliveryInput::text($input['reason'] ?? null, 'reason', 2000);
+        $visibility = $input['visibility'] ?? null;
+        if (!in_array($visibility, ['HIDDEN', 'VISIBLE'], true)) {
+            DeliveryInput::invalid('visibility');
+        }
+        if (!$this->db->inTransaction()) {
+            throw new LogicException('Review moderation requires a transaction.');
+        }
+        $hide = $visibility === 'HIDDEN';
+        $sql = $hide
+            ? "UPDATE order_reviews SET hidden_comment=comment, comment=NULL, updated_at=now()
+               WHERE review_id=? AND hidden_comment IS NULL AND NULLIF(btrim(comment),'') IS NOT NULL"
+            : 'UPDATE order_reviews SET comment=hidden_comment, hidden_comment=NULL, updated_at=now()
+               WHERE review_id=? AND hidden_comment IS NOT NULL AND comment IS NULL';
+        $statement = $this->db->prepare($sql . ' RETURNING review_id');
+        $statement->execute([$id]);
+        if (!$statement->fetchColumn()) {
+            throw new DeliveryApiError(409, 'REVIEW_STATE_CONFLICT', 'Comment unavailable or already changed. Refresh the list.');
+        }
+        AuditService::record($this->db, $admin, 'ADMIN', 'REVIEW_VISIBILITY_CHANGED', 'ORDER_REVIEW', $id,
+            ['visibility' => $hide ? 'VISIBLE' : 'HIDDEN'],
+            ['visibility' => $visibility, 'reason' => $reason]);
+        return ['review_id' => (string)$id, 'visibility' => $visibility];
     }
     public function notifications(int $admin,array $in):array{
         $this->guard($admin,'account.read');$params=[$admin];$where="user_id=? AND recipient_role='ADMIN'";

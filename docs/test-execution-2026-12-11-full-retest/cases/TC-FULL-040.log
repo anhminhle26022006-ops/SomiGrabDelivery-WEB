@@ -1,0 +1,113 @@
+{
+  "result": {
+    "case_id": "TC-FULL-040",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 197,
+    "requirement": "SHP-03",
+    "module": "Delivery",
+    "title": "Đi qua các trạng thái giao hàng theo đúng thứ tự",
+    "preconditions": "Đơn được phân công cho shipper kiểm thử.",
+    "steps": "Thử pickup, in-delivery, delivered đúng trình tự; gửi thêm trạng thái nhảy cóc.",
+    "expected": "Chỉ chuyển bước hợp lệ; mọi thay đổi gắn shipper và thời điểm chính xác.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:47.392761+00:00",
+    "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Chuyển PICKUP → IN_DELIVERY → ARRIVED → DELIVERED đúng thứ tự; nhảy bước/sai shipper và replay bị kiểm soát.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "pickup replay is harmless",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "pickup time recorded",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "delivered with evidence",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "assignment completed",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "OrderDelivered published once",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "assignment closed as RETURNED",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "full status history is recorded",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "completed paid delivery accrues earning through actual assignment",
+        "pass": true,
+        "source": "shipper_delivery"
+      }
+    ],
+    "evidence": [
+      "shipper_delivery.stdout.log",
+      "shipper_delivery.stderr.log",
+      "shipper_delivery.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "shipper_delivery",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:47.392761+00:00",
+        "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/shipper_delivery.php"
+        ],
+        "stdout": "shipper_delivery.stdout.log",
+        "stderr": "shipper_delivery.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

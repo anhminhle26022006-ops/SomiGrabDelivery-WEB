@@ -1,0 +1,20 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "outside-radius and unapproved candidates excluded",
+            "pass": true
+        },
+        {
+            "name": "only nearby qualified shipper invited",
+            "pass": true
+        },
+        {
+            "name": "unassigned offer excludes contacts",
+            "pass": true
+        }
+    ]
+}

@@ -1,0 +1,778 @@
+{
+  "case_id": "TC-Q-009",
+  "status": "PASS",
+  "combinations": [
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-390-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-390-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-390-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 390,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-390-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-1440-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-1440-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-1440-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "vi",
+      "width": 1440,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-vi-1440-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-390-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-390-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-390-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 390,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-390-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-1440-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-1440-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-1440-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Voucher",
+      "language": "en",
+      "width": 1440,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Voucher-en-1440-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-390-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-390-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-390-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 390,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-390-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-1440-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-1440-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-1440-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "vi",
+      "width": 1440,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-vi-1440-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-390-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-390-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-390-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 390,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-390-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-1440-empty.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-1440-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-1440-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Rating",
+      "language": "en",
+      "width": 1440,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Rating-en-1440-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-390-empty.png",
+      "api_started": false
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-390-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-390-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 390,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-390-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-1440-empty.png",
+      "api_started": false
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-1440-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-1440-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "vi",
+      "width": 1440,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-vi-1440-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 390,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-390-empty.png",
+      "api_started": false
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 390,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-390-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 390,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-390-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 390,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 390,
+        "viewport": 390
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-390-success.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 1440,
+      "state": "empty",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-1440-empty.png",
+      "api_started": false
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 1440,
+      "state": "loading",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-1440-loading.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 1440,
+      "state": "error",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-1440-error.png",
+      "api_started": true
+    },
+    {
+      "module": "Chatbot",
+      "language": "en",
+      "width": 1440,
+      "state": "success",
+      "pass": true,
+      "geometry": {
+        "scroll": 1440,
+        "viewport": 1440
+      },
+      "focus": true,
+      "locale_ok": true,
+      "js_errors": [],
+      "screenshot": "Chatbot-en-1440-success.png",
+      "api_started": true
+    }
+  ],
+  "total": 48,
+  "passed": 48,
+  "scope": "actual templates/JS/CSS and mocked API, 3 modules x2 languages x2 viewports x4 states, visual review still pending",
+  "provider_requests": 0
+}

@@ -1,0 +1,24 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "one of three simultaneous callbacks applies",
+            "pass": true
+        },
+        {
+            "name": "one callback transaction persisted",
+            "pass": true
+        },
+        {
+            "name": "order transitions once to matching",
+            "pass": true
+        },
+        {
+            "name": "one matching event",
+            "pass": true
+        }
+    ]
+}

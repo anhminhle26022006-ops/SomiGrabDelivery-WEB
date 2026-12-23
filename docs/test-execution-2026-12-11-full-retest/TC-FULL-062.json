@@ -1,0 +1,212 @@
+{
+  "case_id": "TC-FULL-062",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:14:24.535631+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST interactions.php?resource=tickets: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST support/replies.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST support/replies.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET support/replies.php?ticket_id=2: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "replies bound to ticket and actor",
+      "pass_": true
+    },
+    {
+      "name": "GET support/replies.php?ticket_id=2: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/console.php?section=tickets&status=NEW: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST support/replies.php: expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "interactions.php?resource=tickets",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "ticket"
+      ],
+      "response_sha256": "023e01729a9b40831938d40e77ea889cf594773ac6bbf0e483198c1ab97bd562"
+    },
+    {
+      "path": "support/replies.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "reply"
+      ],
+      "response_sha256": "4e2c8a268706da351f2626751c3e7e8e652b1f4f0d96d203846c7aa835873e7b"
+    },
+    {
+      "path": "support/replies.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "reply"
+      ],
+      "response_sha256": "d058080878928f639b34f1c3500550044ce1e58f5755493e80fe9ab33cf0fe1f"
+    },
+    {
+      "path": "support/replies.php?ticket_id=2",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "next_cursor"
+      ],
+      "response_sha256": "503659d5d978cef2455437f6ff50593fa83bbb66d074da15280b4235145a25d5"
+    },
+    {
+      "path": "support/replies.php?ticket_id=2",
+      "method": "GET",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "206736b53854692385c8ccee9a87d6d1b90986b167f8788809eed0ea846c150b"
+    },
+    {
+      "path": "admin/console.php?section=tickets&status=NEW",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "next_before_id",
+        "next_priority"
+      ],
+      "response_sha256": "81aeef1ed46d37c39d993bd20630dbcc6aa4e7a337b45b09f44be0ccc0ff3b87"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "ticket_id",
+        "status"
+      ],
+      "response_sha256": "637862d3cacb7b6fe5852a0d4c5f572aea645c48979b7171422f0ee60172b10a"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "ticket_id",
+        "status"
+      ],
+      "response_sha256": "9e1f6c00d2872162977523a72750bb43d19d1c99a50a1da0fc61427fc06588e4"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "ticket_id",
+        "status"
+      ],
+      "response_sha256": "1a43203df8b594d4ce623655f8422ee89d3d5be86e578244f2f27640c16533de"
+    },
+    {
+      "path": "support/replies.php",
+      "method": "POST",
+      "status": 409,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "08036eca67499a16ec1f172cb7b6ce6b078202332e3d101bb8933f81605ff7ba"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 409,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "0a2edd3e38cb5ac251e9dc609a49d44bdf04a14d875be4283f9229fd031ddf3e"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:14:26.494589+00:00"
+}

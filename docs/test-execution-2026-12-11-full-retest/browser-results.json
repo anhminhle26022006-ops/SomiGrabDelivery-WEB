@@ -1,0 +1,75 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "suites": [
+    {
+      "name": "person3-browser",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:48:34.210401+00:00",
+      "finished_utc": "2026-12-10T16:49:15.657941+00:00",
+      "exit_code": 1,
+      "status": "FAIL",
+      "command": [
+        "node",
+        "tests/.runtime/system-person3_browser.cjs"
+      ],
+      "stdout": "person3-browser.stdout.log",
+      "stderr": "person3-browser.stderr.log"
+    },
+    {
+      "name": "bank-browser",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:49:15.663184+00:00",
+      "finished_utc": "2026-12-10T16:50:09.738268+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "node",
+        "tests/.runtime/system-bank_account_browser.cjs"
+      ],
+      "stdout": "bank-browser.stdout.log",
+      "stderr": "bank-browser.stderr.log"
+    },
+    {
+      "name": "admin-browser",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:50:09.747507+00:00",
+      "finished_utc": "2026-12-10T16:50:28.015280+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "node",
+        "tests/.runtime/system-admin_flow_browser.cjs"
+      ],
+      "stdout": "admin-browser.stdout.log",
+      "stderr": "admin-browser.stderr.log"
+    },
+    {
+      "name": "shipper-storage-browser",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:50:28.025352+00:00",
+      "finished_utc": "2026-12-10T16:50:35.459414+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "node",
+        "tests/.runtime/system-shipper_storage_browser.cjs"
+      ],
+      "stdout": "shipper-storage-browser.stdout.log",
+      "stderr": "shipper-storage-browser.stderr.log"
+    },
+    {
+      "name": "qa-ui-matrix",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:50:35.462171+00:00",
+      "finished_utc": "2026-12-10T16:53:31.446858+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "node",
+        "tests/qa_ui_matrix.cjs"
+      ],
+      "stdout": "qa-ui-matrix.stdout.log",
+      "stderr": "qa-ui-matrix.stderr.log"
+    }
+  ]
+}

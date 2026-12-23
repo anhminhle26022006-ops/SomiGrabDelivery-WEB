@@ -1,0 +1,27 @@
+{
+  "case_id": "TC-FULL-037",
+  "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+  "started_utc": "2026-12-11T01:08:43+00:00",
+  "status": "PASS",
+  "finished_utc": "2026-12-11T01:08:45+00:00",
+  "assertions": [
+    {
+      "name": "all writes use isolated test tables",
+      "pass": true
+    },
+    {
+      "name": "outside-radius and unapproved candidates excluded",
+      "pass": true
+    },
+    {
+      "name": "only nearby qualified shipper invited",
+      "pass": true
+    },
+    {
+      "name": "unassigned offer excludes contacts",
+      "pass": true
+    }
+  ],
+  "checks": 4,
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+}

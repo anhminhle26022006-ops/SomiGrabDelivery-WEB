@@ -1,0 +1,164 @@
+{
+  "result": {
+    "case_id": "TC-FULL-025",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 182,
+    "requirement": "CUS-03",
+    "module": "Customer Orders",
+    "title": "Hủy đơn trước/sau khi có shipper",
+    "preconditions": "Các đơn chưa phân công, đã phân công và đã giao.",
+    "steps": "Hủy từng đơn; kiểm tra trạng thái, nghĩa vụ hoàn tiền và thông báo shipper.",
+    "expected": "Áp dụng đúng chính sách từng trạng thái; không xóa lịch sử hoặc bỏ sót refund.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:30:19.087619+00:00",
+    "finished_utc": "2026-12-11T01:30:32.652500+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "10 assertions; 7 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "orders POST expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "unassigned order cancellable",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "invalid SHIPPER_ASSIGNED cancellation preserves state",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "invalid DELIVERED cancellation preserves state",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-025.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-025",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:30:19.087619+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "orders POST expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "unassigned order cancellable",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "invalid SHIPPER_ASSIGNED cancellation preserves state",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 409, got 409",
+        "pass_": true
+      },
+      {
+        "name": "invalid DELIVERED cancellation preserves state",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 201,
+        "code": null
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 200,
+        "code": null
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 200,
+        "code": null
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 201,
+        "code": null
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 409,
+        "code": "ORDER_NOT_CANCELLABLE"
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 201,
+        "code": null
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 409,
+        "code": "ORDER_NOT_CANCELLABLE"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:30:32.652500+00:00"
+  }
+}

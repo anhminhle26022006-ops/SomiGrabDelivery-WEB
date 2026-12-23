@@ -1,0 +1,128 @@
+{
+  "result": {
+    "case_id": "TC-FULL-013",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 170,
+    "requirement": "CUS-01",
+    "module": "Customer",
+    "title": "Ngăn truy cập địa chỉ của customer khác",
+    "preconditions": "Customer A và B đều có địa chỉ.",
+    "steps": "Gọi GET/PUT/DELETE địa chỉ B bằng session A.",
+    "expected": "Request bị từ chối; địa chỉ B giữ nguyên; không tiết lộ nội dung.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:46:57.915151+00:00",
+    "finished_utc": "2026-12-10T16:46:59.921317+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "7 assertions; 3 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "GET customer/addresses.php?id=3: expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "PUT customer/addresses.php?id=3: expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "DELETE customer/addresses.php?id=3: expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "other address unchanged across GET/PUT/DELETE",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-013.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-013",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-10T16:46:57.915151+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "GET customer/addresses.php?id=3: expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "PUT customer/addresses.php?id=3: expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "DELETE customer/addresses.php?id=3: expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "other address unchanged across GET/PUT/DELETE",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "customer/addresses.php?id=3",
+        "method": "GET",
+        "status": 404,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+      },
+      {
+        "path": "customer/addresses.php?id=3",
+        "method": "PUT",
+        "status": 404,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+      },
+      {
+        "path": "customer/addresses.php?id=3",
+        "method": "DELETE",
+        "status": 404,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "020c3cba9e2158935b84be816a097f08b3f3c954f7569b30bb72ba3460e874be"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-10T16:46:59.921317+00:00"
+  }
+}

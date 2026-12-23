@@ -1,0 +1,29 @@
+{
+  "total": 80,
+  "unique_ids": 80,
+  "counts": {
+    "PASS": 73,
+    "FAIL": 3,
+    "PARTIAL": 4
+  },
+  "execution_modes": {
+    "DIRECT_CASE_TRACE": 52,
+    "REGRESSION_ASSERTIONS": 27,
+    "UI_MATRIX": 1
+  },
+  "all_case_logs_present": true,
+  "evidence_paths_verified": true,
+  "pass_assertions_verified": true,
+  "tracked_source_changes": false,
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+  "verified_utc": "2026-12-11T07:56:11.791988+00:00",
+  "packaged_files": 554,
+  "excluded": [
+    "pgdata",
+    "sessions",
+    "source.base64"
+  ],
+  "all_evidence_inside_zip_verified": true,
+  "archive_verified_utc": "2026-12-11T09:34:11.154683+00:00"
+}

@@ -1,0 +1,120 @@
+{
+  "result": {
+    "case_id": "TC-FULL-022",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 179,
+    "requirement": "CUS-03",
+    "module": "Customer Orders",
+    "title": "Từ chối giá hoặc quyền sở hữu bị giả mạo",
+    "preconditions": "Payload sửa tổng tiền, user ID, quote ID hoặc voucher state.",
+    "steps": "Gửi create-order với từng trường bị giả mạo.",
+    "expected": "Backend bỏ qua/ từ chối dữ liệu client; không tạo đơn sai hoặc lộ dữ liệu.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:30:09.591665+00:00",
+    "finished_utc": "2026-12-11T01:30:14.972484+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "6 assertions; 5 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "orders POST expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "tampered fields/foreign quote create no order",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-022.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-022",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:30:09.591665+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "orders POST expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "orders POST expected 404, got 404",
+        "pass_": true
+      },
+      {
+        "name": "tampered fields/foreign quote create no order",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 422,
+        "code": "INVALID_FIELDS"
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 422,
+        "code": "INVALID_FIELDS"
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 422,
+        "code": "INVALID_FIELDS"
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 404,
+        "code": "QUOTE_NOT_FOUND"
+      },
+      {
+        "path": "customer/orders.php",
+        "method": "POST",
+        "status": 404,
+        "code": "QUOTE_NOT_FOUND"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:30:14.972484+00:00"
+  }
+}

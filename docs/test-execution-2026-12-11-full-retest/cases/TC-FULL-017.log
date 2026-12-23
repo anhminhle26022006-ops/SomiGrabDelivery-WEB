@@ -1,0 +1,163 @@
+{
+  "result": {
+    "case_id": "TC-FULL-017",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 174,
+    "requirement": "CUS-02",
+    "module": "Customer",
+    "title": "Báo giá theo loại kiện, khối lượng và tuyến đường",
+    "preconditions": "Có cấu hình giá fixture và tuyến có khoảng cách xác định.",
+    "steps": "Tạo quote cho nhiều loại kiện/khối lượng; so sánh với chính sách đang hiệu lực.",
+    "expected": "Giá thành phần và tổng tiền khớp chính sách; response dùng đúng tiền tệ và đơn vị.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:29:47.460794+00:00",
+    "finished_utc": "2026-12-11T01:30:03.639254+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "8 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "category 8, weight 1: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 8, weight 3: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 8, weight 5: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 8, weight 3.5: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 1: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 3: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 5: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 3.5: independent Decimal policy calculation",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-017.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-017",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:29:47.460794+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "category 8, weight 1: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 8, weight 3: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 8, weight 5: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 8, weight 3.5: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 1: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 3: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 5: independent Decimal policy calculation",
+        "pass_": true
+      },
+      {
+        "name": "category 9, weight 3.5: independent Decimal policy calculation",
+        "pass_": true
+      }
+    ],
+    "http": [],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "quotes": [
+      {
+        "category": 8,
+        "weight": "1",
+        "currency": "VND",
+        "total_minor": "31200",
+        "expected": 31200
+      },
+      {
+        "category": 8,
+        "weight": "3",
+        "currency": "VND",
+        "total_minor": "31200",
+        "expected": 31200
+      },
+      {
+        "category": 8,
+        "weight": "5",
+        "currency": "VND",
+        "total_minor": "37200",
+        "expected": 37200
+      },
+      {
+        "category": 8,
+        "weight": "3.5",
+        "currency": "VND",
+        "total_minor": "32700",
+        "expected": 32700
+      },
+      {
+        "category": 9,
+        "weight": "1",
+        "currency": "VND",
+        "total_minor": "31200",
+        "expected": 31200
+      },
+      {
+        "category": 9,
+        "weight": "3",
+        "currency": "VND",
+        "total_minor": "31200",
+        "expected": 31200
+      },
+      {
+        "category": 9,
+        "weight": "5",
+        "currency": "VND",
+        "total_minor": "37200",
+        "expected": 37200
+      },
+      {
+        "category": 9,
+        "weight": "3.5",
+        "currency": "VND",
+        "total_minor": "32700",
+        "expected": 32700
+      }
+    ],
+    "finished_utc": "2026-12-11T01:30:03.639254+00:00"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "case_id": "TC-FULL-002",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:46:32.116905+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST auth/register.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/register.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/register.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/register.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/register.php: expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "invalid requests create no account/job",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "auth/register.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "ac0af4a8534d1e5b326c2bbcd65f5c0884d0b79360c06e52502a724b08054c63"
+    },
+    {
+      "path": "auth/register.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "9f9e0a1f96a04f9387ea25d3ae9778af522b8d47637721770c1fb90b8580f42e"
+    },
+    {
+      "path": "auth/register.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "be5dbb25892b5b2669a64a64a51e345b0e636d1c985287a038824214bee06f35"
+    },
+    {
+      "path": "auth/register.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "7b9f200a2b076b94cb0da5bfe53f68ddb7c561133173a43c817094f799b3a535"
+    },
+    {
+      "path": "auth/register.php",
+      "method": "POST",
+      "status": 422,
+      "response_keys": [
+        "error"
+      ],
+      "response_sha256": "51869c019d98ec47eaeaf15578887f04c753862fe26864b4ee981611d9389acc"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:46:35.007140+00:00"
+}

@@ -1,0 +1,81 @@
+{
+  "result": {
+    "case_id": "TC-FULL-020",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 177,
+    "requirement": "CUS-02",
+    "module": "Customer",
+    "title": "Báo giá phản ánh currency và lựa chọn đơn vị",
+    "preconditions": "Tài khoản vi/en với các currency được hỗ trợ.",
+    "steps": "Đổi currency; tạo quote; đọc lại breakdown và định dạng.",
+    "expected": "Số tiền và nhãn tiền tệ thống nhất; lựa chọn không làm thay đổi sai giá trị cơ sở.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:30:03.641713+00:00",
+    "finished_utc": "2026-12-11T01:30:07.173457+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "5 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "independent currency VND",
+        "pass_": true
+      },
+      {
+        "name": "positive server price VND",
+        "pass_": true
+      },
+      {
+        "name": "independent currency USD",
+        "pass_": true
+      },
+      {
+        "name": "positive server price USD",
+        "pass_": true
+      },
+      {
+        "name": "currency selection preserves account language",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-020.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-020",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:30:03.641713+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "independent currency VND",
+        "pass_": true
+      },
+      {
+        "name": "positive server price VND",
+        "pass_": true
+      },
+      {
+        "name": "independent currency USD",
+        "pass_": true
+      },
+      {
+        "name": "positive server price USD",
+        "pass_": true
+      },
+      {
+        "name": "currency selection preserves account language",
+        "pass_": true
+      }
+    ],
+    "http": [],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:30:07.173457+00:00"
+  }
+}

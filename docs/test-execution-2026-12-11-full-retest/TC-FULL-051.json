@@ -1,0 +1,86 @@
+{
+  "case_id": "TC-FULL-051",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-10T16:47:03.621952+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "POST admin/accounts.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET account/profile.php: expected 401, got 401",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/accounts.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST auth/login.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "suspend/restore history persisted",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "admin/accounts.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "account"
+      ],
+      "response_sha256": "74d965384fa5c13f4cad13984ab60b9b8c79ebceca965bbc433f33c1ed86ec13"
+    },
+    {
+      "path": "account/profile.php",
+      "method": "GET",
+      "status": 401,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "3860f5bcd14c07148cf482780b939400eadc0dae0033567f145d815f9542b345"
+    },
+    {
+      "path": "admin/accounts.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "account"
+      ],
+      "response_sha256": "310452e09b2ab4f7983f837493a20f62ce746707661b158eb6a9f340976108e6"
+    },
+    {
+      "path": "auth/login.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "status",
+        "role"
+      ],
+      "response_sha256": "4e97942949cf1b2634e58285f576a472afeebc4528fc973a9da24e7bef8ecafd"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-10T16:47:05.352032+00:00"
+}

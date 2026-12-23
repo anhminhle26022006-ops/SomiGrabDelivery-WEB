@@ -46,9 +46,9 @@ somi_run_api(['POST'],['CUSTOMER'],'support.read_own',false,static function(PDO 
   putenv('GEMINI_API_KEY='.($mode==='missing-key'?'':'TC_QA_FAKE_KEY'));
   $model=new GeminiSupportService(static function($url,$headers,$payload)use($db,$mode):array{
    $db->prepare('INSERT INTO qa_provider_calls(input_bytes) VALUES(?)')->execute([strlen($payload['input'])]);
-   if($mode==='timeout')throw new RuntimeException('TC_PRIVATE_CANARY');
-   if($mode==='429')return ['status'=>429,'body'=>'TC_PRIVATE_CANARY'];
-   if($mode==='json')return ['status'=>200,'body'=>'{bad TC_PRIVATE_CANARY'];
+   if($mode==='timeout')throw new RuntimeException('TC_PRIVATE_CANARY qa-private@example.invalid 0900000842');
+   if($mode==='429')return ['status'=>429,'body'=>'TC_PRIVATE_CANARY qa-private@example.invalid 0900000842'];
+   if($mode==='json')return ['status'=>200,'body'=>'{bad TC_PRIVATE_CANARY qa-private@example.invalid 0900000842'];
    if($mode==='empty')return ['status'=>200,'body'=>'{"steps":[]}'];
    $parts=$mode==='long'?[['type'=>'text','text'=>str_repeat('đ',2500)],['type'=>'text','text'=>str_repeat('á',2500)]]:[['type'=>'text','text'=>'Fixture response']];
    return ['status'=>200,'body'=>json_encode(['steps'=>[['type'=>'model_output','content'=>$parts]]])];

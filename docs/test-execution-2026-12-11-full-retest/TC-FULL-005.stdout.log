@@ -1,0 +1,46 @@
+{
+    "case_id": "TC-FULL-005",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments\/email",
+    "started_utc": "2026-12-11T01:17:32+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:17:35+00:00",
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "wrong email OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "expired email OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "invalid email OTP cannot verify",
+            "pass": true
+        },
+        {
+            "name": "consumed email OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "email verification time unchanged on replay",
+            "pass": true
+        },
+        {
+            "name": "wrong phone OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "expired phone OTP rejected",
+            "pass": true
+        },
+        {
+            "name": "consumed phone OTP rejected",
+            "pass": true
+        }
+    ],
+    "checks": 9
+}

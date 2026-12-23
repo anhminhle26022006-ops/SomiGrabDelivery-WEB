@@ -1,0 +1,76 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "future appointment waits without exhausting search timeout",
+            "pass": true
+        },
+        {
+            "name": "sweep excludes future appointments",
+            "pass": true
+        },
+        {
+            "name": "poll excludes future appointments",
+            "pass": true
+        },
+        {
+            "name": "event consumer leaves future appointment queued",
+            "pass": true
+        },
+        {
+            "name": "future event not acknowledged prematurely",
+            "pass": true
+        },
+        {
+            "name": "due appointment takes priority over older immediate order",
+            "pass": true
+        },
+        {
+            "name": "worker dispatches due appointment",
+            "pass": true
+        },
+        {
+            "name": "appointment paid yesterday still receives first offer",
+            "pass": true
+        },
+        {
+            "name": "worker handles appointment before immediate event",
+            "pass": true
+        },
+        {
+            "name": "shipper offer includes exact pickup appointment",
+            "pass": true
+        },
+        {
+            "name": "early pickup action hidden",
+            "pass": true
+        },
+        {
+            "name": "expected PICKUP_TOO_EARLY, got PICKUP_TOO_EARLY",
+            "pass": true
+        },
+        {
+            "name": "expected SCHEDULE_NOT_DUE, got SCHEDULE_NOT_DUE",
+            "pass": true
+        },
+        {
+            "name": "expected ACTIVE_DELIVERY_EXISTS, got ACTIVE_DELIVERY_EXISTS",
+            "pass": true
+        },
+        {
+            "name": "pickup succeeds at or after appointment",
+            "pass": true
+        },
+        {
+            "name": "missed appointment exits through existing no-shipper flow",
+            "pass": true
+        },
+        {
+            "name": "cancelled appointment never dispatches",
+            "pass": true
+        }
+    ]
+}

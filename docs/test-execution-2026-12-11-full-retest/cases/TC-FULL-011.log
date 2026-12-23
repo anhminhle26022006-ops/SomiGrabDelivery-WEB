@@ -1,0 +1,238 @@
+{
+  "result": {
+    "case_id": "TC-FULL-011",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 168,
+    "requirement": "AUTH-02",
+    "module": "Account",
+    "title": "Gửi và duyệt yêu cầu quốc tịch",
+    "preconditions": "Có tài khoản chưa gửi và yêu cầu đang chờ duyệt.",
+    "steps": "Gửi yêu cầu; kiểm tra validation; Admin duyệt/từ chối trong fixture.",
+    "expected": "Trạng thái và người duyệt được lưu đúng; người khác không sửa yêu cầu.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:46:52.856926+00:00",
+    "finished_utc": "2026-12-10T16:46:56.577925+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "16 assertions; 7 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "POST auth/login.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST account/nationality-request.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST account/nationality-request.php: expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/nationality-requests.php: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/nationality-requests.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "approval and actor persisted",
+        "pass_": true
+      },
+      {
+        "name": "POST account/nationality-request.php: expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/nationality-requests.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "rejected request preserves nationality",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-011.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-011",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-10T16:46:52.856926+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "POST auth/login.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST account/nationality-request.php: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST account/nationality-request.php: expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/nationality-requests.php: expected 403, got 403",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/nationality-requests.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "approval and actor persisted",
+        "pass_": true
+      },
+      {
+        "name": "POST account/nationality-request.php: expected 201, got 201",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "POST admin/nationality-requests.php: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "rejected request preserves nationality",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "auth/login.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "status",
+          "role"
+        ],
+        "response_sha256": "ef0498946f1ee5c644cc3e6e885ccc469a4a3648390979ffb96917a1d6ce7648"
+      },
+      {
+        "path": "account/nationality-request.php",
+        "method": "POST",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "58df584880fafa6a0c145f3d98f05de80075aba8dde55444c6a0253e5f1d7b41"
+      },
+      {
+        "path": "account/nationality-request.php",
+        "method": "POST",
+        "status": 201,
+        "response_keys": [
+          "request"
+        ],
+        "response_sha256": "6e738611138faf9e03c1129cb3c0463d0ca8d776d5e34c4310b6bd0fdbfc6531"
+      },
+      {
+        "path": "admin/nationality-requests.php",
+        "method": "POST",
+        "status": 403,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "870284c1b2941f4aedeeb2520aa2aac6cf1bc9b282b039cf735ff79cac2663f4"
+      },
+      {
+        "path": "admin/nationality-requests.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "request_id",
+          "status"
+        ],
+        "response_sha256": "9b1376542415e59c9da0b9042140d88dbcc3dfd0395850cf655e8add58ba3be7"
+      },
+      {
+        "path": "account/nationality-request.php",
+        "method": "POST",
+        "status": 201,
+        "response_keys": [
+          "request"
+        ],
+        "response_sha256": "4be97f2add6a0741a9b4c2323dfb983c39ebb7c4205f8d23f5fc64d14f4a42fe"
+      },
+      {
+        "path": "admin/nationality-requests.php",
+        "method": "POST",
+        "status": 200,
+        "response_keys": [
+          "request_id",
+          "status"
+        ],
+        "response_sha256": "1b03dc58510154288a64fc347a108c8b589a24744453f9e77ae82a1b67cb5e1c"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-10T16:46:56.577925+00:00"
+  }
+}

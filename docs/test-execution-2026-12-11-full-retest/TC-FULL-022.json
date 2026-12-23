@@ -1,0 +1,66 @@
+{
+  "case_id": "TC-FULL-022",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:30:09.591665+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "orders POST expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 422, got 422",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "tampered fields/foreign quote create no order",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 422,
+      "code": "INVALID_FIELDS"
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 422,
+      "code": "INVALID_FIELDS"
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 422,
+      "code": "INVALID_FIELDS"
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 404,
+      "code": "QUOTE_NOT_FOUND"
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 404,
+      "code": "QUOTE_NOT_FOUND"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:30:14.972484+00:00"
+}

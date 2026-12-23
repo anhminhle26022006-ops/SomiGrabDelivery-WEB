@@ -1,0 +1,104 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "cases": [
+    {
+      "case_id": "TC-FULL-001",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:26.272486+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'Request' object has no attribute 'method'",
+      "finished_utc": "2026-12-10T16:43:27.469231+00:00"
+    },
+    {
+      "case_id": "TC-FULL-002",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:27.470780+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'Request' object has no attribute 'method'",
+      "finished_utc": "2026-12-10T16:43:28.836098+00:00"
+    },
+    {
+      "case_id": "TC-FULL-003",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:28.837937+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'Request' object has no attribute 'method'",
+      "finished_utc": "2026-12-10T16:43:29.909880+00:00"
+    },
+    {
+      "case_id": "TC-FULL-004",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:29.911753+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'Request' object has no attribute 'method'",
+      "finished_utc": "2026-12-10T16:43:30.533939+00:00"
+    },
+    {
+      "case_id": "TC-FULL-005",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:30.535332+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'Request' object has no attribute 'method'",
+      "finished_utc": "2026-12-10T16:43:30.597272+00:00"
+    },
+    {
+      "case_id": "TC-FULL-006",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:30.599346+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'Request' object has no attribute 'method'",
+      "finished_utc": "2026-12-10T16:43:30.663318+00:00"
+    },
+    {
+      "case_id": "TC-FULL-007",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:30.664910+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "'Request' object has no attribute 'method'",
+      "finished_utc": "2026-12-10T16:43:30.850855+00:00"
+    },
+    {
+      "case_id": "TC-FULL-008",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:30.852185+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "name 'active_password' is not defined",
+      "finished_utc": "2026-12-10T16:43:30.852250+00:00"
+    },
+    {
+      "case_id": "TC-FULL-009",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-10T16:43:30.853663+00:00",
+      "status": "FAIL",
+      "assertions": [],
+      "http": [],
+      "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+      "error": "list index out of range",
+      "finished_utc": "2026-12-10T16:43:31.392733+00:00"
+    }
+  ]
+}

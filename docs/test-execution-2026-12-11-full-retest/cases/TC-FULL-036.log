@@ -1,0 +1,83 @@
+{
+  "result": {
+    "case_id": "TC-FULL-036",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 193,
+    "requirement": "SHP-02",
+    "module": "Shipper",
+    "title": "Bật/tắt trạng thái sẵn sàng nhận đơn",
+    "preconditions": "Shipper đã đủ điều kiện và shipper thiếu KYC.",
+    "steps": "Bật/tắt availability; thử bật khi KYC chưa duyệt.",
+    "expected": "Trạng thái phản ánh server; shipper không đủ điều kiện không xuất hiện trong matching.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:08:40+00:00",
+    "finished_utc": "2026-12-11T01:08:42+00:00",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "actual_result": "5 assertions; 0 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "eligible shipper goes online",
+        "pass": true
+      },
+      {
+        "name": "eligible shipper goes offline",
+        "pass": true
+      },
+      {
+        "name": "expected SHIPPER_NOT_ELIGIBLE, got SHIPPER_NOT_ELIGIBLE",
+        "pass": true
+      },
+      {
+        "name": "unapproved shipper remains offline",
+        "pass": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-036.json",
+      "TC-FULL-036.stdout.log",
+      "TC-FULL-036.stderr.log"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-036",
+    "scope": "Actual backend services and isolated PostgreSQL; synthetic identities, injected providers; no live payments/email",
+    "started_utc": "2026-12-11T01:08:40+00:00",
+    "status": "PASS",
+    "finished_utc": "2026-12-11T01:08:42+00:00",
+    "assertions": [
+      {
+        "name": "all writes use isolated test tables",
+        "pass": true
+      },
+      {
+        "name": "eligible shipper goes online",
+        "pass": true
+      },
+      {
+        "name": "eligible shipper goes offline",
+        "pass": true
+      },
+      {
+        "name": "expected SHIPPER_NOT_ELIGIBLE, got SHIPPER_NOT_ELIGIBLE",
+        "pass": true
+      },
+      {
+        "name": "unapproved shipper remains offline",
+        "pass": true
+      }
+    ],
+    "checks": 5,
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42"
+  }
+}

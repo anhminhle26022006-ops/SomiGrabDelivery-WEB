@@ -1,0 +1,170 @@
+{
+  "result": {
+    "case_id": "TC-FULL-046",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 203,
+    "requirement": "SHP-04",
+    "module": "Shipper dashboard",
+    "title": "Tổng đơn, trạng thái và lịch sử đúng dữ liệu",
+    "preconditions": "Shipper có đơn ở nhiều trạng thái và đơn của shipper khác.",
+    "steps": "Đọc dashboard, active, history; đối chiếu fixture từng trạng thái.",
+    "expected": "Chỉ dữ liệu được phân công; bộ đếm và lịch sử khớp nguồn.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:47.392761+00:00",
+    "finished_utc": "2026-12-10T16:41:58.166486+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Dashboard đếm riêng delivered/returned theo kỳ; history và số liệu chỉ thuộc shipper hiện tại.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "today runs midnight to midnight in Vietnam time",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "today compares with yesterday",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "week starts on Monday",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "month covers the calendar month",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "previous month is correct on the 31st",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "no activity gives zero deliveries and no acceptance rate",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "expected SHIPPER_PROFILE_REQUIRED, got SHIPPER_PROFILE_REQUIRED",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "today counts completed and returned orders separately",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "distance only sums completed deliveries",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "change is measured against yesterday",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "yesterday has no baseline the day before",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "week runs Monday to Sunday",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "month includes every delivery since the 1st",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "each shipper only sees their own numbers",
+        "pass": true,
+        "source": "shipper_dashboard"
+      },
+      {
+        "name": "assigned shipper sees contacts and the next step",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "assigned shipper reads the point back",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "finished order moves to history",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "shipper confirmation alone does not close the return",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "full status history is recorded",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "real return event notifies shipper once",
+        "pass": true,
+        "source": "shipper_delivery"
+      },
+      {
+        "name": "delivery-start events notify customer for both real deliveries",
+        "pass": true,
+        "source": "shipper_delivery"
+      }
+    ],
+    "evidence": [
+      "shipper_dashboard.stdout.log",
+      "shipper_dashboard.stderr.log",
+      "shipper_dashboard.assertions.json",
+      "shipper_delivery.stdout.log",
+      "shipper_delivery.stderr.log",
+      "shipper_delivery.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "shipper_dashboard",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:53.565233+00:00",
+        "finished_utc": "2026-12-10T16:41:58.166486+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/shipper_dashboard.php"
+        ],
+        "stdout": "shipper_dashboard.stdout.log",
+        "stderr": "shipper_dashboard.stderr.log"
+      },
+      {
+        "name": "shipper_delivery",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:47.392761+00:00",
+        "finished_utc": "2026-12-10T16:41:53.564106+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/shipper_delivery.php"
+        ],
+        "stdout": "shipper_delivery.stdout.log",
+        "stderr": "shipper_delivery.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

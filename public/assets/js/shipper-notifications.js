@@ -14,6 +14,12 @@
     return data;
   }
   function message(text){status.textContent=text;status.hidden=!text;}
+  function notificationTitle(n) {
+    const title = esc(t(n.title_vi, n.title_en));
+    const id = String(n.order_id ?? '');
+    if (!/^[1-9][0-9]{0,18}$/.test(id)) return title;
+    return '<a data-notification-order="' + id + '" href="?page=shipper&amp;view=history&amp;order_id=' + id + '">' + title + '</a>';
+  }
   function render(){
     popup.querySelector('[data-notification-title]').textContent=t('Thông báo','Notifications');
     popup.querySelector('[data-notification-count]').textContent=unread?`${unread} `+t('thông báo chưa đọc','unread notifications'):t('Bạn đã đọc tất cả thông báo','You are all caught up');
@@ -25,7 +31,7 @@
     popup.querySelector('[data-notification-refresh]').disabled=busy;
     const more=popup.querySelector('[data-notification-more]');more.textContent=t('Xem thêm','Load more');more.hidden=!cursor;more.disabled=busy;
     const visible=items.filter(n=>filter!=='unread'||!n.read_at);
-    list.innerHTML=visible.length?visible.map(n=>`<article class="notification-popup-item ${n.read_at?'':'is-unread'}"><span class="notification-item-icon" aria-hidden="true">${n.order_id?'↗':'●'}</span><div><strong>${esc(t(n.title_vi,n.title_en))}</strong><p>${esc(t(n.message_vi,n.message_en))}</p><time datetime="${esc(n.created_at)}">${esc(new Date(n.created_at).toLocaleString(document.body.dataset.shipperLang==='en'?'en-GB':'vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</time>${!n.read_at?`<button type="button" data-notification-read="${esc(n.notification_id)}" ${busy?'disabled':''}>${esc(t('Đánh dấu đã đọc','Mark as read'))}</button>`:''}</div></article>`).join(''):`<div class="notification-popup-empty"><span aria-hidden="true">♧</span><strong>${t(filter==='unread'?'Không có thông báo chưa đọc':'Chưa có thông báo',filter==='unread'?'No unread notifications':'No notifications yet')}</strong><p>${t('Cập nhật đơn hàng và tài khoản sẽ xuất hiện ở đây.','Delivery and account updates will appear here.')}</p></div>`;
+    list.innerHTML=visible.length?visible.map(n=>`<article class="notification-popup-item ${n.read_at?'':'is-unread'}"><span class="notification-item-icon" aria-hidden="true">${n.order_id?'↗':'●'}</span><div><strong>${notificationTitle(n)}</strong><p>${esc(t(n.message_vi,n.message_en))}</p><time datetime="${esc(n.created_at)}">${esc(new Date(n.created_at).toLocaleString(document.body.dataset.shipperLang==='en'?'en-GB':'vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</time>${!n.read_at?`<button type="button" data-notification-read="${esc(n.notification_id)}" ${busy?'disabled':''}>${esc(t('Đánh dấu đã đọc','Mark as read'))}</button>`:''}</div></article>`).join(''):`<div class="notification-popup-empty"><span aria-hidden="true">♧</span><strong>${t(filter==='unread'?'Không có thông báo chưa đọc':'Chưa có thông báo',filter==='unread'?'No unread notifications':'No notifications yet')}</strong><p>${t('Cập nhật đơn hàng và tài khoản sẽ xuất hiện ở đây.','Delivery and account updates will appear here.')}</p></div>`;
     document.querySelectorAll('[data-unread]').forEach(n=>{n.textContent=unread>99?'99+':String(unread);n.hidden=!unread;});
     const overview=document.getElementById('overviewNotices');
     if(overview)overview.innerHTML=items.slice(0,3).map(n=>`<button class="notification-overview-item" type="button" data-open-notifications><strong>${esc(t(n.title_vi,n.title_en))}</strong><span>${esc(t(n.message_vi,n.message_en))}</span></button>`).join('')||t('Chưa có thông báo.','No notifications yet.');

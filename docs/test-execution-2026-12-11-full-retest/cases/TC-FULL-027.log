@@ -1,0 +1,154 @@
+{
+  "result": {
+    "case_id": "TC-FULL-027",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 184,
+    "requirement": "PAY-01",
+    "module": "Payments",
+    "title": "Checkout dùng số tiền phía server và đúng phương thức",
+    "preconditions": "Đơn chờ thanh toán với provider fixture.",
+    "steps": "Khởi tạo checkout; sửa số tiền/client order ID; kiểm tra transaction.",
+    "expected": "Checkout tạo đúng amount/currency từ đơn; dữ liệu client giả bị bỏ qua hoặc từ chối.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:37.297612+00:00",
+    "finished_utc": "2026-12-10T16:42:36.043168+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Payment dùng amount/currency của order; sai owner/currency bị từ chối; sandbox checkout/signature và replay được kiểm tra bằng provider fixture.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "ORDER_NOT_FOUND got ORDER_NOT_FOUND",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "payment creation replay",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PAYMENT_ALREADY_EXISTS got PAYMENT_ALREADY_EXISTS",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "verified payment starts matching",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "late payment cannot reopen cancellation",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "late payment requests refund",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "event consumer reserves late-payment refund",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "QR gateway uses SePay",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "SePay signature",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "SePay IPN maps to verified payment",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PAYMENT_CURRENCY_UNSUPPORTED got PAYMENT_CURRENCY_UNSUPPORTED",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "USD rejection creates no payment",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "SEPAY_REFUND_REVIEW_REQUIRED got SEPAY_REFUND_REVIEW_REQUIRED",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "SePay refund awaits real operator confirmation",
+        "pass": true,
+        "source": "person1_backend"
+      },
+      {
+        "name": "bilingual template PaymentConfirmed",
+        "pass": true,
+        "source": "person1_backend"
+      }
+    ],
+    "evidence": [
+      "person1_backend.stdout.log",
+      "person1_backend.stderr.log",
+      "person1_backend.assertions.json",
+      "sepay.stdout.log",
+      "sepay.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "person1_backend",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:37.297612+00:00",
+        "finished_utc": "2026-12-10T16:41:43.302565+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/person1_backend.php"
+        ],
+        "stdout": "person1_backend.stdout.log",
+        "stderr": "person1_backend.stderr.log"
+      },
+      {
+        "name": "sepay",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:35.609904+00:00",
+        "finished_utc": "2026-12-10T16:42:36.043168+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/sepay.php"
+        ],
+        "stdout": "sepay.stdout.log",
+        "stderr": "sepay.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

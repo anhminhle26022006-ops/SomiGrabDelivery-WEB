@@ -1,0 +1,41 @@
+{"name":"isolated schema","pass":true}
+{"name":"all writes use temporary tables","pass":true}
+{"name":"PERMISSION_DENIED got PERMISSION_DENIED","pass":true}
+{"name":"accounts from DB","pass":true}
+{"name":"no password hashes","pass":true}
+{"name":"role filter","pass":true}
+{"name":"search empty","pass":true}
+{"name":"VALIDATION_ERROR got VALIDATION_ERROR","pass":true}
+{"name":"shipper detail","pass":true}
+{"name":"missing bank is explicit empty state","pass":true}
+{"name":"admin sees saved customer bank number with leading zeros","pass":true}
+{"name":"admin bank response excludes encrypted envelope","pass":true}
+{"name":"admin sees correct saved shipper bank","pass":true}
+{"name":"ACCOUNT_NOT_FOUND got ACCOUNT_NOT_FOUND","pass":true}
+{"name":"cursor pagination","pass":true}
+{"name":"no duplicate page rows","pass":true}
+{"name":"tickets list","pass":true}
+{"name":"ticket detail","pass":true}
+{"name":"TICKET_STATE_CONFLICT got TICKET_STATE_CONFLICT","pass":true}
+{"name":"strict ticket lifecycle","pass":true}
+{"name":"ticket events","pass":true}
+{"name":"reporter notifications","pass":true}
+{"name":"resolution persisted","pass":true}
+{"name":"chat respects retention","pass":true}
+{"name":"chat access audited","pass":true}
+{"name":"TICKET_NOT_FOUND got TICKET_NOT_FOUND","pass":true}
+{"name":"NOTIFICATION_NOT_FOUND got NOTIFICATION_NOT_FOUND","pass":true}
+{"name":"admin cannot read other notifications","pass":true}
+{"name":"admin cancellation","pass":true}
+{"name":"frozen cancellation fee","pass":true}
+{"name":"active assignment ended","pass":true}
+{"name":"refund event emitted","pass":true}
+{"name":"ORDER_NOT_CANCELLABLE got ORDER_NOT_CANCELLABLE","pass":true}
+{"name":"ORDER_NOT_CANCELLABLE got ORDER_NOT_CANCELLABLE","pass":true}
+{"name":"seven Vietnam dates","pass":true}
+{"name":"real dashboard aggregate","pass":true}
+{"name":"empty reviews are empty","pass":true}
+{"name":"SCORE_POLICY_REQUIRED got SCORE_POLICY_REQUIRED","pass":true}
+{"name":"admin score restoration","pass":true}
+{"name":"score event recorded","pass":true}
+{"name":"SCORE_MUST_INCREASE got SCORE_MUST_INCREASE","pass":true}

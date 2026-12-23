@@ -1,0 +1,163 @@
+{
+  "result": {
+    "case_id": "TC-FULL-018",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 175,
+    "requirement": "CUS-02",
+    "module": "Customer",
+    "title": "Kiểm tra biên khối lượng, khoảng cách và vùng phục vụ",
+    "preconditions": "Có giá trị sát dưới/tại/trên các ngưỡng và ngoài vùng.",
+    "steps": "Tạo quote ở từng biên; thử tuyến không phục vụ.",
+    "expected": "Ngưỡng được áp dụng đúng; ngoài vùng bị từ chối với mã lỗi rõ; không tạo giá mặc định giả.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:32.864074+00:00",
+    "finished_utc": "2026-12-10T16:41:37.294388+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Kiểm tra biên khối lượng/khoảng cách, 30 kg và giới hạn 40 km; không tạo giá ngoài vùng.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "WEIGHT_NOT_SUPPORTED (actual WEIGHT_NOT_SUPPORTED)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "OUTSIDE_SERVICE_AREA (actual OUTSIDE_SERVICE_AREA)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "OUTSIDE_SERVICE_AREA (actual OUTSIDE_SERVICE_AREA)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight VND 15.000/1.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight USD 15.000/1.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight VND 20.000/1.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight USD 20.000/1.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight VND 15.000/5.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight USD 15.000/5.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight VND 20.000/5.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight USD 20.000/5.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight VND 39.000/5.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight USD 39.000/5.000",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight VND 4.500/3.500",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "continuous distance and weight USD 4.500/3.500",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "fractional distance and weight round once",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "fractional VND example",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "retain fractional minor units through all multipliers",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "included km and kg boundary",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "30 kg allowed with exact weight snapshot",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "distance snapshot exact to meter",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "WEIGHT_NOT_SUPPORTED (actual WEIGHT_NOT_SUPPORTED)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "OUTSIDE_SERVICE_AREA (actual OUTSIDE_SERVICE_AREA)",
+        "pass": true,
+        "source": "customer_orders"
+      }
+    ],
+    "evidence": [
+      "customer_orders.stdout.log",
+      "customer_orders.stderr.log",
+      "customer_orders.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "customer_orders",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:32.864074+00:00",
+        "finished_utc": "2026-12-10T16:41:37.294388+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/customer_orders.php"
+        ],
+        "stdout": "customer_orders.stdout.log",
+        "stderr": "customer_orders.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

@@ -1,0 +1,36 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "five-minute cache hit for centre",
+            "pass": true
+        },
+        {
+            "name": "five-minute cache hit for east",
+            "pass": true
+        },
+        {
+            "name": "five-minute cache hit for south",
+            "pass": true
+        },
+        {
+            "name": "cache scoped separately to three area coordinates",
+            "pass": true
+        },
+        {
+            "name": "free weather endpoint never sends key",
+            "pass": true
+        },
+        {
+            "name": "expected WEATHER_UNAVAILABLE, got WEATHER_UNAVAILABLE",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        }
+    ]
+}

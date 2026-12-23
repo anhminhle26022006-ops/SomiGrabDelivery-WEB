@@ -1,0 +1,488 @@
+{
+    "assertions": [
+        {
+            "name": "isolated search path",
+            "pass": true
+        },
+        {
+            "name": "all business writes target temporary tables",
+            "pass": true
+        },
+        {
+            "name": "address list",
+            "pass": true
+        },
+        {
+            "name": "single default",
+            "pass": true
+        },
+        {
+            "name": "ADDRESS_NOT_FOUND (actual ADDRESS_NOT_FOUND)",
+            "pass": true
+        },
+        {
+            "name": "ADDRESS_NOT_FOUND (actual ADDRESS_NOT_FOUND)",
+            "pass": true
+        },
+        {
+            "name": "ADDRESS_NOT_FOUND (actual ADDRESS_NOT_FOUND)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "WEIGHT_NOT_SUPPORTED (actual WEIGHT_NOT_SUPPORTED)",
+            "pass": true
+        },
+        {
+            "name": "OUTSIDE_SERVICE_AREA (actual OUTSIDE_SERVICE_AREA)",
+            "pass": true
+        },
+        {
+            "name": "quote captures pickup appointment",
+            "pass": true
+        },
+        {
+            "name": "exact ceiling of composed multipliers",
+            "pass": true
+        },
+        {
+            "name": "money beyond JS precision remains exact",
+            "pass": true
+        },
+        {
+            "name": "overnight uses previous weekday",
+            "pass": true
+        },
+        {
+            "name": "time interval end excluded",
+            "pass": true
+        },
+        {
+            "name": "ADDRESS_NOT_FOUND (actual ADDRESS_NOT_FOUND)",
+            "pass": true
+        },
+        {
+            "name": "INVALID_FIELDS (actual INVALID_FIELDS)",
+            "pass": true
+        },
+        {
+            "name": "PARCEL_NOT_ALLOWED (actual PARCEL_NOT_ALLOWED)",
+            "pass": true
+        },
+        {
+            "name": "PARCEL_NOT_ALLOWED (actual PARCEL_NOT_ALLOWED)",
+            "pass": true
+        },
+        {
+            "name": "PRICING_CONTEXT_UNAVAILABLE (actual PRICING_CONTEXT_UNAVAILABLE)",
+            "pass": true
+        },
+        {
+            "name": "PRICING_NOT_CONFIGURED (actual PRICING_NOT_CONFIGURED)",
+            "pass": true
+        },
+        {
+            "name": "PRICING_NOT_CONFIGURED (actual PRICING_NOT_CONFIGURED)",
+            "pass": true
+        },
+        {
+            "name": "initial unpaid order",
+            "pass": true
+        },
+        {
+            "name": "immutable address and contact snapshot",
+            "pass": true
+        },
+        {
+            "name": "entire accepted quote persists unchanged",
+            "pass": true
+        },
+        {
+            "name": "policy edit before create does not reprice quote",
+            "pass": true
+        },
+        {
+            "name": "coordinates and contacts are frozen",
+            "pass": true
+        },
+        {
+            "name": "detail does not expose idempotency key",
+            "pass": true
+        },
+        {
+            "name": "initial timeline records unpaid creation",
+            "pass": true
+        },
+        {
+            "name": "policy edits do not change existing order",
+            "pass": true
+        },
+        {
+            "name": "create retry idempotent",
+            "pass": true
+        },
+        {
+            "name": "QUOTE_ALREADY_USED (actual QUOTE_ALREADY_USED)",
+            "pass": true
+        },
+        {
+            "name": "QUOTE_NOT_FOUND (actual QUOTE_NOT_FOUND)",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_FOUND (actual ORDER_NOT_FOUND)",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_FOUND (actual ORDER_NOT_FOUND)",
+            "pass": true
+        },
+        {
+            "name": "list ownership",
+            "pass": true
+        },
+        {
+            "name": "pickup schedule survives quote to order",
+            "pass": true
+        },
+        {
+            "name": "SCHEDULE_OUT_OF_RANGE (actual SCHEDULE_OUT_OF_RANGE)",
+            "pass": true
+        },
+        {
+            "name": "SCHEDULE_OUT_OF_RANGE (actual SCHEDULE_OUT_OF_RANGE)",
+            "pass": true
+        },
+        {
+            "name": "SCHEDULE_OUT_OF_RANGE (actual SCHEDULE_OUT_OF_RANGE)",
+            "pass": true
+        },
+        {
+            "name": "SCHEDULE_EXPIRED (actual SCHEDULE_EXPIRED)",
+            "pass": true
+        },
+        {
+            "name": "IDEMPOTENCY_CONFLICT (actual IDEMPOTENCY_CONFLICT)",
+            "pass": true
+        },
+        {
+            "name": "QUOTE_EXPIRED (actual QUOTE_EXPIRED)",
+            "pass": true
+        },
+        {
+            "name": "currency derived from stored account language",
+            "pass": true
+        },
+        {
+            "name": "Vietnamese account can select the independent USD price policy",
+            "pass": true
+        },
+        {
+            "name": "English account can select VND without changing account language",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "new currency selection preserves existing order currency",
+            "pass": true
+        },
+        {
+            "name": "list includes owned recipient name for search",
+            "pass": true
+        },
+        {
+            "name": "keyset cursor",
+            "pass": true
+        },
+        {
+            "name": "keyset next page",
+            "pass": true
+        },
+        {
+            "name": "pagination stops without duplicates",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "PAYMENT_NOT_CONFIRMED (actual PAYMENT_NOT_CONFIRMED)",
+            "pass": true
+        },
+        {
+            "name": "verified payment starts matching",
+            "pass": true
+        },
+        {
+            "name": "callback replay emits once",
+            "pass": true
+        },
+        {
+            "name": "cancel invalidates pending offers",
+            "pass": true
+        },
+        {
+            "name": "cancel retry creates one history entry",
+            "pass": true
+        },
+        {
+            "name": "paid cancellation requests refund",
+            "pass": true
+        },
+        {
+            "name": "timeline is ordered from creation through cancellation",
+            "pass": true
+        },
+        {
+            "name": "cancel retry preserves original reason",
+            "pass": true
+        },
+        {
+            "name": "cancellation preserves original address and price snapshot",
+            "pass": true
+        },
+        {
+            "name": "cancelled orders remain in filtered history",
+            "pass": true
+        },
+        {
+            "name": "late capture never reopens cancelled order",
+            "pass": true
+        },
+        {
+            "name": "late capture requests refund exactly once",
+            "pass": true
+        },
+        {
+            "name": "late capture never starts matching",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_CANCELLABLE (actual ORDER_NOT_CANCELLABLE)",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_CANCELLABLE (actual ORDER_NOT_CANCELLABLE)",
+            "pass": true
+        },
+        {
+            "name": "rejected cancellation does not append history",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_CANCELLABLE (actual ORDER_NOT_CANCELLABLE)",
+            "pass": true
+        },
+        {
+            "name": "PARCEL_NOT_ALLOWED (actual PARCEL_NOT_ALLOWED)",
+            "pass": true
+        },
+        {
+            "name": "one approved policy per currency",
+            "pass": true
+        },
+        {
+            "name": "pricing release audited",
+            "pass": true
+        },
+        {
+            "name": "pricing release preserves historical order snapshot",
+            "pass": true
+        },
+        {
+            "name": "approved VND distance band",
+            "pass": true
+        },
+        {
+            "name": "approved VND return fee",
+            "pass": true
+        },
+        {
+            "name": "3 km switches band; USD independent",
+            "pass": true
+        },
+        {
+            "name": "DISTANCE_PRICE_NOT_CONFIGURED (actual DISTANCE_PRICE_NOT_CONFIGURED)",
+            "pass": true
+        },
+        {
+            "name": "OUTSIDE_SERVICE_AREA (actual OUTSIDE_SERVICE_AREA)",
+            "pass": true
+        },
+        {
+            "name": "40 km active policies",
+            "pass": true
+        },
+        {
+            "name": "range change audited",
+            "pass": true
+        },
+        {
+            "name": "40 km release preserves order snapshots",
+            "pass": true
+        },
+        {
+            "name": "approved peak and light rain VND example",
+            "pass": true
+        },
+        {
+            "name": "approved peak and light rain USD ceiling",
+            "pass": true
+        },
+        {
+            "name": "new rule active in both currencies",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight VND 15.000\/1.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight USD 15.000\/1.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight VND 20.000\/1.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight USD 20.000\/1.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight VND 15.000\/5.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight USD 15.000\/5.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight VND 20.000\/5.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight USD 20.000\/5.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight VND 39.000\/5.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight USD 39.000\/5.000",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight VND 4.500\/3.500",
+            "pass": true
+        },
+        {
+            "name": "continuous distance and weight USD 4.500\/3.500",
+            "pass": true
+        },
+        {
+            "name": "fractional distance and weight round once",
+            "pass": true
+        },
+        {
+            "name": "fractional VND example",
+            "pass": true
+        },
+        {
+            "name": "retain fractional minor units through all multipliers",
+            "pass": true
+        },
+        {
+            "name": "included km and kg boundary",
+            "pass": true
+        },
+        {
+            "name": "30 kg allowed with exact weight snapshot",
+            "pass": true
+        },
+        {
+            "name": "distance snapshot exact to meter",
+            "pass": true
+        },
+        {
+            "name": "new order persists unit rates",
+            "pass": true
+        },
+        {
+            "name": "old paid order unchanged by new rule",
+            "pass": true
+        },
+        {
+            "name": "WEIGHT_NOT_SUPPORTED (actual WEIGHT_NOT_SUPPORTED)",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR (actual VALIDATION_ERROR)",
+            "pass": true
+        },
+        {
+            "name": "OUTSIDE_SERVICE_AREA (actual OUTSIDE_SERVICE_AREA)",
+            "pass": true
+        },
+        {
+            "name": "new policy release audit",
+            "pass": true
+        },
+        {
+            "name": "currency choice migration removes only legacy coupling and is repeatable",
+            "pass": true
+        },
+        {
+            "name": "Vietnamese account creates USD order with Vietnamese email language",
+            "pass": true
+        },
+        {
+            "name": "English account creates VND order with English email language",
+            "pass": true
+        },
+        {
+            "name": "order preserves quoted appointment",
+            "pass": true
+        },
+        {
+            "name": "order list exposes appointment without exposing full quote",
+            "pass": true
+        }
+    ]
+}

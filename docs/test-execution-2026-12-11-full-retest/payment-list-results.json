@@ -1,0 +1,20 @@
+{
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "suites": [
+    {
+      "name": "TC-FULL-058",
+      "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+      "started_utc": "2026-12-11T01:24:05.690250+00:00",
+      "finished_utc": "2026-12-11T01:24:08.667560+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "command": [
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+        "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\targeted.php",
+        "58"
+      ],
+      "stdout": "TC-FULL-058.stdout.log",
+      "stderr": "TC-FULL-058.stderr.log"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "result": {
+    "case_id": "TC-FULL-033",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 190,
+    "requirement": "SHP-01",
+    "module": "Shipper",
+    "title": "KYC từ chối file sai MIME, quá cỡ hoặc truy cập chéo",
+    "preconditions": "Có tệp thật/giả MIME; hai shipper với hồ sơ riêng.",
+    "steps": "Tải tệp hợp lệ và sai; thử đọc file của shipper khác.",
+    "expected": "Chỉ tệp đúng loại/kích cỡ lưu riêng tư; truy cập chéo bị chặn.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:50:28.025352+00:00",
+    "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Multipart KYC: file hợp lệ, MIME giả/quá cỡ, owner sai và link hết hạn; storage local tạm, UI upload dùng API mock.",
+    "remaining": "",
+    "assertions": [],
+    "evidence": [
+      "upload-adapted.stdout.log",
+      "upload-adapted.stderr.log",
+      "shipper-storage-browser.stdout.log",
+      "shipper-storage-browser.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "upload-adapted",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-11T01:19:15.559949+00:00",
+        "finished_utc": "2026-12-11T01:19:21.013885+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "C:\\Users\\My PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\upload-adapted.py"
+        ],
+        "stdout": "upload-adapted.stdout.log",
+        "stderr": "upload-adapted.stderr.log"
+      },
+      {
+        "name": "shipper-storage-browser",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:50:28.025352+00:00",
+        "finished_utc": "2026-12-10T16:50:35.459414+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "node",
+          "tests/.runtime/system-shipper_storage_browser.cjs"
+        ],
+        "stdout": "shipper-storage-browser.stdout.log",
+        "stderr": "shipper-storage-browser.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

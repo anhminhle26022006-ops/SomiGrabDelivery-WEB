@@ -1,0 +1,94 @@
+{
+  "case_id": "TC-FULL-025",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:30:19.087619+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "orders POST expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "unassigned order cancellable",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "invalid SHIPPER_ASSIGNED cancellation preserves state",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 201, got 201",
+      "pass_": true
+    },
+    {
+      "name": "orders POST expected 409, got 409",
+      "pass_": true
+    },
+    {
+      "name": "invalid DELIVERED cancellation preserves state",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 201,
+      "code": null
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 201,
+      "code": null
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 409,
+      "code": "ORDER_NOT_CANCELLABLE"
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 201,
+      "code": null
+    },
+    {
+      "path": "customer/orders.php",
+      "method": "POST",
+      "status": 409,
+      "code": "ORDER_NOT_CANCELLABLE"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:30:32.652500+00:00"
+}

@@ -1,0 +1,40 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "server quote creates one unpaid order",
+            "pass": true
+        },
+        {
+            "name": "verified fixture payment starts matching",
+            "pass": true
+        },
+        {
+            "name": "same order tracked through pickup\/in-delivery\/arrival",
+            "pass": true
+        },
+        {
+            "name": "same assignment completes via actual delivery service",
+            "pass": true
+        },
+        {
+            "name": "review updates actual delivering shipper",
+            "pass": true
+        },
+        {
+            "name": "delivery event produces notification on same order",
+            "pass": true
+        },
+        {
+            "name": "delivery email queued on same order",
+            "pass": true
+        },
+        {
+            "name": "admin may read audit of actual actor",
+            "pass": true
+        }
+    ]
+}

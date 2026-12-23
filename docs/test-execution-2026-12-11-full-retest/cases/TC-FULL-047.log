@@ -1,0 +1,250 @@
+{
+  "result": {
+    "case_id": "TC-FULL-047",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 204,
+    "requirement": "SHP-04",
+    "module": "Shipper finance",
+    "title": "Tính earnings, phí và số dư payout",
+    "preconditions": "Có giao dịch hoàn tất, hủy, refund và payout fixture.",
+    "steps": "Đối chiếu từng khoản; tạo payout trong/ngoài số dư; thử gửi lặp.",
+    "expected": "Số dư tính đúng theo policy; không payout vượt mức hoặc ghi kép; có audit.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:49:34.695643+00:00",
+    "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Earnings theo policy, tiền lẻ làm tròn một lần, hold khi refund chưa xong; payout không ghi kép và cần bằng chứng đối soát.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "no earnings before delivery",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "missing policy cannot invent percentage",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "policy-based earnings",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "one earning per order",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "foreign earnings hidden",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "no payout without verified bank",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "PAYOUT_CONFLICT got PAYOUT_CONFLICT",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "payout audit once",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "event receipt prevents replay",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "fractional earnings ceil once",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "manual worker reserves payout",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "REFUND_REVIEW_REQUIRED got REFUND_REVIEW_REQUIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "refund records finance review without inventing debit",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "returned earning waits for refund completion",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "configured return compensation after expected refund",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "returned payout only after refund settled",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "attachment retry preserves same message",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "OTP confirmation replay no new account",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "REFUND_REVIEW_REQUIRED got REFUND_REVIEW_REQUIRED",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "retry never creates a second payout",
+        "pass": true,
+        "source": "person3_backend.supplement"
+      },
+      {
+        "name": "two approved VND earning policies",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "release replays once",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "request replay cannot deduct twice",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "cancellation of assignment does not refund Customer",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "compensation waits for refund reconciliation",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "manual refund never pretends funds moved",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "refund reconciliation immediately reserves manual payout",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "manual evidence confirms paid earning",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "manual refund never pretends funds moved",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "fault return compensation held for finance review",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "80 percent and payout reserved in completion transaction",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "recovery replay once",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "one earning on replay",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "one transfer reservation on replay",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "pending review holds earnings",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "manual refund never pretends funds moved",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      },
+      {
+        "name": "legacy policy caller preserves post-pickup deduction",
+        "pass": true,
+        "source": "shipper_policy_workflows.supplement"
+      }
+    ],
+    "evidence": [
+      "person3_backend.supplement.stdout.log",
+      "person3_backend.supplement.stderr.log",
+      "person3_backend.supplement.assertions.json.jsonl",
+      "shipper_policy_workflows.supplement.stdout.log",
+      "shipper_policy_workflows.supplement.stderr.log",
+      "shipper_policy_workflows.supplement.assertions.json"
+    ],
+    "suite_runs": [
+      {
+        "name": "person3_backend.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:51:02.425269+00:00",
+        "finished_utc": "2026-12-10T16:51:17.713837+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\person3_backend.fixture.php"
+        ],
+        "stdout": "person3_backend.supplement.stdout.log",
+        "stderr": "person3_backend.supplement.stderr.log"
+      },
+      {
+        "name": "shipper_policy_workflows.supplement",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:49:34.695643+00:00",
+        "finished_utc": "2026-12-10T16:49:45.275560+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\outputs\\full-retest-20261210\\shipper_policy_workflows.fixture.php"
+        ],
+        "stdout": "shipper_policy_workflows.supplement.stdout.log",
+        "stderr": "shipper_policy_workflows.supplement.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

@@ -1,0 +1,65 @@
+{
+  "result": {
+    "case_id": "TC-FULL-076",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 233,
+    "requirement": "SYS-03",
+    "module": "Database migrations",
+    "title": "Chạy migration từ schema mới và schema đang dùng",
+    "preconditions": "Database kiểm thử cô lập; snapshot schema hiện hành.",
+    "steps": "Chạy migration theo thứ tự; chạy lại migration idempotent; kiểm tra constraint/index/data.",
+    "expected": "Không mất dữ liệu; cấu trúc nhất quán; chạy lại không tạo thay đổi kép.",
+    "priority": "Critical",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:42:25.067791+00:00",
+    "finished_utc": "2026-12-10T16:42:29.173773+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Schema mới chạy toàn bộ migration và chạy lại ledger; schema cũ/constraint/tags/voucher/redemption được kiểm tra không mất dữ liệu hoặc cấp permission kép.",
+    "remaining": "",
+    "assertions": [],
+    "evidence": [
+      "migration_compat.stdout.log",
+      "migration_compat.stderr.log",
+      "sqa_qc_migration.stdout.log",
+      "sqa_qc_migration.stderr.log",
+      "schema-init.stdout.log",
+      "migrations.stdout.log",
+      "migrations-repeat.stdout.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "migration_compat",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:25.067791+00:00",
+        "finished_utc": "2026-12-10T16:42:28.094308+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/migration_compat.php"
+        ],
+        "stdout": "migration_compat.stdout.log",
+        "stderr": "migration_compat.stderr.log"
+      },
+      {
+        "name": "sqa_qc_migration",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:28.094633+00:00",
+        "finished_utc": "2026-12-10T16:42:29.173773+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/sqa_qc_migration.php"
+        ],
+        "stdout": "sqa_qc_migration.stdout.log",
+        "stderr": "sqa_qc_migration.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

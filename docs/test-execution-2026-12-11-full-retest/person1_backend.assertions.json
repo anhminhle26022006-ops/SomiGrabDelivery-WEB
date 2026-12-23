@@ -1,0 +1,304 @@
+{
+    "assertions": [
+        {
+            "name": "isolated schema",
+            "pass": true
+        },
+        {
+            "name": "all writes use temporary tables",
+            "pass": true
+        },
+        {
+            "name": "admin permission seeded",
+            "pass": true
+        },
+        {
+            "name": "PERMISSION_DENIED got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "SELF_STATUS_CHANGE_FORBIDDEN got SELF_STATUS_CHANGE_FORBIDDEN",
+            "pass": true
+        },
+        {
+            "name": "PERMISSION_DENIED got PERMISSION_DENIED",
+            "pass": true
+        },
+        {
+            "name": "unlock verified account",
+            "pass": true
+        },
+        {
+            "name": "nationality approval updates future language",
+            "pass": true
+        },
+        {
+            "name": "REQUEST_ALREADY_REVIEWED got REQUEST_ALREADY_REVIEWED",
+            "pass": true
+        },
+        {
+            "name": "KYC needs information",
+            "pass": true
+        },
+        {
+            "name": "APPLICATION_INCOMPLETE got APPLICATION_INCOMPLETE",
+            "pass": true
+        },
+        {
+            "name": "Incomplete legacy KYC remains blocked",
+            "pass": true
+        },
+        {
+            "name": "recursive audit redaction",
+            "pass": true
+        },
+        {
+            "name": "earning revisions do not overlap",
+            "pass": true
+        },
+        {
+            "name": "score revisions do not overlap",
+            "pass": true
+        },
+        {
+            "name": "full week coverage",
+            "pass": true
+        },
+        {
+            "name": "VALIDATION_ERROR got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "new policy requires activation",
+            "pass": true
+        },
+        {
+            "name": "one active pricing policy",
+            "pass": true
+        },
+        {
+            "name": "ORDER_NOT_FOUND got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "payment creation replay",
+            "pass": true
+        },
+        {
+            "name": "PAYMENT_ALREADY_EXISTS got PAYMENT_ALREADY_EXISTS",
+            "pass": true
+        },
+        {
+            "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+            "pass": true
+        },
+        {
+            "name": "verified payment starts matching",
+            "pass": true
+        },
+        {
+            "name": "callback replay",
+            "pass": true
+        },
+        {
+            "name": "CALLBACK_CONFLICT got CALLBACK_CONFLICT",
+            "pass": true
+        },
+        {
+            "name": "cancel refund amount",
+            "pass": true
+        },
+        {
+            "name": "REFUND_ALREADY_RESERVED got REFUND_ALREADY_RESERVED",
+            "pass": true
+        },
+        {
+            "name": "refund is confirmed once",
+            "pass": true
+        },
+        {
+            "name": "late payment cannot reopen cancellation",
+            "pass": true
+        },
+        {
+            "name": "late payment requests refund",
+            "pass": true
+        },
+        {
+            "name": "event consumer reserves late-payment refund",
+            "pass": true
+        },
+        {
+            "name": "event receipt deduplication",
+            "pass": true
+        },
+        {
+            "name": "OTP encrypted at rest",
+            "pass": true
+        },
+        {
+            "name": "email worker accepted",
+            "pass": true
+        },
+        {
+            "name": "sent email payload purged",
+            "pass": true
+        },
+        {
+            "name": "expired code never sent",
+            "pass": true
+        },
+        {
+            "name": "running job cannot be claimed twice",
+            "pass": true
+        },
+        {
+            "name": "failed job retries",
+            "pass": true
+        },
+        {
+            "name": "bounded retry exhaustion",
+            "pass": true
+        },
+        {
+            "name": "QR gateway uses SePay",
+            "pass": true
+        },
+        {
+            "name": "sandbox form and English",
+            "pass": true
+        },
+        {
+            "name": "SePay signature",
+            "pass": true
+        },
+        {
+            "name": "INVALID_CALLBACK_SIGNATURE got INVALID_CALLBACK_SIGNATURE",
+            "pass": true
+        },
+        {
+            "name": "SePay IPN maps to verified payment",
+            "pass": true
+        },
+        {
+            "name": "PAYMENT_CURRENCY_UNSUPPORTED got PAYMENT_CURRENCY_UNSUPPORTED",
+            "pass": true
+        },
+        {
+            "name": "USD rejection creates no payment",
+            "pass": true
+        },
+        {
+            "name": "SEPAY_REFUND_REVIEW_REQUIRED got SEPAY_REFUND_REVIEW_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+            "pass": true
+        },
+        {
+            "name": "PAYMENT_MISMATCH got PAYMENT_MISMATCH",
+            "pass": true
+        },
+        {
+            "name": "SePay refund awaits real operator confirmation",
+            "pass": true
+        },
+        {
+            "name": "ORIGINAL_METHOD_REQUIRED got ORIGINAL_METHOD_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "operator proof confirms original-method refund",
+            "pass": true
+        },
+        {
+            "name": "operator refund replay",
+            "pass": true
+        },
+        {
+            "name": "return refund deducts snapshot fee",
+            "pass": true
+        },
+        {
+            "name": "return deduction preserves partial refund status",
+            "pass": true
+        },
+        {
+            "name": "cancellation uses snapshotted state fee",
+            "pass": true
+        },
+        {
+            "name": "stale worker cannot acknowledge a new lease",
+            "pass": true
+        },
+        {
+            "name": "RATE_LIMITED got RATE_LIMITED",
+            "pass": true
+        },
+        {
+            "name": "rate limit identifiers hashed",
+            "pass": true
+        },
+        {
+            "name": "encrypted payload integrity check",
+            "pass": true
+        },
+        {
+            "name": "bilingual template VERIFY_EMAIL",
+            "pass": true
+        },
+        {
+            "name": "bilingual template RESET_PASSWORD",
+            "pass": true
+        },
+        {
+            "name": "bilingual template OrderCreated",
+            "pass": true
+        },
+        {
+            "name": "bilingual template PaymentConfirmed",
+            "pass": true
+        },
+        {
+            "name": "bilingual template OrderCancelled",
+            "pass": true
+        },
+        {
+            "name": "bilingual template OrderDelivered",
+            "pass": true
+        },
+        {
+            "name": "bilingual template OrderReturning",
+            "pass": true
+        },
+        {
+            "name": "bilingual template OrderReturned",
+            "pass": true
+        },
+        {
+            "name": "bilingual template RefundSucceeded",
+            "pass": true
+        },
+        {
+            "name": "explicit demo phone code",
+            "pass": true
+        },
+        {
+            "name": "phone code stored as password hash",
+            "pass": true
+        },
+        {
+            "name": "demo phone verification",
+            "pass": true
+        },
+        {
+            "name": "reset language comes from account rather than request",
+            "pass": true
+        },
+        {
+            "name": "queued reset token remains usable",
+            "pass": true
+        }
+    ]
+}

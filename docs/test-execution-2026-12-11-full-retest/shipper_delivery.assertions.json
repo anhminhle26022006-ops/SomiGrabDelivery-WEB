@@ -1,0 +1,304 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "no active delivery yet",
+            "pass": true
+        },
+        {
+            "name": "expected NO_ACTIVE_DELIVERY, got NO_ACTIVE_DELIVERY",
+            "pass": true
+        },
+        {
+            "name": "assigned shipper sees contacts and the next step",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+            "pass": true
+        },
+        {
+            "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+            "pass": true
+        },
+        {
+            "name": "pickup replay is harmless",
+            "pass": true
+        },
+        {
+            "name": "pickup time recorded",
+            "pass": true
+        },
+        {
+            "name": "expected ARRIVAL_REQUIRED, got ARRIVAL_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "expected ARRIVAL_REQUIRED, got ARRIVAL_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "arrival precedes delivery evidence",
+            "pass": true
+        },
+        {
+            "name": "GPS far from destination cannot mark arrival",
+            "pass": true
+        },
+        {
+            "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "inaccurate GPS cannot auto-arrive",
+            "pass": true
+        },
+        {
+            "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "stale GPS fixture contains a real row",
+            "pass": true
+        },
+        {
+            "name": "expected ARRIVAL_LOCATION_REQUIRED, got ARRIVAL_LOCATION_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "TC-I-016 stale GPS never marks arrival",
+            "pass": true
+        },
+        {
+            "name": "accurate GPS at destination automatically records arrival",
+            "pass": true
+        },
+        {
+            "name": "manual arrival retry is idempotent",
+            "pass": true
+        },
+        {
+            "name": "arrival event emitted exactly once",
+            "pass": true
+        },
+        {
+            "name": "customer sees arrival milestone",
+            "pass": true
+        },
+        {
+            "name": "expected EVIDENCE_REQUIRED, got EVIDENCE_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "expected FILE_NOT_FOUND, got FILE_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "same file retry does not duplicate evidence and ignores client metadata",
+            "pass": true
+        },
+        {
+            "name": "evidence unlocks completion and hides storage keys",
+            "pass": true
+        },
+        {
+            "name": "expected LOCATION_RATE_LIMITED, got LOCATION_RATE_LIMITED",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "customer reads the latest point of their order",
+            "pass": true
+        },
+        {
+            "name": "assigned shipper reads the point back",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "expected NO_ACTIVE_DELIVERY, got NO_ACTIVE_DELIVERY",
+            "pass": true
+        },
+        {
+            "name": "gps point carries a 7 day retention deadline",
+            "pass": true
+        },
+        {
+            "name": "delivered with evidence",
+            "pass": true
+        },
+        {
+            "name": "assignment completed",
+            "pass": true
+        },
+        {
+            "name": "OrderDelivered published once",
+            "pass": true
+        },
+        {
+            "name": "tracking stops after delivery",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "finished order moves to history",
+            "pass": true
+        },
+        {
+            "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "failed delivery starts the return",
+            "pass": true
+        },
+        {
+            "name": "OrderReturning published",
+            "pass": true
+        },
+        {
+            "name": "expected INVALID_ORDER_STATE, got INVALID_ORDER_STATE",
+            "pass": true
+        },
+        {
+            "name": "expected EVIDENCE_REQUIRED, got EVIDENCE_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "expected RETURN_NOT_HANDED_OVER, got RETURN_NOT_HANDED_OVER",
+            "pass": true
+        },
+        {
+            "name": "shipper confirmation alone does not close the return",
+            "pass": true
+        },
+        {
+            "name": "OrderReturned waits for the customer",
+            "pass": true
+        },
+        {
+            "name": "expected ORDER_NOT_FOUND, got ORDER_NOT_FOUND",
+            "pass": true
+        },
+        {
+            "name": "both confirmations close the return",
+            "pass": true
+        },
+        {
+            "name": "confirmation replay is harmless",
+            "pass": true
+        },
+        {
+            "name": "OrderReturned published once",
+            "pass": true
+        },
+        {
+            "name": "assignment closed as RETURNED",
+            "pass": true
+        },
+        {
+            "name": "full status history is recorded",
+            "pass": true
+        },
+        {
+            "name": "TC-I-017 returned order cannot be rated",
+            "pass": true
+        },
+        {
+            "name": "expected REVIEW_NOT_ALLOWED, got REVIEW_NOT_ALLOWED",
+            "pass": true
+        },
+        {
+            "name": "expired gps points are deleted",
+            "pass": true
+        },
+        {
+            "name": "real delivery event notifies customer once",
+            "pass": true
+        },
+        {
+            "name": "real return event notifies shipper once",
+            "pass": true
+        },
+        {
+            "name": "delivery-start events notify customer for both real deliveries",
+            "pass": true
+        },
+        {
+            "name": "event replay exhausted without duplicate notifications",
+            "pass": true
+        },
+        {
+            "name": "completed paid delivery accrues earning through actual assignment",
+            "pass": true
+        },
+        {
+            "name": "payout waits for OTP-verified bank",
+            "pass": true
+        },
+        {
+            "name": "OTP confirms bank for delivery earning",
+            "pass": true
+        },
+        {
+            "name": "manual payout awaits evidence, no bank transfer API",
+            "pass": true
+        },
+        {
+            "name": "manual evidence reconciliation marks completed payout",
+            "pass": true
+        },
+        {
+            "name": "reconciliation replay never duplicates payout",
+            "pass": true
+        },
+        {
+            "name": "old seven-day storage deadlines extended to 90 days after closing",
+            "pass": true
+        }
+    ]
+}

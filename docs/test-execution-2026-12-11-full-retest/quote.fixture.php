@@ -1,0 +1,6 @@
+<?php
+declare(strict_types=1);if(PHP_SAPI!=='cli'||getenv('SOMI_DB_HOST')!=='127.0.0.1'||getenv('SOMI_DB_NAME')!=='somi_full_test')exit(2);
+require getcwd().'/app/Config/database.php';require getcwd().'/app/Services/OrderQuoteService.php';$in=json_decode(stream_get_contents(STDIN),true);$db=somi_db();
+$provider=new class($in['distance']??'4.500') implements PricingContextProvider {public function __construct(private string $distance){}public function resolve(array $pickup,array $delivery,DateTimeImmutable $at):array{return ['distance_km'=>$this->distance,'duration_minutes'=>10,'weather_condition'=>'NORMAL','provider'=>'FULL_LOCAL_MOCK','observed_at'=>$at->format(DATE_ATOM)];}};
+$point=['address'=>['address_detail'=>'QA fixture','latitude'=>'10.7760000','longitude'=>'106.6880000'],'contact_name'=>'Owner '.$in['owner'],'contact_phone'=>'0900000001'];$input=['pickup'=>$point,'delivery'=>$point,'parcel'=>['category_id'=>$in['category'],'weight_kg'=>$in['weight']??'1'],'currency_code'=>$in['currency']??'VND'];
+try{$db->beginTransaction();$q=(new OrderQuoteService($db,$provider))->create((int)$in['owner'],$input);$db->commit();echo json_encode($q,JSON_THROW_ON_ERROR);}catch(DeliveryApiError $e){if($db->inTransaction())$db->rollBack();echo json_encode(['code'=>$e->errorCode,'status'=>$e->httpStatus]);}

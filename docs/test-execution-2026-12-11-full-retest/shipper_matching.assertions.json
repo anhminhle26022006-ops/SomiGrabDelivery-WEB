@@ -1,0 +1,104 @@
+{
+    "assertions": [
+        {
+            "name": "all writes use isolated test tables",
+            "pass": true
+        },
+        {
+            "name": "approved shipper can work",
+            "pass": true
+        },
+        {
+            "name": "profile never exposes identity number",
+            "pass": true
+        },
+        {
+            "name": "profile returns the shipper own contact details",
+            "pass": true
+        },
+        {
+            "name": "account block never exposes the password hash",
+            "pass": true
+        },
+        {
+            "name": "blockers explain why a shipper cannot work",
+            "pass": true
+        },
+        {
+            "name": "expected SHIPPER_PROFILE_REQUIRED, got SHIPPER_PROFILE_REQUIRED",
+            "pass": true
+        },
+        {
+            "name": "expected VEHICLE_REGISTRATION_TAKEN, got VEHICLE_REGISTRATION_TAKEN",
+            "pass": true
+        },
+        {
+            "name": "expected KYC_NOT_RESUBMITTABLE, got KYC_NOT_RESUBMITTABLE",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "resubmission returns to PENDING review",
+            "pass": true
+        },
+        {
+            "name": "document reference stored once",
+            "pass": true
+        },
+        {
+            "name": "identity number encrypted at rest",
+            "pass": true
+        },
+        {
+            "name": "audit has no identity number",
+            "pass": true
+        },
+        {
+            "name": "expected SHIPPER_NOT_ELIGIBLE, got SHIPPER_NOT_ELIGIBLE",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "expected VALIDATION_ERROR, got VALIDATION_ERROR",
+            "pass": true
+        },
+        {
+            "name": "eligible shipper goes online",
+            "pass": true
+        },
+        {
+            "name": "expected SHIPPER_NOT_ELIGIBLE, got SHIPPER_NOT_ELIGIBLE",
+            "pass": true
+        },
+        {
+            "name": "OrderReadyForMatching consumed exactly once",
+            "pass": true
+        },
+        {
+            "name": "own consumer receipt",
+            "pass": true
+        },
+        {
+            "name": "both nearby shippers get an offer",
+            "pass": true
+        },
+        {
+            "name": "distance to pickup computed per shipper",
+            "pass": true
+        },
+        {
+            "name": "offer has a 60 second deadline",
+            "pass": false
+        }
+    ]
+}

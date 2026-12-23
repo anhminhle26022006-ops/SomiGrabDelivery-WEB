@@ -1,0 +1,216 @@
+{
+  "case_id": "TC-FULL-075",
+  "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+  "started_utc": "2026-12-11T01:14:32.136293+00:00",
+  "status": "PASS",
+  "assertions": [
+    {
+      "name": "GET interactions.php?resource=notifications: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "own CUSTOMER notification visible",
+      "pass_": true
+    },
+    {
+      "name": "POST interactions.php?resource=notifications: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST interactions.php?resource=notifications: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST interactions.php?resource=notifications: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET interactions.php?resource=notifications: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "own SHIPPER notification visible",
+      "pass_": true
+    },
+    {
+      "name": "POST interactions.php?resource=notifications: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST interactions.php?resource=notifications: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST interactions.php?resource=notifications: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "GET admin/console.php?section=notifications: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 200, got 200",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    },
+    {
+      "name": "POST admin/actions.php: expected 404, got 404",
+      "pass_": true
+    },
+    {
+      "name": "response excludes password/hash/DSN/stack",
+      "pass_": true
+    }
+  ],
+  "http": [
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "unread_count",
+        "next_cursor"
+      ],
+      "response_sha256": "01163730b314d5ec2de4ec08116620137b7414e2383b864bf2d96e7c02f979c8"
+    },
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "notification"
+      ],
+      "response_sha256": "f848144ecde13bd1c1da8e6d4b76381331c58af095f81884521e3e3384e7aa5f"
+    },
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "notification"
+      ],
+      "response_sha256": "8f3db37a7447612320d9cc77a0bdd228cafc690db85de3477569473937efdebf"
+    },
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "POST",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "e3dc95b6275b1706a185e936f8b7b2352ed46b56cd09028ebf571fdbcfc8ea6c"
+    },
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "unread_count",
+        "next_cursor"
+      ],
+      "response_sha256": "319b86e6c72daafbdaa1dad87b925743a94c23870fdede13e5a1ec9201767b89"
+    },
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "notification"
+      ],
+      "response_sha256": "b308ba849855a4651b8224eef932cc862399fceb03af33c103fdfb3c5f4ea073"
+    },
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "notification"
+      ],
+      "response_sha256": "1ba6bc7c9b7cebd3fca3d8d4e8335bc413b156e931a7e4ffaf4bb03f874fe7cf"
+    },
+    {
+      "path": "interactions.php?resource=notifications",
+      "method": "POST",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "e3dc95b6275b1706a185e936f8b7b2352ed46b56cd09028ebf571fdbcfc8ea6c"
+    },
+    {
+      "path": "admin/console.php?section=notifications",
+      "method": "GET",
+      "status": 200,
+      "response_keys": [
+        "items",
+        "next_before_id",
+        "next_priority"
+      ],
+      "response_sha256": "b616a010df6e1e914eea06238436cb896d5825b9df32823db5ea3fdf4d9ba09d"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 200,
+      "response_keys": [
+        "read"
+      ],
+      "response_sha256": "3ed25de16ca345b2d8058b937d5d709e05a1e439932c42f1900eeaa20c0af0fe"
+    },
+    {
+      "path": "admin/actions.php",
+      "method": "POST",
+      "status": 404,
+      "response_keys": [
+        "code",
+        "error"
+      ],
+      "response_sha256": "e3dc95b6275b1706a185e936f8b7b2352ed46b56cd09028ebf571fdbcfc8ea6c"
+    }
+  ],
+  "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+  "finished_utc": "2026-12-11T01:14:34.787017+00:00"
+}

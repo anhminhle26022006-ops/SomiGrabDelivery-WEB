@@ -1,0 +1,1 @@
+Set SOMI_REVIEW_RACE_FIXTURE=1 to allow creation and cleanup of an isolated fixture schema.

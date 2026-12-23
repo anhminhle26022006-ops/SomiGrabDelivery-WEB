@@ -1,0 +1,258 @@
+{
+  "result": {
+    "case_id": "TC-FULL-023",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 180,
+    "requirement": "CUS-03",
+    "module": "Customer Orders",
+    "title": "Đặt lịch lấy hàng trong và ngoài khoảng cho phép",
+    "preconditions": "Có thời gian hợp lệ, quá sớm, quá xa và sai múi giờ.",
+    "steps": "Tạo/sửa pickup schedule cho từng thời gian biên.",
+    "expected": "Chỉ lịch trong khoảng cho phép được lưu; thời gian hiển thị đúng múi giờ; không lấy sớm.",
+    "priority": "High",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "REGRESSION_ASSERTIONS",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-10T16:41:32.864074+00:00",
+    "finished_utc": "2026-12-10T16:42:35.608610+00:00",
+    "scope": "Actual existing regression suites on disposable local PostgreSQL/TEMP; fake providers/storage as described in raw logs. Assertions can support multiple case IDs; this is not a claim of an independent 80-test runner.",
+    "actual_result": "Lịch hợp lệ, quá sớm/quá xa/hết hạn; quote/order giữ lịch và worker không dispatch trước giờ.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "quote captures pickup appointment",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "pickup schedule survives quote to order",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "SCHEDULE_OUT_OF_RANGE (actual SCHEDULE_OUT_OF_RANGE)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "SCHEDULE_OUT_OF_RANGE (actual SCHEDULE_OUT_OF_RANGE)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "SCHEDULE_OUT_OF_RANGE (actual SCHEDULE_OUT_OF_RANGE)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "SCHEDULE_EXPIRED (actual SCHEDULE_EXPIRED)",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "verified payment starts matching",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "late capture never starts matching",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "order preserves quoted appointment",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "order list exposes appointment without exposing full quote",
+        "pass": true,
+        "source": "customer_orders"
+      },
+      {
+        "name": "future appointment waits without exhausting search timeout",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "sweep excludes future appointments",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "poll excludes future appointments",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "event consumer leaves future appointment queued",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "due appointment takes priority over older immediate order",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "worker dispatches due appointment",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "appointment paid yesterday still receives first offer",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "worker handles appointment before immediate event",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "shipper offer includes exact pickup appointment",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "early pickup action hidden",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "expected PICKUP_TOO_EARLY, got PICKUP_TOO_EARLY",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "expected SCHEDULE_NOT_DUE, got SCHEDULE_NOT_DUE",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "pickup succeeds at or after appointment",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "missed appointment exits through existing no-shipper flow",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "cancelled appointment never dispatches",
+        "pass": true,
+        "source": "scheduled_pickups"
+      },
+      {
+        "name": "future paid appointment does not match or time out early",
+        "pass": true,
+        "source": "pickup_schedule_matching"
+      },
+      {
+        "name": "worker excludes appointments outside matching window",
+        "pass": true,
+        "source": "pickup_schedule_matching"
+      },
+      {
+        "name": "shipper polling excludes future appointments",
+        "pass": true,
+        "source": "pickup_schedule_matching"
+      },
+      {
+        "name": "worker finds due appointment",
+        "pass": true,
+        "source": "pickup_schedule_matching"
+      },
+      {
+        "name": "due appointment matches despite payment two hours ago",
+        "pass": true,
+        "source": "pickup_schedule_matching"
+      },
+      {
+        "name": "shipper receives scheduled pickup time",
+        "pass": true,
+        "source": "pickup_schedule_matching"
+      },
+      {
+        "name": "scheduled delivery can be accepted",
+        "pass": true,
+        "source": "pickup_schedule_matching"
+      }
+    ],
+    "evidence": [
+      "customer_orders.stdout.log",
+      "customer_orders.stderr.log",
+      "customer_orders.assertions.json",
+      "scheduled_pickups.stdout.log",
+      "scheduled_pickups.stderr.log",
+      "scheduled_pickups.assertions.json",
+      "pickup_schedule_matching.stdout.log",
+      "pickup_schedule_matching.stderr.log",
+      "pickup_schedule_matching.assertions.json",
+      "order_schedule.stdout.log",
+      "order_schedule.stderr.log"
+    ],
+    "suite_runs": [
+      {
+        "name": "customer_orders",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:41:32.864074+00:00",
+        "finished_utc": "2026-12-10T16:41:37.294388+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/customer_orders.php"
+        ],
+        "stdout": "customer_orders.stdout.log",
+        "stderr": "customer_orders.stderr.log"
+      },
+      {
+        "name": "scheduled_pickups",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:14.396011+00:00",
+        "finished_utc": "2026-12-10T16:42:17.748535+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/scheduled_pickups.php"
+        ],
+        "stdout": "scheduled_pickups.stdout.log",
+        "stderr": "scheduled_pickups.stderr.log"
+      },
+      {
+        "name": "pickup_schedule_matching",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:17.750506+00:00",
+        "finished_utc": "2026-12-10T16:42:20.828863+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/pickup_schedule_matching.php"
+        ],
+        "stdout": "pickup_schedule_matching.stdout.log",
+        "stderr": "pickup_schedule_matching.stderr.log"
+      },
+      {
+        "name": "order_schedule",
+        "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+        "started_utc": "2026-12-10T16:42:35.187215+00:00",
+        "finished_utc": "2026-12-10T16:42:35.608610+00:00",
+        "exit_code": 0,
+        "status": "PASS",
+        "command": [
+          "D:\\Documents\\SOMI-Grab-Delivery-Web\\tests\\.runtime\\php83\\php.exe",
+          "tests/order_schedule.php"
+        ],
+        "stdout": "order_schedule.stdout.log",
+        "stderr": "order_schedule.stderr.log"
+      }
+    ]
+  },
+  "trace": {}
+}

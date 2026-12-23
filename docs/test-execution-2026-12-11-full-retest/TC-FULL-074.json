@@ -1,0 +1,31 @@
+{
+  "case_id": "TC-FULL-074",
+  "scope": "Actual login template/app.js, keyboard activation and accessibility tree; test stops on first unmet requirement",
+  "started_utc": "2026-12-11T01:23:04.953Z",
+  "assertions": [
+    {
+      "name": "keyboard Tab reaches next focusable control",
+      "pass": true
+    },
+    {
+      "name": "login inputs have accessible labels",
+      "pass": true
+    },
+    {
+      "name": "validation error is programmatically associated with failing login input",
+      "pass": false
+    }
+  ],
+  "focus_after_tab": "<button type=\"button\" class=\"text-button\" data-forgot=\"\">Forgot password?</button>",
+  "accessibility_tree": "- group \"Choose a workspace\":\n  - text: Choose a workspace\n  - radio \"Customer Send and track deliveries\" [checked]\n  - strong: Customer\n  - text: Send and track deliveries\n  - radio \"Shipper Manage delivery work\"\n  - strong: Shipper\n  - text: Manage delivery work\n  - radio \"Admin Open admin console\"\n  - strong: Admin\n  - text: Open admin console\n- text: Phone number or email\n- textbox \"Phone number or email\":\n  - /placeholder: +84 90 123 4567 or you@example.com\n- text: Password\n- button \"Forgot password?\"\n- textbox \"Password\":\n  - /placeholder: Enter your password\n- button \"Sign in\"\n- paragraph: New accounts must verify both their phone number and email address.",
+  "error_text": "Enter your phone/email and password to continue.",
+  "error_association": {
+    "describedby": null,
+    "errormessage": null,
+    "invalid": null,
+    "alertId": ""
+  },
+  "status": "FAIL",
+  "error": "validation error is programmatically associated with failing login input",
+  "finished_utc": "2026-12-11T01:23:08.600Z"
+}

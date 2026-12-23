@@ -1,0 +1,243 @@
+{
+  "result": {
+    "case_id": "TC-FULL-050",
+    "workbook_sheet": "Test case Register",
+    "workbook_row": 207,
+    "requirement": "ADM-01",
+    "module": "Admin accounts",
+    "title": "Tìm kiếm, lọc và phân trang người dùng",
+    "preconditions": "Có nhiều người dùng, trạng thái và role.",
+    "steps": "Tìm theo từ khóa; lọc trạng thái/role; đi trang kế/cuối; gửi giới hạn sai.",
+    "expected": "Kết quả đúng bộ lọc; phân trang không lặp/mất bản ghi; giới hạn được kiểm tra.",
+    "priority": "Medium",
+    "status": "PASS",
+    "local_execution_result": "PASS",
+    "execution_mode": "DIRECT_CASE_TRACE",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "workbook_blob_sha": "b8ef282bf4f110080bc571d1f2d0ef5df0a1157f",
+    "started_utc": "2026-12-11T01:14:14.810954+00:00",
+    "finished_utc": "2026-12-11T01:14:16.536463+00:00",
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "actual_result": "16 assertions; 7 HTTP records.",
+    "remaining": "",
+    "assertions": [
+      {
+        "name": "GET admin/console.php?section=accounts&q=FullPaged: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&q=FullPaged&before_id=18&before_priority=1: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "61 paged accounts, no duplicate or missing rows",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&q=FullPaged&role=CUSTOMER&status=ACTIVE: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "role/status/search filters",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&before_id=0: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&before_priority=99&before_id=1: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&role=BOGUS: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&status=BOGUS: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      }
+    ],
+    "evidence": [
+      "TC-FULL-050.json"
+    ],
+    "suite_runs": []
+  },
+  "trace": {
+    "case_id": "TC-FULL-050",
+    "commit": "cd5e57313b2a18b369409f4f6fd3cae0cd215b42",
+    "started_utc": "2026-12-11T01:14:14.810954+00:00",
+    "status": "PASS",
+    "assertions": [
+      {
+        "name": "GET admin/console.php?section=accounts&q=FullPaged: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&q=FullPaged&before_id=18&before_priority=1: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "61 paged accounts, no duplicate or missing rows",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&q=FullPaged&role=CUSTOMER&status=ACTIVE: expected 200, got 200",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "role/status/search filters",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&before_id=0: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&before_priority=99&before_id=1: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&role=BOGUS: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      },
+      {
+        "name": "GET admin/console.php?section=accounts&status=BOGUS: expected 422, got 422",
+        "pass_": true
+      },
+      {
+        "name": "response excludes password/hash/DSN/stack",
+        "pass_": true
+      }
+    ],
+    "http": [
+      {
+        "path": "admin/console.php?section=accounts&q=FullPaged",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "items",
+          "next_before_id",
+          "next_priority"
+        ],
+        "response_sha256": "ad23fdff6ff65298c2ec68a9d29c04461c47b8bb1e410dcb2be7b285f27e71f2"
+      },
+      {
+        "path": "admin/console.php?section=accounts&q=FullPaged&before_id=18&before_priority=1",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "items",
+          "next_before_id",
+          "next_priority"
+        ],
+        "response_sha256": "47f8a1579eda0bddbe83d4711f19ab1e5835eb25048d4e5a67151e15ecb902d8"
+      },
+      {
+        "path": "admin/console.php?section=accounts&q=FullPaged&role=CUSTOMER&status=ACTIVE",
+        "method": "GET",
+        "status": 200,
+        "response_keys": [
+          "items",
+          "next_before_id",
+          "next_priority"
+        ],
+        "response_sha256": "ed0539d7d050ff0cbe83a8ce98f589c26489e27794a2ccc148a6c26b54866e8a"
+      },
+      {
+        "path": "admin/console.php?section=accounts&before_id=0",
+        "method": "GET",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "95fb844cc5738e9f84e5457e0af9efc2d72fd2121211dfab25a1544ca924633d"
+      },
+      {
+        "path": "admin/console.php?section=accounts&before_priority=99&before_id=1",
+        "method": "GET",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "9abf88846ea8975055390b7900bc3f22e7280a810cb699950e941c65034b960b"
+      },
+      {
+        "path": "admin/console.php?section=accounts&role=BOGUS",
+        "method": "GET",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "269344b2a6274355d56d711e58c4521dff55b186b12240efb6221004d204f396"
+      },
+      {
+        "path": "admin/console.php?section=accounts&status=BOGUS",
+        "method": "GET",
+        "status": 422,
+        "response_keys": [
+          "code",
+          "error"
+        ],
+        "response_sha256": "6fcd54211c39c444adc815cd067468ec109185452f42cc7bff9b4580e55423fe"
+      }
+    ],
+    "scope": "Real loopback HTTP API + SQL in disposable local database; phone DEMO; email token read from encrypted queue, no external send",
+    "finished_utc": "2026-12-11T01:14:16.536463+00:00"
+  }
+}

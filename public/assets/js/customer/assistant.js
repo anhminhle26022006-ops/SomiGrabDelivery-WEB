@@ -47,7 +47,7 @@
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({ message: text, language: t("vi", "en") })
       });
 
       const data = await response.json().catch(() => ({}));

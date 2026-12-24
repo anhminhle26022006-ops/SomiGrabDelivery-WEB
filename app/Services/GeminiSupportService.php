@@ -28,9 +28,11 @@ final class GeminiSupportService
     {
         $key = getenv('GEMINI_API_KEY');
         if (!is_string($key) || trim($key) === '') {
+            error_log('[SOMI Gemini] fallback=missing_key');
             return self::faqFallback($message, $language);
         }
         if ($this->transport === null && !function_exists('curl_init')) {
+            error_log('[SOMI Gemini] fallback=curl_unavailable');
             return self::faqFallback($message, $language);
         }
 
@@ -57,7 +59,7 @@ final class GeminiSupportService
             : "Bạn là trợ lý hỗ trợ khách hàng của SOMI. Trả lời bằng tiếng Việt. Chỉ dùng FAQ được duyệt bên dưới. Nếu FAQ không trả lời được, hãy nói rõ bạn chưa chắc và hướng dẫn khách mở trang Hỗ trợ. Không được nói rằng bạn có thể xem đơn hàng, tài khoản, thanh toán hoặc dữ liệu riêng tư. Không tự thực hiện hoàn tiền, hủy đơn hay thay đổi tài khoản.";
 
         $payload = [
-            'model' => getenv('GEMINI_MODEL') ?: 'gemini-3.8-flash',
+            'model' => trim((string) getenv('GEMINI_MODEL')) ?: 'gemini-3.8-flash',
             'input' => "FAQ đã duyệt:\n" . implode("\n", $faq) . "\n\nCâu hỏi khách hàng:\n" . $message,
             'system_instruction' => $instruction,
             'store' => false,
@@ -67,29 +69,32 @@ final class GeminiSupportService
         $response = $result['body'] ?? null;
         $status = (int) ($result['status'] ?? 0);
         if (!is_string($response) || $response === '' || strlen($response) > 262144) {
-            error_log('[SOMI Gemini] Empty or oversized provider response.');
+            error_log('[SOMI Gemini] fallback=empty_or_oversized http=' . $status);
             throw new DeliveryApiError(503, 'GEMINI_UNAVAILABLE', 'Chatbot hiện chưa trả lời được. Vui lòng thử lại.');
         }
 
         $data = json_decode($response, true);
         if ($status < 200 || $status >= 300 || !is_array($data)) {
-            error_log('[SOMI Gemini] Invalid provider response, HTTP ' . $status . '.');
+            error_log('[SOMI Gemini] fallback=' . ($status >= 200 && $status < 300 ? 'invalid_json' : 'http_error') . ' http=' . $status);
             throw new DeliveryApiError(503, 'GEMINI_UNAVAILABLE', 'Chatbot hiện chưa trả lời được. Vui lòng thử lại.');
         }
 
         if (!is_array($data['steps'] ?? null)
             || (isset($data['status']) && $data['status'] !== 'completed')) {
+            error_log('[SOMI Gemini] fallback=incomplete_or_missing_steps');
             throw new DeliveryApiError(503, 'GEMINI_UNAVAILABLE', 'Chatbot hiện chưa trả lời được. Vui lòng thử lại.');
         }
         $answer = '';
         foreach ($data['steps'] as $step) {
             if (!is_array($step)) {
+                error_log('[SOMI Gemini] fallback=invalid_step');
                 throw new DeliveryApiError(503, 'GEMINI_UNAVAILABLE', 'Chatbot hiện chưa trả lời được. Vui lòng thử lại.');
             }
             if (($step['type'] ?? '') !== 'model_output') {
                 continue;
             }
             if (!is_array($step['content'] ?? null)) {
+                error_log('[SOMI Gemini] fallback=invalid_content');
                 throw new DeliveryApiError(503, 'GEMINI_UNAVAILABLE', 'Chatbot hiện chưa trả lời được. Vui lòng thử lại.');
             }
             foreach ($step['content'] as $part) {
@@ -102,6 +107,7 @@ final class GeminiSupportService
 
         $answer = trim($answer);
         if ($answer === '') {
+            error_log('[SOMI Gemini] fallback=no_text');
             throw new DeliveryApiError(503, 'GEMINI_EMPTY_RESPONSE', 'Chatbot chưa tạo được câu trả lời. Vui lòng thử lại.');
         }
 

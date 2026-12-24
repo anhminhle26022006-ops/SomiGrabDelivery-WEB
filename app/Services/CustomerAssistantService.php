@@ -11,11 +11,18 @@ final class CustomerAssistantService
 
     public function reply(int $customerId, array $input): string
     {
-        DeliveryInput::only($input, ['message']);
+        DeliveryInput::only($input, ['message', 'language']);
         $message = DeliveryInput::text($input['message'] ?? null, 'message', 1500);
-        $q = $this->db->prepare('SELECT app_language FROM users WHERE user_id = ?');
-        $q->execute([$customerId]);
-        $language = $q->fetchColumn() === 'en' ? 'en' : 'vi';
+        if (array_key_exists('language', $input)) {
+            $language = $input['language'];
+            if (!in_array($language, ['vi', 'en'], true)) {
+                DeliveryInput::invalid('language');
+            }
+        } else {
+            $q = $this->db->prepare('SELECT app_language FROM users WHERE user_id = ?');
+            $q->execute([$customerId]);
+            $language = $q->fetchColumn() === 'en' ? 'en' : 'vi';
+        }
         $answer = AssistantOrderLookup::reply($this->db, $customerId, $message, $language);
         return $answer ?? ($this->model ?? new GeminiSupportService())->reply($message, $language);
     }

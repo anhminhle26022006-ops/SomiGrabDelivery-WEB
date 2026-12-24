@@ -16,7 +16,12 @@ const date=s=>s?new Date(s).toLocaleString(vi?'vi-VN':'en-GB',{timeZone:'Asia/Ho
 const money=(n,c='VND')=>new Intl.NumberFormat(vi?'vi-VN':'en-US',{style:'currency',currency:c}).format(Number(n||0)/(c==='USD'?100:1));
 const btn=(text,action,id='',extra='')=>'<button type="button" class="btn btn-outline-secondary admin-btn" data-action="'+h(action)+'" data-id="'+h(id)+'" '+extra+'>'+h(text)+'</button>';
 const details=entries=>'<dl class="admin-details">'+entries.map(([a,b])=>'<dt>'+h(a)+'</dt><dd>'+h(b??'—')+'</dd>').join('')+'</dl>';
-function table(headers,data){return '<div class="table-responsive admin-table-wrap"><table class="table table-hover align-middle mb-0 admin-table"><thead><tr>'+headers.map(x=>'<th scope="col">'+h(x)+'</th>').join('')+'</tr></thead><tbody>'+(data.length?data.map(cells=>'<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'" class="admin-empty">'+h(t('Chưa có dữ liệu phù hợp.','No matching records.'))+'</td></tr>')+'</tbody></table></div>';}
+function table(headers,data){
+    if (!data.length) {
+        return '<div class="admin-empty" role="status">'+h(t('Chưa có dữ liệu phù hợp.','No matching records.'))+'</div>';
+    }
+    return '<div class="table-responsive admin-table-wrap"><table class="table table-hover align-middle mb-0 admin-table"><thead><tr>'+headers.map(x=>'<th scope="col">'+h(x)+'</th>').join('')+'</tr></thead><tbody>'+data.map(cells=>'<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
 function field(name,title,value='',type='text',attrs=''){return '<label class="form-label admin-field">'+h(title)+'<input class="form-control" name="'+h(name)+'" type="'+type+'" value="'+h(value??'')+'" '+attrs+'></label>';}
 function select(name,title,options,value=''){return '<label class="form-label admin-field">'+h(title)+'<select class="form-select" name="'+h(name)+'">'+options.map(([v,l])=>'<option value="'+h(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+h(l)+'</option>').join('')+'</select></label>';}
 const note=()=>'<label class="form-label admin-field wide">'+h(t('Lý do / ghi chú','Reason / note'))+'<textarea class="form-control" name="note" required maxlength="2000"></textarea></label>';

@@ -5,11 +5,11 @@ const {readFileSync} = require('node:fs');
 const {chromium} = require('playwright');
 const php = process.env.SOMI_TEST_PHP || 'php';
 
-function render(role) {
+function render(role, requestedView) {
   const admin = role === 'admin';
   const fixture = admin ? 'admin_render_fixture' : 'workspace_render_fixture';
   const uri = admin ? '/__admin-test' : '/__workspace-test';
-  const view = admin ? 'reviews' : 'dashboard';
+  const view = requestedView || (admin ? 'reviews' : 'dashboard');
   return execFileSync(php, ['-r',
     '$_SERVER["REQUEST_URI"]=$argv[1]; $_GET=["view"=>$argv[2],"role"=>$argv[3]]; require $argv[4];',
     uri, view, role, 'tests/'+fixture+'.php'], {encoding:'utf8'});
@@ -75,8 +75,56 @@ async function run(page) {
   assert.ok((await table.innerText()).includes(comment));
   console.log('TC-FULL-063 browser interaction passed with mocked API');
 }
+async function verifyMobileUI(browser) {
+  const page = await browser.newPage({viewport:{width:390,height:1000}});
+  page.setDefaultTimeout(10000);
+  const templates = {
+    '/admin': render('admin', 'payments'),
+    '/customer': render('customer', 'assistant')
+  };
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== 'http://fixture.test') return route.abort();
+    if (templates[url.pathname]) {
+      return route.fulfill({contentType:'text/html', body:templates[url.pathname]});
+    }
+    if (url.pathname.startsWith('/public/assets/')) {
+      const path = url.pathname.slice(1);
+      if (require('node:fs').existsSync(path)) return route.fulfill({path});
+      return route.abort();
+    }
+    return route.fulfill({json:{items:[], totals:[], profile:{full_name:'Fixture'}}});
+  });
+
+  await page.goto('http://fixture.test/customer?page=customer&view=assistant');
+  const draft = page.locator('#ca-message');
+  await draft.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  assert(await draft.evaluate(el => {
+    const style = getComputedStyle(el);
+    return document.activeElement === el && style.outlineStyle !== 'none'
+      && parseFloat(style.outlineWidth) >= 2;
+  }), 'TC-Q-009 keyboard focus must be visible');
+
+  await page.goto('http://fixture.test/admin?page=admin&view=payments');
+  const empty = page.locator('.admin-empty[role="status"]').first();
+  await empty.waitFor({state:'visible'});
+  assert(await empty.evaluate(el => {
+    el.scrollIntoView({block:'center',behavior:'instant'});
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rect = range.getBoundingClientRect();
+    return el.textContent.trim().length > 0 && rect.width > 0 &&
+      rect.left >= 0 && rect.right <= innerWidth &&
+      el.contains(document.elementFromPoint(rect.x + rect.width/2, rect.y + rect.height/2));
+  }), 'TC-FULL-073 empty payment message must fit at 390px');
+  await page.close();
+  console.log('TC-Q-009 and TC-FULL-073 mobile regression checks passed');
+}
+
 (async()=>{
   const browser=await chromium.launch({headless:true,...(process.env.SOMI_BROWSER_CHANNEL==='bundled'?{}:{channel:process.env.SOMI_BROWSER_CHANNEL||'chrome'})});
-  try { const page=await browser.newPage(); page.setDefaultTimeout(10000); await run(page); }
+  try { const page=await browser.newPage(); page.setDefaultTimeout(10000); await run(page); await verifyMobileUI(browser); }
   finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

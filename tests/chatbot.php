@@ -11,6 +11,29 @@ try{
 putenv('GEMINI_API_KEY=');chatCheck('missing key serves FAQ without network',function(){$answer=(new GeminiSupportService())->reply('đặt như nào','vi');if(!str_contains($answer,'Gemini đang tạm thời chưa kết nối')||!str_contains($answer,'Chọn điểm lấy'))throw new RuntimeException('FAQ fallback missing');});
 chatCheck('missing key gives voucher selection guidance',function(){$answer=(new GeminiSupportService())->reply('Dùng voucher thế nào?','vi');if(!str_contains($answer,'chọn một voucher đang hiển thị'))throw new RuntimeException('Voucher FAQ is stale');});
 foreach([['báo giá bao nhiêu','vi','Báo giá được tính theo tuyến'],['thanh toán xong chưa','vi','Trạng thái thanh toán chỉ được xác nhận'],['muốn hủy đơn','vi','Khả năng hủy phụ thuộc trạng thái đơn'],['gửi đánh giá','vi','Bạn có thể gửi đánh giá'],['xin chào','vi','Nếu câu trả lời chưa giải quyết'],['What is the PRICE?','en','Gemini is temporarily unavailable. Here is the verified SOMI FAQ: The quote is calculated'],['Can I CANCEL?','en','Cancellation depends on the order status']] as [$question,$language,$expected])chatCheck('missing key FAQ topic '.$language.': '.$question,function()use($question,$language,$expected){$answer=(new GeminiSupportService())->reply($question,$language);if(!str_contains($answer,$expected))throw new RuntimeException('FAQ topic mismatch');});
+require_once __DIR__.'/../app/Services/CustomerAssistantService.php';
+chatCheck('UI language overrides profile only for this message', function () {
+    $db = new class extends PDO {
+        public function __construct() {}
+        public function prepare(string $query, array $options = []): PDOStatement|false {
+            return new class extends PDOStatement {
+                public function execute(?array $params = null): bool { return true; }
+                public function fetchColumn(int $column = 0): mixed { return 'en'; }
+            };
+        }
+    };
+    $service = new CustomerAssistantService($db);
+    $input = ['message' => 'voucher'];
+    equalChat(str_contains($service->reply(1, $input + ['language'=>'vi']), 'FAQ của SOMI'), true);
+    equalChat(str_contains($service->reply(1, $input), 'verified SOMI FAQ'), true);
+    foreach (['fr', null, ['en']] as $invalid) {
+        rejectChat(fn() => $service->reply(1, $input + ['language'=>$invalid]), 'VALIDATION_ERROR');
+    }
+    rejectChat(fn() => $service->reply(1, $input + ['user_id'=>2]), 'INVALID_FIELDS');
+});
+chatCheck('missing key is observable without logging user input', function () use ($log) {
+    equalChat(str_contains(file_get_contents($log), 'fallback=missing_key'), true);
+});
 putenv('GEMINI_API_KEY=TC_FAKE_KEY_CANARY');putenv('GEMINI_MODEL=gemini-3.8-flash');
 $capture=[];$service=new GeminiSupportService(static function($url,$headers,$payload)use(&$capture){$capture=compact('url','headers','payload');return ['status'=>200,'body'=>json_encode(['status'=>'completed','steps'=>[['type'=>'model_output','content'=>[['type'=>'text','text'=>'Fixture answer']]]]])];});
 chatCheck('transport returns text',fn()=>equalChat($service->reply('How to apply voucher?','en'),'Fixture answer'));
@@ -45,6 +68,14 @@ chatCheck('malformed steps serves FAQ',function(){$answer=responseChat(['steps'=
 chatCheck('failed interaction serves FAQ',function(){$answer=responseChat(['status'=>'failed','steps'=>[]])->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ'))throw new RuntimeException('Fallback missing');});
 chatCheck('oversized provider response serves FAQ',function(){$answer=(new GeminiSupportService(static fn()=>['status'=>200,'body'=>str_repeat('x',262145)]))->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ'))throw new RuntimeException('Fallback missing');});
 chatCheck('transport exception safely serves FAQ',function(){$answer=(new GeminiSupportService(static function(){throw new RuntimeException('TC_PRIVATE_CANARY');}))->reply('Hi','vi');if(!str_contains($answer,'mở mục Hỗ trợ'))throw new RuntimeException('Fallback missing');});
+chatCheck('HTTP and schema failures have distinct safe diagnostics', function () use ($log) {
+    $before = strlen(file_get_contents($log));
+    responseChat(['error'=>'TC_PRIVATE_CANARY'], 429)->reply('TC_PRIVATE_CANARY', 'vi');
+    responseChat(['steps'=>[]])->reply('voucher', 'en');
+    $lines = substr(file_get_contents($log), $before);
+    equalChat(str_contains($lines, 'fallback=http_error http=429'), true);
+    equalChat(str_contains($lines, 'fallback=no_text'), true);
+});
 chatCheck('logs omit raw body and credential canaries',function()use($log){$text=file_get_contents($log);if(str_contains($text,'TC_PRIVATE_CANARY')||str_contains($text,'TC_FAKE_KEY_CANARY'))throw new RuntimeException('Sensitive log');});
 $proxyVars=['https_proxy','HTTPS_PROXY','all_proxy','ALL_PROXY','no_proxy','NO_PROXY'];$oldProxy=[];foreach($proxyVars as $v)$oldProxy[$v]=getenv($v);
 if(function_exists('curl_init')){

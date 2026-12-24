@@ -19,6 +19,7 @@
 .ca-prompts button:hover{background:#eff7f1}
 .ca-composer{display:flex;align-items:flex-end;gap:10px;padding:9px;border:1px solid #dbe4de;border-radius:16px;background:#fbfdfb}
 .ca-composer textarea{flex:1;max-height:120px;resize:none;border:0;outline:0;background:transparent;padding:8px;color:#20382d;font:inherit;font-size:14px}
+.ca-composer textarea:focus-visible{outline:3px solid #08734e;outline-offset:2px;border-radius:8px}
 .ca-composer button{border:0;border-radius:11px;background:#1d634a;color:#fff;padding:10px 17px;font-weight:700;cursor:pointer}
 .ca-composer button:disabled{opacity:.5;cursor:wait}
 .ca-status{min-height:18px;margin:6px 4px 0;color:#78877e;font-size:11px}

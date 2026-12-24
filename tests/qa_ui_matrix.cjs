@@ -32,7 +32,9 @@ try{for(const module of ['Voucher','Rating','Chatbot'])for(const language of ['v
  let keyboard=null,hit=null;
  if(count){
   const first=controls.first();
-  await first.scrollIntoViewIfNeeded();
+  // A sticky header can cover a control that is inside the viewport after sending a message.
+  await first.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  await first.click({trial:true,timeout:3000});
   hit=await first.evaluate(el=>{
    const r=el.getBoundingClientRect();
    return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));

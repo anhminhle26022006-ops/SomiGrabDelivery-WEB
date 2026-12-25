@@ -76,6 +76,24 @@ chatCheck('HTTP and schema failures have distinct safe diagnostics', function ()
     equalChat(str_contains($lines, 'fallback=http_error http=429'), true);
     equalChat(str_contains($lines, 'fallback=no_text'), true);
 });
+chatCheck('timeout records only numeric milestones and retains FAQ', function () use ($log) {
+    $before = strlen(file_get_contents($log));
+    $calls = 0;
+    $service = new GeminiSupportService(static function () use (&$calls) {
+        ++$calls;
+        return ['status'=>0, 'errno'=>28, 'body'=>null, 'timings'=>[
+            'dns'=>12, 'tcp'=>45, 'tls'=>95, 'first_byte'=>0, 'total'=>25000,
+            'url'=>'TC_PRIVATE_CANARY'
+        ]];
+    });
+    $answer = $service->reply('voucher TC_PRIVATE_CANARY', 'vi');
+    equalChat($calls, 1);
+    equalChat(str_contains($answer, 'FAQ của SOMI'), true);
+    $lines = substr(file_get_contents($log), $before);
+    equalChat(str_contains($lines, 'errno=28 fallback=timeout http=0 dns_ms=12 tcp_ms=45 tls_ms=95 first_byte_ms=0 total_ms=25000'), true);
+    equalChat(str_contains($lines, 'empty_or_oversized'), false);
+    equalChat(str_contains($lines, 'TC_PRIVATE_CANARY'), false);
+});
 chatCheck('logs omit raw body and credential canaries',function()use($log){$text=file_get_contents($log);if(str_contains($text,'TC_PRIVATE_CANARY')||str_contains($text,'TC_FAKE_KEY_CANARY'))throw new RuntimeException('Sensitive log');});
 $proxyVars=['https_proxy','HTTPS_PROXY','all_proxy','ALL_PROXY','no_proxy','NO_PROXY'];$oldProxy=[];foreach($proxyVars as $v)$oldProxy[$v]=getenv($v);
 if(function_exists('curl_init')){

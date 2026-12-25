@@ -66,6 +66,10 @@ final class GeminiSupportService
         ];
 
         $result = $this->send($key, $payload);
+        if (!empty($result['errno'])) {
+            self::logTransportFailure($result);
+            throw new DeliveryApiError(503, 'GEMINI_UNAVAILABLE', 'Chatbot hiện chưa trả lời được. Vui lòng thử lại.');
+        }
         $response = $result['body'] ?? null;
         $status = (int) ($result['status'] ?? 0);
         if (!is_string($response) || $response === '' || strlen($response) > 262144) {
@@ -165,7 +169,7 @@ final class GeminiSupportService
         $handle = curl_init($url);
         curl_setopt_array($handle, [
             CURLOPT_POST => true,
-            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_CONNECTTIMEOUT => 8,
             CURLOPT_TIMEOUT => 25,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             CURLOPT_FOLLOWLOCATION => false,
@@ -180,13 +184,36 @@ final class GeminiSupportService
         self::configureCaBundle($handle);
         $success = curl_exec($handle);
         $status = (int) curl_getinfo($handle, CURLINFO_HTTP_CODE);
-        if ($success === false) {
-            // cURL error numbers identify DNS/TLS/timeout failures without
-            // logging the request, API key, or provider response body.
-            error_log('[SOMI Gemini] cURL transport failed; errno=' . (int) curl_errno($handle) . '.');
+        $errno = $success === false ? curl_errno($handle) : 0;
+        $timings = [];
+        if ($errno !== 0) {
+            // Cumulative milestones since request start, not individual durations.
+            foreach ([
+                'dns' => CURLINFO_NAMELOOKUP_TIME,
+                'tcp' => CURLINFO_CONNECT_TIME,
+                'tls' => CURLINFO_APPCONNECT_TIME,
+                'first_byte' => CURLINFO_STARTTRANSFER_TIME,
+                'total' => CURLINFO_TOTAL_TIME,
+            ] as $name => $field) {
+                $timings[$name] = (int) round(1000 * curl_getinfo($handle, $field));
+            }
         }
         curl_close($handle);
-        return ['status' => $status, 'body' => $success === false ? null : $body];
+        return ['status' => $status, 'body' => $success === false ? null : $body,
+            'errno' => $errno, 'timings' => $timings];
+    }
+
+    private static function logTransportFailure(array $result): void
+    {
+        $errno = (int) $result['errno'];
+        $times = $result['timings'] ?? [];
+        // Only fixed labels and numeric metrics. Never log the full cURL info.
+        error_log(sprintf(
+            '[SOMI Gemini] cURL transport failed; errno=%d fallback=%s http=%d dns_ms=%d tcp_ms=%d tls_ms=%d first_byte_ms=%d total_ms=%d',
+            $errno, $errno === 28 ? 'timeout' : 'transport', $result['status'] ?? 0,
+            $times['dns'] ?? 0, $times['tcp'] ?? 0, $times['tls'] ?? 0,
+            $times['first_byte'] ?? 0, $times['total'] ?? 0
+        ));
     }
 
     private static function configureCaBundle(CurlHandle $handle): bool

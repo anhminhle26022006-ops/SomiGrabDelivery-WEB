@@ -33,10 +33,17 @@ function moderationChecks(PDO $db): void
     $customer = new CustomerReviewService($db);
     $created = tx($db, fn()=>$customer->create(CUSTOMER, $code, 4, [], 'Fixture text'));
     $rid = (int)$created['review']['review_id'];
+    $legacy = new AdminConsoleService($db);
+    $oldPage = $legacy->reviews(ADMIN, ['rating'=>4]);
+    check($oldPage['items'][0]['comment'] === 'Fixture text', 'Review list loads before moderation migration');
+    check($oldPage['moderation_available'] === false, 'Legacy schema is read-only');
+    check($legacy->reviews(ADMIN, ['rating'=>5])['items'] === [], 'Legacy rating filter');
+    rejects(fn()=>$legacy->reviews(CUSTOMER, []), 'PERMISSION_DENIED');
     applyFixture($db, '20261219_review_moderation');
     applyFixture($db, '20261219_review_moderation');
     $console = new AdminConsoleService($db);
     $list = fn()=>$console->reviews(ADMIN, ['rating'=>4])['items'][0];
+    check($console->reviews(ADMIN, [])['moderation_available'] === true, 'Moderation schema available after migration');
     $original = $list();
     check($original['comment'] === 'Fixture text', 'Existing review preserved after migration replay');
     $input = ['review_id'=>$rid, 'visibility'=>'HIDDEN', 'reason'=>'Policy test'];

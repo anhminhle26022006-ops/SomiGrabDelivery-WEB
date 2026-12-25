@@ -101,7 +101,29 @@ final class AdminConsoleService
         $this->guard($admin,'order.read_all');$params=[];$where='TRUE';
         if(isset($in['before_id'])){$where.=' AND r.review_id<?';$params[]=DeliveryInput::id($in['before_id']);}
         if(!empty($in['rating'])){$rating=DeliveryInput::id($in['rating'],'rating');if($rating>5)DeliveryInput::invalid('rating');$where.=' AND r.rating=?';$params[]=$rating;}
-        return $this->page('SELECT r.review_id,r.order_id,r.rating,r.comment,(r.hidden_comment IS NOT NULL) AS comment_hidden,r.created_at,o.order_code,c.full_name AS customer_name,s.full_name AS shipper_name FROM order_reviews r JOIN orders o USING(order_id) JOIN users c ON c.user_id=r.customer_id JOIN users s ON s.user_id=r.shipper_id WHERE '.$where.' ORDER BY r.review_id DESC',$params,'review_id');
+        // Resolve the actual table on this connection, including isolated test schemas.
+        // A deployment may serve the list before the moderation migration has run.
+        $available = $this->reviewModerationAvailable();
+        $hidden = $available ? '(r.hidden_comment IS NOT NULL)' : 'FALSE';
+        $page = $this->page(
+            "SELECT r.review_id,r.order_id,r.rating,r.comment,$hidden AS comment_hidden,
+                    r.created_at,o.order_code,c.full_name AS customer_name,s.full_name AS shipper_name
+             FROM order_reviews r JOIN orders o USING(order_id)
+             JOIN users c ON c.user_id=r.customer_id JOIN users s ON s.user_id=r.shipper_id
+             WHERE $where ORDER BY r.review_id DESC",
+            $params, 'review_id'
+        );
+        $page['moderation_available'] = $available;
+        return $page;
+    }
+
+    private function reviewModerationAvailable(): bool
+    {
+        return (int)$this->db->query(
+            "SELECT count(*) FROM pg_catalog.pg_attribute
+             WHERE attrelid = 'order_reviews'::regclass AND NOT attisdropped
+               AND attname IN ('hidden_comment','updated_at')"
+        )->fetchColumn() === 2;
     }
 
     public function moderateReview(int $admin, array $input): array
@@ -117,6 +139,9 @@ final class AdminConsoleService
         }
         if (!$this->db->inTransaction()) {
             throw new LogicException('Review moderation requires a transaction.');
+        }
+        if (!$this->reviewModerationAvailable()) {
+            throw new DeliveryApiError(503, 'MODERATION_UNAVAILABLE', 'Review moderation is unavailable.');
         }
         $hide = $visibility === 'HIDDEN';
         $sql = $hide

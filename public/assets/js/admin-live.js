@@ -66,13 +66,15 @@ if(view==='reviews'){
   const data=await read('reviews',{...filters,...(cursor?{before_id:cursor}:{})});
   rows=data.items;next=data.next_before_id;nextPriority=null;
   const rating=select('rating',t('Số sao','Rating'),[['',t('Tất cả','All')],...[1,2,3,4,5].map(n=>[n,n+' ★'])],filters.rating);
-  return toolbar({extra:rating})+table([
+  const readOnly=data.moderation_available===false;
+  const notice=readOnly?'<p role="status">'+t('Chỉ xem đánh giá. Chức năng ẩn và hiện lại bình luận chưa khả dụng.','Read-only reviews. Hiding and restoring comments are currently unavailable.')+'</p>':'';
+  return notice+toolbar({extra:rating})+table([
     t('Đơn','Order'),t('Khách / shipper','Customer / shipper'),t('Số sao','Rating'),
     t('Nhận xét','Comment'),t('Ngày tạo','Created'),t('Thao tác','Action')
   ],rows.map(r=>{
     const hidden=[true,1,'1','t'].includes(r.comment_hidden);
     const comment=hidden?t('Đã ẩn','Hidden'):r.comment;
-    const control=hidden?btn(t('Hiện lại','Restore'),'restore-review',r.review_id)
+    const control=readOnly?'—':hidden?btn(t('Hiện lại','Restore'),'restore-review',r.review_id)
       :String(r.comment||'').trim()?btn(t('Ẩn bình luận','Hide comment'),'hide-review',r.review_id):'—';
     return [workMark(r)+h(r.order_code),h(r.customer_name)+'<small>'+h(r.shipper_name)+'</small>',
       h(r.rating)+' ★','<div class="wrap">'+h(comment||'—')+'</div>',h(date(r.created_at)),control];

@@ -19,7 +19,7 @@ async function run(page) {
   const pages = Object.fromEntries(['admin','customer','shipper'].map(role=>[role,render(role)]));
   const writes = [];
   const comment = '<em>QA comment</em>';
-  let hidden = false;
+  let hidden = false, moderation = false;
   await page.route('**/*', async route=>{
     const req = route.request();
     const url = new URL(req.url());
@@ -36,7 +36,7 @@ async function run(page) {
       return route.fulfill({json:{visibility:data.visibility}});
     }
     if (url.searchParams.get('section') === 'reviews') {
-      return route.fulfill({json:{items:[{review_id:'5',order_code:'QA-5',rating:4,
+      return route.fulfill({json:{moderation_available:moderation,items:[{review_id:'5',order_code:'QA-5',rating:4,
         customer_name:'Customer',shipper_name:'Shipper',comment_hidden:hidden,
         comment:hidden?null:comment,created_at:'2026-12-19T00:00:00Z'}],next_before_id:null}});
     }
@@ -50,6 +50,14 @@ async function run(page) {
   }
   console.log('TC-FULL-078 three local view fixtures only, no staging deployment or login');
   const table = page.locator('[data-admin-content] table');
+  await table.waitFor();
+  assert.ok((await table.innerText()).includes(comment));
+  assert.match(await page.locator('[data-admin-content]').innerText(), /Read-only reviews/);
+  assert.equal(await page.locator('[data-action="hide-review"],[data-action="restore-review"]').count(),0);
+  assert.equal(writes.length,0);
+  console.log('TC-FULL-063 legacy list visible, read-only and no mutation');
+  moderation = true;
+  await page.reload();
   for (const [action,visibility,reason] of [['hide-review','HIDDEN','Policy'],['restore-review','VISIBLE','Approved']]) {
     const button = page.locator('[data-action="'+action+'"]');
     await button.waitFor();

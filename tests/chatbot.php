@@ -11,6 +11,19 @@ try{
 putenv('GEMINI_API_KEY=');chatCheck('missing key serves FAQ without network',function(){$answer=(new GeminiSupportService())->reply('đặt như nào','vi');if(!str_contains($answer,'Gemini đang tạm thời chưa kết nối')||!str_contains($answer,'Chọn điểm lấy'))throw new RuntimeException('FAQ fallback missing');});
 chatCheck('missing key gives voucher selection guidance',function(){$answer=(new GeminiSupportService())->reply('Dùng voucher thế nào?','vi');if(!str_contains($answer,'chọn một voucher đang hiển thị'))throw new RuntimeException('Voucher FAQ is stale');});
 foreach([['báo giá bao nhiêu','vi','Báo giá được tính theo tuyến'],['thanh toán xong chưa','vi','Trạng thái thanh toán chỉ được xác nhận'],['muốn hủy đơn','vi','Khả năng hủy phụ thuộc trạng thái đơn'],['gửi đánh giá','vi','Bạn có thể gửi đánh giá'],['xin chào','vi','Nếu câu trả lời chưa giải quyết'],['What is the PRICE?','en','Gemini is temporarily unavailable. Here is the verified SOMI FAQ: The quote is calculated'],['Can I CANCEL?','en','Cancellation depends on the order status']] as [$question,$language,$expected])chatCheck('missing key FAQ topic '.$language.': '.$question,function()use($question,$language,$expected){$answer=(new GeminiSupportService())->reply($question,$language);if(!str_contains($answer,$expected))throw new RuntimeException('FAQ topic mismatch');});
+foreach ([
+    ['How is the delivery fee calculated?', 'en', 'The quote is calculated'],
+    ['What is the gold price today?', 'en', 'open Support'],
+    ['What is the price of delivery?', 'en', 'The quote is calculated'],
+    ['How do I create a delivery?', 'en', 'Choose pickup'],
+    ['Phí giao hàng được tính như thế nào?', 'vi', 'Báo giá được tính'],
+    ['Giá vàng hôm nay bao nhiêu?', 'vi', 'mở mục Hỗ trợ'],
+] as [$question, $language, $expected]) {
+    chatCheck('FAQ routing: '.$question, function () use ($question, $language, $expected) {
+        $answer = (new GeminiSupportService())->reply($question, $language);
+        if (!str_contains($answer, $expected)) throw new RuntimeException('Wrong FAQ intent');
+    });
+}
 require_once __DIR__.'/../app/Services/CustomerAssistantService.php';
 chatCheck('UI language overrides profile only for this message', function () {
     $db = new class extends PDO {

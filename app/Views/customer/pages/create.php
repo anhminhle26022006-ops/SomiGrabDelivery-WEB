@@ -90,6 +90,7 @@
         <h2>Kiểm tra lại đơn hàng</h2>
         <p class="c-panel-sub">Phí giao sẽ được chốt theo thông tin dưới đây.</p>
         <div class="c-summary" data-summary></div>
+        <p class="alert alert-warning mt-3" role="alert" data-usd-warning hidden></p>
         <label class="form-check c-check" style="margin-top:18px"><input class="form-check-input" type="checkbox" name="agree" data-agree> <span class="form-check-label">Tôi xác nhận kiện hàng không chứa hàng cấm, chất dễ cháy nổ hoặc hàng hóa vi phạm pháp luật.</span></label>
       </section>
 

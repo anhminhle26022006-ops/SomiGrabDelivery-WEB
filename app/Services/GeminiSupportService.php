@@ -129,7 +129,10 @@ final class GeminiSupportService
             $topic = 'Voucher';
         } elseif (preg_match('/theo dõi|tracking|track|trạng thái đơn|đơn hàng của tôi/iu', $text)) {
             $topic = 'Theo dõi đơn';
-        } elseif (preg_match('/báo giá|giá bao nhiêu|chi phí|phí giao|quote|price/iu', $text)) {
+        } elseif (preg_match('/báo giá|giá bao nhiêu|chi phí|phí giao|\bquote\b/iu', $text)
+            || preg_match('/\b(?:delivery|shipping|courier|somi)\s+(?:fees?|prices?|rates?|costs?|charges?|pricing)\b/iu', $text)
+            || preg_match('/\b(?:fee|price|cost|rate|charge)\s+(?:of|for)\s+(?:a |the )?(?:delivery|shipping)\b/iu', $text)
+            || preg_match('/^(?:(?:what is|what\x{2019}s|what\x27s)\s+)?(?:the\s+)?price[?!.\s]*$/iu', $text)) {
             $topic = 'Báo giá';
         } elseif (preg_match('/thanh toán|payment|pay/iu', $text)) {
             $topic = 'Thanh toán';

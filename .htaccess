@@ -7,6 +7,7 @@ RewriteRule \.(?:sql|pdf|env|ini|log|md|ps1)$ - [F,L,NC]
 RewriteRule ^Dockerfile$ - [F,L]
 RewriteRule ^public/api/_ - [F,L]
 
+RewriteRule ^health/?$ public/api/health.php [L]
 RewriteRule ^admin/?$ index.php?page=admin [L,QSA]
 
 # Static assets. Pages reference them as ?v=<mtime> (somi_asset in index.php), so a

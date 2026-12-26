@@ -25,6 +25,7 @@ if a.suite in ['all','pure']:
  for f in ['environment.php','domain_entities.php','order_schedule.php','sepay.php','voucher_input.php','chatbot.php','exp05_refactor.php']:run('pure-'+Path(f).stem,[a.php,'tests/'+f])
 if a.suite in ['all','database']:
  if env.get('SOMI_ALLOW_TEST_SCHEMA')!='1':raise SystemExit('SOMI_ALLOW_TEST_SCHEMA=1 is required for TEMP/isolated schema tests; never run against application tables.')
+ run('health-config-077',[sys.executable,'tests/health_config.py'])
  env.update(SOMI_REVIEW_RACE_FIXTURE='1',SOMI_VOUCHER_RACE_FIXTURE='1')
  for f in ['vouchers.php','sqa_qc_migration.php','zero_amount_payment.php','customer_reviews.php','customer_reviews_concurrency.php','vouchers_concurrency.php','customer_orders.php','person1_backend.php','three_module_integration.php']:run('db-'+Path(f).stem,[a.php,'tests/'+f])
  env['SOMI_MODULE_HTTP_OUTPUT']=str((OUT/'modules-http.json').resolve());run('http-modules',[sys.executable,'tests/module_http.py'])

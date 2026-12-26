@@ -22,7 +22,15 @@ with tempfile.TemporaryDirectory(dir=root.parent if apache else None) as folder:
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
-    cmd = ['php','-S',f'127.0.0.1:{port}']
+    cmd = [os.environ.get('SOMI_TEST_PHP','php'),
+           '-S',f'127.0.0.1:{port}']
+    coverage = os.environ.get('SOMI_COVERAGE_DIR')
+    if coverage and not apache:
+        env['SOMI_COVERAGE_DIR'] = coverage
+        bootstrap = dest/'tests/coverage/bootstrap.php'
+        bootstrap.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(root/'tests/coverage/bootstrap.php',bootstrap)
+        cmd[1:1] = ['-d','auto_prepend_file='+str(bootstrap)]
     if apache:
         conf = (root/'tests/health-xampp.conf').read_text()
         (dest/'local.conf').write_text(conf.replace('ROOT',dest.as_posix()).replace('18777',str(port)))
